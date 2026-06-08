@@ -142,6 +142,7 @@ def main() -> None:
     inference_scaling_scorecard = load_json("inference_scaling_scorecard_summary.json")
     overselection_scorecard = load_json("overselection_scorecard_summary.json")
     central_claim_scorecard = load_json("central_claim_scorecard_summary.json")
+    claim_margin_scorecard = load_json("claim_margin_scorecard_summary.json")
     artifact_integrity = load_json("artifact_integrity_summary.json")
 
     claims: list[dict[str, Any]] = []
@@ -715,6 +716,39 @@ def main() -> None:
         json.dumps(central_claim_scorecard_evidence, sort_keys=True),
     )
 
+    claim_margin_scorecard_ok = (
+        claim_margin_scorecard.get("num_families", 0) >= 6
+        and claim_margin_scorecard.get("learned_jepa_robust_hallucination_margin") is True
+        and claim_margin_scorecard.get("visual_jepa_robust_hallucination_margin") is True
+        and claim_margin_scorecard.get("num_robust_hallucination_margin", 0) >= 3
+        and claim_margin_scorecard.get("num_robust_score_gain", 0) >= 6
+        and claim_margin_scorecard.get("num_robust_value_or_mode_repair", 0) >= 6
+        and claim_margin_scorecard.get("num_robust_calibrated_or_mode_repair", 0) >= 5
+        and claim_margin_scorecard.get("learned_jepa_calibrated_repair_lower", 0.0) > 0.50
+        and claim_margin_scorecard.get("learned_jepa_value_repair_lower", 0.0) > 1.0
+    )
+    claim_margin_scorecard_evidence = {
+        "num_families": claim_margin_scorecard.get("num_families"),
+        "num_robust_score_gain": claim_margin_scorecard.get("num_robust_score_gain"),
+        "num_robust_real_drop": claim_margin_scorecard.get("num_robust_real_drop"),
+        "num_robust_hallucination_margin": claim_margin_scorecard.get("num_robust_hallucination_margin"),
+        "num_robust_calibrated_or_mode_repair": claim_margin_scorecard.get("num_robust_calibrated_or_mode_repair"),
+        "num_robust_value_or_mode_repair": claim_margin_scorecard.get("num_robust_value_or_mode_repair"),
+        "learned_jepa_robust_hallucination_margin": claim_margin_scorecard.get("learned_jepa_robust_hallucination_margin"),
+        "visual_jepa_robust_hallucination_margin": claim_margin_scorecard.get("visual_jepa_robust_hallucination_margin"),
+        "learned_jepa_calibrated_repair_lower": claim_margin_scorecard.get("learned_jepa_calibrated_repair_lower"),
+        "learned_jepa_value_repair_lower": claim_margin_scorecard.get("learned_jepa_value_repair_lower"),
+        "table": claim_margin_scorecard.get("table"),
+        "figure": claim_margin_scorecard.get("figure"),
+    }
+    add(
+        claims,
+        "claim_margin_scorecard",
+        "Conservative claim-margin scorecard gives interval lower bounds for learned JEPA failure and repair effects.",
+        status(claim_margin_scorecard_ok, bool(claim_margin_scorecard)),
+        json.dumps(claim_margin_scorecard_evidence, sort_keys=True),
+    )
+
     artifact_integrity_ok = (
         artifact_integrity.get("overall_status") == "PASS"
         and artifact_integrity.get("num_fail", 1) == 0
@@ -730,7 +764,7 @@ def main() -> None:
     add(
         claims,
         "artifact_integrity",
-        "Generated artifact-integrity report checks file presence, schemas, central effect sizes, exact-law agreement, intervals, deployment gates, selected-tail diagnostics, rank preservation, inference scaling, over-selection, the central claim bundle, and JEPA validity metadata.",
+        "Generated artifact-integrity report checks file presence, schemas, central effect sizes, exact-law agreement, intervals, deployment gates, selected-tail diagnostics, rank preservation, inference scaling, over-selection, the central claim bundle, conservative claim margins, and JEPA validity metadata.",
         status(artifact_integrity_ok, bool(artifact_integrity)),
         json.dumps(artifact_integrity_evidence, sort_keys=True),
     )
@@ -766,6 +800,7 @@ def main() -> None:
         "inference_scaling_scorecard_exists": inference_scaling_scorecard.get("num_families", 0) >= 6,
         "overselection_scorecard_exists": overselection_scorecard.get("num_families", 0) >= 6,
         "central_claim_scorecard_exists": central_claim_scorecard.get("central_claim_supported") is True,
+        "claim_margin_scorecard_exists": claim_margin_scorecard.get("learned_jepa_robust_hallucination_margin") is True,
         "artifact_integrity_exists": artifact_integrity.get("overall_status") == "PASS",
         "forbidden_hits": forbidden_hits,
     }

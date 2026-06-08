@@ -39,6 +39,7 @@ def test_integrity_contract_tracks_scorecards_and_visual_artifacts():
     assert "inference_scaling_scorecard_summary.json" in integrity.REQUIRED_JSON
     assert "overselection_scorecard_summary.json" in integrity.REQUIRED_JSON
     assert "central_claim_scorecard_summary.json" in integrity.REQUIRED_JSON
+    assert "claim_margin_scorecard_summary.json" in integrity.REQUIRED_JSON
     assert "fig7_visual_jepa_tail_hallucination.png" in integrity.REQUIRED_FIGURES
     assert "fig15_observability_ablation.png" in integrity.REQUIRED_FIGURES
     assert "fig16_tail_false_positive_scorecard.png" in integrity.REQUIRED_FIGURES
@@ -46,3 +47,4 @@ def test_integrity_contract_tracks_scorecards_and_visual_artifacts():
     assert "fig18_inference_scaling_scorecard.png" in integrity.REQUIRED_FIGURES
     assert "fig19_overselection_scorecard.png" in integrity.REQUIRED_FIGURES
     assert "fig20_central_claim_scorecard.png" in integrity.REQUIRED_FIGURES
+    assert "fig21_claim_margin_scorecard.png" in integrity.REQUIRED_FIGURES

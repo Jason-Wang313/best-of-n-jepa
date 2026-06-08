@@ -54,6 +54,7 @@ REQUIRED_JSON = [
     "inference_scaling_scorecard_summary.json",
     "overselection_scorecard_summary.json",
     "central_claim_scorecard_summary.json",
+    "claim_margin_scorecard_summary.json",
 ]
 
 REQUIRED_FIGURES = [
@@ -76,6 +77,7 @@ REQUIRED_FIGURES = [
     "fig18_inference_scaling_scorecard.png",
     "fig19_overselection_scorecard.png",
     "fig20_central_claim_scorecard.png",
+    "fig21_claim_margin_scorecard.png",
 ]
 
 CURVE_COLUMNS = {
@@ -176,7 +178,7 @@ def _write_markdown(path: Path, rows: list[dict[str, Any]], summary: dict[str, A
     lines = [
         "# Artifact Integrity Report",
         "",
-        "This report is generated from existing result artifacts. It checks file presence, table schemas, central effect-size thresholds, exact-law agreement, interval robustness, deployment gates, selected-tail false positives, rank preservation, inference scaling, over-selection, the central claim bundle, and JEPA validity metadata.",
+        "This report is generated from existing result artifacts. It checks file presence, table schemas, central effect-size thresholds, exact-law agreement, interval robustness, deployment gates, selected-tail false positives, rank preservation, inference scaling, over-selection, the central claim bundle, conservative claim margins, and JEPA validity metadata.",
         "",
         "## Summary",
         "",
@@ -235,6 +237,7 @@ def main() -> None:
     inference_scaling = _load_json(out / "inference_scaling_scorecard_summary.json")
     overselection = _load_json(out / "overselection_scorecard_summary.json")
     central_claim = _load_json(out / "central_claim_scorecard_summary.json")
+    claim_margin = _load_json(out / "claim_margin_scorecard_summary.json")
     learned = _load_json(out / "learned_jepa_summary.json")
     visual = _load_json(out / "visual_jepa_summary.json")
     observability = _load_json(out / "observability_ablation_summary.json")
@@ -483,6 +486,68 @@ def main() -> None:
             {
                 "learned_calibrated_repair": central_claim.get("learned_calibrated_repair"),
                 "learned_value_repair": central_claim.get("learned_value_repair"),
+            },
+            sort_keys=True,
+        ),
+    )
+
+    _check(
+        rows,
+        "claim_margins",
+        "families_audited",
+        int(claim_margin.get("num_families", 0)) >= 6,
+        json.dumps({"num_families": claim_margin.get("num_families")}),
+    )
+    _check(
+        rows,
+        "claim_margins",
+        "learned_and_visual_robust",
+        claim_margin.get("learned_jepa_robust_hallucination_margin") is True
+        and claim_margin.get("visual_jepa_robust_hallucination_margin") is True,
+        json.dumps(
+            {
+                "learned_jepa_robust_hallucination_margin": claim_margin.get("learned_jepa_robust_hallucination_margin"),
+                "visual_jepa_robust_hallucination_margin": claim_margin.get("visual_jepa_robust_hallucination_margin"),
+            },
+            sort_keys=True,
+        ),
+    )
+    _check(
+        rows,
+        "claim_margins",
+        "robust_hallucination_count",
+        int(claim_margin.get("num_robust_hallucination_margin", 0)) >= (2 if is_smoke else 3),
+        json.dumps(
+            {
+                "num_robust_hallucination_margin": claim_margin.get("num_robust_hallucination_margin"),
+                "required": 2 if is_smoke else 3,
+            }
+        ),
+    )
+    _check(
+        rows,
+        "claim_margins",
+        "repair_lower_bounds",
+        int(claim_margin.get("num_robust_value_or_mode_repair", 0)) >= 6
+        and int(claim_margin.get("num_robust_calibrated_or_mode_repair", 0)) >= (4 if is_smoke else 5),
+        json.dumps(
+            {
+                "num_robust_value_or_mode_repair": claim_margin.get("num_robust_value_or_mode_repair"),
+                "num_robust_calibrated_or_mode_repair": claim_margin.get("num_robust_calibrated_or_mode_repair"),
+            },
+            sort_keys=True,
+        ),
+    )
+    _check(
+        rows,
+        "claim_margins",
+        "learned_repair_lower_bounds",
+        float(claim_margin.get("learned_jepa_calibrated_repair_lower", 0.0)) > 0.50
+        and float(claim_margin.get("learned_jepa_value_repair_lower", 0.0)) > 1.0,
+        json.dumps(
+            {
+                "learned_jepa_calibrated_repair_lower": claim_margin.get("learned_jepa_calibrated_repair_lower"),
+                "learned_jepa_value_repair_lower": claim_margin.get("learned_jepa_value_repair_lower"),
             },
             sort_keys=True,
         ),

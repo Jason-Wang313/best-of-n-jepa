@@ -88,6 +88,7 @@ COMMANDS: list[tuple[str, list[str]]] = [
     ("experiments/inference_scaling_scorecard.py", []),
     ("experiments/overselection_scorecard.py", []),
     ("experiments/central_claim_scorecard.py", []),
+    ("experiments/claim_margin_scorecard.py", []),
     ("experiments/artifact_integrity.py", []),
     ("scripts/claim_audit.py", []),
 ]

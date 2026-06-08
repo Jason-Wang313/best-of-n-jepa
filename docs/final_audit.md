@@ -17,6 +17,8 @@ Additional finalization guard: after adding selected-tail false-positive diagnos
 
 Post-central-claim-bundle verification: after adding `experiments/central_claim_scorecard.py`, Figure 20, and the central-claim audit checks, `python experiments/central_claim_scorecard.py`, `python experiments/artifact_integrity.py`, `bash scripts/run_claim_audit.sh`, and `pytest` passed. The strict claim audit now reports `central_claim_scorecard_exists=True`, 21 supported promotable claims, and `forbidden_hits=[]`; artifact integrity reports 113 checks and 0 failures.
 
+Post-claim-margin verification: the repository now includes `experiments/claim_margin_scorecard.py`, Figure 21, and a conservative interval-margin audit for the central claim. The generated canonical margin scorecard reports learned JEPA score-gain lower bound `2.1619`, real-change upper bound `-0.7431`, tail-calibrated repair lower bound `1.3327`, and value-shaped repair lower bound `1.7306`.
+
 ## Artifact Inventory
 
 Key JSON artifacts:
@@ -38,6 +40,7 @@ Key JSON artifacts:
 - `results/inference_scaling_scorecard_summary.json`
 - `results/overselection_scorecard_summary.json`
 - `results/central_claim_scorecard_summary.json`
+- `results/claim_margin_scorecard_summary.json`
 - `results/artifact_integrity_summary.json`
 
 Key CSV artifacts:
@@ -69,6 +72,7 @@ Key CSV artifacts:
 - `results/tables/inference_scaling_scorecard.csv`
 - `results/tables/overselection_scorecard.csv`
 - `results/tables/central_claim_scorecard.csv`
+- `results/tables/claim_margin_scorecard.csv`
 - `results/tables/artifact_integrity_checks.csv`
 
 Key Markdown reports:
@@ -82,6 +86,7 @@ Key Markdown reports:
 - `results/inference_scaling_scorecard.md`
 - `results/overselection_scorecard.md`
 - `results/central_claim_scorecard.md`
+- `results/claim_margin_scorecard.md`
 - `results/artifact_integrity_report.md`
 
 Paper-critical figures:
@@ -106,6 +111,7 @@ Paper-critical figures:
 - `results/figures/fig18_inference_scaling_scorecard.png`
 - `results/figures/fig19_overselection_scorecard.png`
 - `results/figures/fig20_central_claim_scorecard.png`
+- `results/figures/fig21_claim_margin_scorecard.png`
 
 Paper-support documents:
 
@@ -466,7 +472,7 @@ Integrity summary:
 - Overall status: PASS.
 - Checks passed: 113.
 - Checks failed: 0.
-- The audit covers required files, curve schemas, aggregate schemas, central effect-size thresholds, exact-law agreement, interval robustness, deployment gates, selected-tail false-positive checks, rank-preservation checks, inference-scaling checks, over-selection checks, central-claim bundle checks, observability-ablation thresholds, JEPA validity metadata, visual JEPA metadata, and paper-support documents.
+- The audit covers required files, curve schemas, aggregate schemas, central effect-size thresholds, exact-law agreement, interval robustness, deployment gates, selected-tail false-positive checks, rank-preservation checks, inference-scaling checks, over-selection checks, central-claim bundle checks, conservative claim-margin checks, observability-ablation thresholds, JEPA validity metadata, visual JEPA metadata, and paper-support documents.
 - Boundary: this is an internal consistency check, not external robotics validation.
 
 ## Learned JEPA Validity Checklist
@@ -539,6 +545,7 @@ Canonical claim audit result:
 - Inference-scaling scorecard claims: SUPPORTED.
 - Over-selection scorecard claims: SUPPORTED.
 - Central-claim scorecard claims: SUPPORTED.
+- Conservative claim-margin scorecard claims: SUPPORTED.
 - Artifact-integrity claims: SUPPORTED.
 - Not-WAM-clone checks: SUPPORTED.
 - Optional benchmark claims: UNSUPPORTED boundary, kept as future work.
@@ -571,6 +578,7 @@ What is strong:
 - An inference-scaling scorecard now audits marginal real-utility value, score monotonicity, and stop-rule triggers as `N` grows.
 - An over-selection scorecard now identifies real-utility peak `N`, high-N loss after that peak, and latent-score gain after the real peak.
 - A central-claim scorecard now compresses the main paper sentence into nine auditable components, all supported in the canonical toy artifacts.
+- A conservative claim-margin scorecard now reports lower-bound margins for score gains and repairs, and upper-bound margins for real-utility changes.
 - An artifact-integrity report now verifies the generated result bundle, schemas, thresholds, and JEPA validity metadata.
 - The audit discipline is much stronger than a demo-first repo.
 

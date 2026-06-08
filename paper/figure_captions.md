@@ -121,3 +121,9 @@ Over-selection scorecard. The figure compares the candidate count where real uti
 `results/figures/fig20_central_claim_scorecard.png`
 
 Central-claim scorecard. The figure compresses the paper's main sentence into auditable components, including learned JEPA validity, learned high-N tail hallucination, selected-tail repair, cross-family distortion, exact-law checks, and deployment gates.
+
+## Figure 21
+
+`results/figures/fig21_claim_margin_scorecard.png`
+
+Conservative claim-margin scorecard. The figure reports interval lower bounds for raw latent score gains and repair effects, plus upper bounds for real-utility change. Learned JEPA and visual JEPA retain the score-up/utility-down and repair pattern under this conservative toy interval arithmetic.

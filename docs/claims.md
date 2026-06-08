@@ -32,10 +32,11 @@ The claim audit separates:
 14. inference-scaling scorecard claims;
 15. over-selection scorecard claims;
 16. central-claim scorecard claims;
-17. artifact-integrity claims;
-18. optional benchmark claims;
-19. unsupported future robotics claims;
-20. forbidden/overclaim checks.
+17. conservative claim-margin scorecard claims;
+18. artifact-integrity claims;
+19. optional benchmark claims;
+20. unsupported future robotics claims;
+21. forbidden/overclaim checks.
 
 Promotable claims must be `SUPPORTED` for `scripts/run_claim_audit.sh --fail-on-error` to pass. Unsupported future claims are kept as explicit non-claims and do not become paper results.
 
@@ -73,6 +74,7 @@ Support requires artifacts showing:
 - `inference_scaling_scorecard_summary.json`: candidate-count marginal value, score-up/utility-down, stop-rule, and high-N repair counts across core families.
 - `overselection_scorecard_summary.json`: real-utility peak `N`, high-N over-selection loss, post-peak latent-score gain, and repair counts across core families.
 - `central_claim_scorecard_summary.json`: generated audit of the exact paper claim sentence across learned JEPA validity, learned high-N failure, repair, selected-tail distortion, inference pressure, exact-law checks, and deployment gates.
+- `claim_margin_scorecard_summary.json`: conservative interval lower-bound/upper-bound audit for score gains, real-utility drops, high-N regret, tail rank, exact-law error, and repair margins.
 - `artifact_integrity_summary.json`: generated file/schema/effect-size/exact-law/interval/gate/JEPA-validity consistency report.
 - `claims_status.json`: grouped claims and not-WAM-clone checks.
 

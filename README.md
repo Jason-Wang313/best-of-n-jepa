@@ -64,6 +64,7 @@ The strongest learned JEPA-style artifact is `results/tables/learned_jepa_aggreg
 - The inference-scaling scorecard audits marginal value of additional candidates. All six raw latent scorers have positive score gain and positive selected-score marginal steps at every doubling, yet all six have at least one negative real-utility marginal step and all six stop rules trigger before `N=64`.
 - The over-selection scorecard locates the real-utility peak before high `N`. Five of six raw families peak before `N=64`; five have over-selection loss above `0.03`, four have severe loss above `0.50`, and latent score keeps improving after the real peak in five families.
 - The central-claim scorecard compresses the paper sentence into nine auditable components. All nine are supported in the canonical toy artifacts; the learned JEPA raw scorer has score gain `2.820736`, real-utility change `-0.826805`, high-N regret `1.826368`, calibrated repair `1.474833`, and value-shaped repair `1.826348`.
+- The conservative claim-margin scorecard uses interval arithmetic on aggregate seed intervals. Learned JEPA has score-gain lower bound `2.1619`, real-change upper bound `-0.7431`, calibrated repair lower bound `1.3327`, and value-shaped repair lower bound `1.7306`.
 - The exact-law scorecard audits 245 aggregate rows across six families. Worst exact-vs-Monte-Carlo real-utility MAE is `0.006609`; worst selected-score MAE is `0.008388`.
 - The interval scorecard shows the three main failure families survive conservative confidence-interval checks, while all five families have interval-supported large regret, weak tail rank, and value-shaped repair.
 - The deployment-gate scorecard flags all five raw high-N latent planners as `block_high_n` or `collect_pilot_labels`; value-shaped scoring improves all five to `allow_high_n` in the toy artifacts.
@@ -93,6 +94,7 @@ These are CPU toy findings. They do not establish physical deployment, broad rob
 - `results/figures/fig18_inference_scaling_scorecard.png`
 - `results/figures/fig19_overselection_scorecard.png`
 - `results/figures/fig20_central_claim_scorecard.png`
+- `results/figures/fig21_claim_margin_scorecard.png`
 
 ## Core Experiments
 
@@ -112,6 +114,7 @@ These are CPU toy findings. They do not establish physical deployment, broad rob
 - `inference_scaling_scorecard`: compact marginal-value and stop-rule audit for adding more latent candidates.
 - `overselection_scorecard`: compact audit of real-utility peak `N`, high-N over-selection loss, and score gain after the real peak.
 - `central_claim_scorecard`: compact audit of the paper's central one-sentence claim across learned JEPA validity, tail hallucination, repair, selected-tail distortion, exact-law checks, and deployment gates.
+- `claim_margin_scorecard`: compact conservative-margin audit using interval lower bounds for score gains and repairs, and upper bounds for real-utility drops and exact-law error.
 - `artifact_integrity`: compact consistency audit for generated artifacts, table schemas, central thresholds, and paper-support files.
 
 ## Artifact Layout
@@ -128,6 +131,7 @@ These are CPU toy findings. They do not establish physical deployment, broad rob
 - Inference-scaling scorecard: `results/inference_scaling_scorecard.md`
 - Over-selection scorecard: `results/overselection_scorecard.md`
 - Central claim scorecard: `results/central_claim_scorecard.md`
+- Claim margin scorecard: `results/claim_margin_scorecard.md`
 - Artifact integrity report: `results/artifact_integrity_report.md`
 - Claim audit: `results/claims_status.json` and `results/claims_status.md`
 - Final audit: `docs/final_audit.md`

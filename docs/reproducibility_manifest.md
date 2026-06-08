@@ -47,6 +47,7 @@ Smoke artifacts use the same layout under `results/smoke/`.
 | Inference scaling marginal value | `experiments/inference_scaling_scorecard.py` | `results/figures/fig18_inference_scaling_scorecard.png` |
 | Over-selection after real peak | `experiments/overselection_scorecard.py` | `results/figures/fig19_overselection_scorecard.png` |
 | Central claim evidence bundle | `experiments/central_claim_scorecard.py` | `results/figures/fig20_central_claim_scorecard.png` |
+| Conservative claim margins | `experiments/claim_margin_scorecard.py` | `results/figures/fig21_claim_margin_scorecard.png` |
 | Artifact integrity | `experiments/artifact_integrity.py` | `results/figures/fig14_artifact_integrity.png` |
 
 ## Determinism Notes

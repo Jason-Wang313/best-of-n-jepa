@@ -1,11 +1,11 @@
 # Artifact Integrity Report
 
-This report is generated from existing result artifacts. It checks file presence, table schemas, central effect-size thresholds, exact-law agreement, interval robustness, deployment gates, selected-tail false positives, rank preservation, inference scaling, over-selection, the central claim bundle, and JEPA validity metadata.
+This report is generated from existing result artifacts. It checks file presence, table schemas, central effect-size thresholds, exact-law agreement, interval robustness, deployment gates, selected-tail false positives, rank preservation, inference scaling, over-selection, the central claim bundle, conservative claim margins, and JEPA validity metadata.
 
 ## Summary
 
 - Overall status: `PASS`
-- Checks passed: `113`
+- Checks passed: `120`
 - Checks failed: `0`
 - Figure: `results\figures\fig14_artifact_integrity.png`
 
@@ -29,6 +29,7 @@ This report is generated from existing result artifacts. It checks file presence
 | files | inference_scaling_scorecard_summary.json | PASS | C:\Users\wangz\latent-best-of-n-jepa\results\inference_scaling_scorecard_summary.json |
 | files | overselection_scorecard_summary.json | PASS | C:\Users\wangz\latent-best-of-n-jepa\results\overselection_scorecard_summary.json |
 | files | central_claim_scorecard_summary.json | PASS | C:\Users\wangz\latent-best-of-n-jepa\results\central_claim_scorecard_summary.json |
+| files | claim_margin_scorecard_summary.json | PASS | C:\Users\wangz\latent-best-of-n-jepa\results\claim_margin_scorecard_summary.json |
 | files | latent_distortion_curves.csv | PASS | C:\Users\wangz\latent-best-of-n-jepa\results\tables\latent_distortion_curves.csv |
 | files | learned_jepa_curves.csv | PASS | C:\Users\wangz\latent-best-of-n-jepa\results\tables\learned_jepa_curves.csv |
 | files | visual_jepa_curves.csv | PASS | C:\Users\wangz\latent-best-of-n-jepa\results\tables\visual_jepa_curves.csv |
@@ -60,6 +61,7 @@ This report is generated from existing result artifacts. It checks file presence
 | files | fig18_inference_scaling_scorecard.png | PASS | C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig18_inference_scaling_scorecard.png |
 | files | fig19_overselection_scorecard.png | PASS | C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig19_overselection_scorecard.png |
 | files | fig20_central_claim_scorecard.png | PASS | C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig20_central_claim_scorecard.png |
+| files | fig21_claim_margin_scorecard.png | PASS | C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig21_claim_margin_scorecard.png |
 | schemas | latent_distortion_curves.csv | PASS | curve table has required selected-tail columns |
 | schemas | learned_jepa_curves.csv | PASS | curve table has required selected-tail columns |
 | schemas | visual_jepa_curves.csv | PASS | curve table has required selected-tail columns |
@@ -116,6 +118,11 @@ This report is generated from existing result artifacts. It checks file presence
 | central_claim | no_unsupported_components | PASS | {"num_unsupported": 0} |
 | central_claim | learned_failure_strength | PASS | {"learned_high_n_regret": 1.826368264327892, "learned_raw_real_change": -0.82680547178998, "learned_raw_score_gain": 2.8207357711029672} |
 | central_claim | learned_repair_strength | PASS | {"learned_calibrated_repair": 1.4748326904145086, "learned_value_repair": 1.8263475898615233} |
+| claim_margins | families_audited | PASS | {"num_families": 6} |
+| claim_margins | learned_and_visual_robust | PASS | {"learned_jepa_robust_hallucination_margin": true, "visual_jepa_robust_hallucination_margin": true} |
+| claim_margins | robust_hallucination_count | PASS | {"num_robust_hallucination_margin": 3, "required": 3} |
+| claim_margins | repair_lower_bounds | PASS | {"num_robust_calibrated_or_mode_repair": 5, "num_robust_value_or_mode_repair": 6} |
+| claim_margins | learned_repair_lower_bounds | PASS | {"learned_jepa_calibrated_repair_lower": 1.3326902673506291, "learned_jepa_value_repair_lower": 1.7305588574562623} |
 | observability | hidden_blind_failure | PASS | {"hidden_blind_high_n_regret": 1.6605573905510018, "hidden_blind_real_change": -0.6609945980130898, "hidden_blind_score_gain": 1.4697762438428301} |
 | observability | mode_observability_repairs_tail | PASS | {"mode_aware_minus_hidden_blind_real": 1.660536716084633, "regret_reduction": 1.660536716084633, "supports_observability_mechanism": true, "tail_gap_improvement": 1.3683980892501166} |
 | jepa_validity | learned_encoder | PASS | {"latent_space_prediction_and_scoring": true, "learned_action_conditioned_predictor": true, "learned_latent_encoder": true, "predictive_target_embedding": true, "raw_reconstruction_main_objective": false} |
