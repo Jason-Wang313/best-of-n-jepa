@@ -1,0 +1,33 @@
+{
+  "aggregate_csv": "results\\tables\\multimodal_latent_aggregate.csv",
+  "collapsed_optimistic_high_n_risk_detected": true,
+  "curves_csv": "results\\tables\\multimodal_latent_curves.csv",
+  "experiment": "multimodal_latent_futures",
+  "figure": "results\\figures\\multimodal_latent_curves.png",
+  "label": "controlled latent-planning toy",
+  "risk_records": [
+    {
+      "deployment_gate": "collect_pilot_labels",
+      "high_n_gap_to_mode_preserving": 0.44672885168353327,
+      "risk_detected": true,
+      "tail_rank_correlation": -0.13648459001230892
+    },
+    {
+      "deployment_gate": "collect_pilot_labels",
+      "high_n_gap_to_mode_preserving": 0.48989620241226706,
+      "risk_detected": true,
+      "tail_rank_correlation": -0.1591869121991509
+    },
+    {
+      "deployment_gate": "collect_pilot_labels",
+      "high_n_gap_to_mode_preserving": 0.5337084014063336,
+      "risk_detected": true,
+      "tail_rank_correlation": -0.31594694796364575
+    }
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ]
+}

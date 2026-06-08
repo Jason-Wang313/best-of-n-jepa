@@ -1,0 +1,59 @@
+{
+  "acceptance": {
+    "N_max": 64,
+    "N_min": 1,
+    "acceptance_failure_case": true,
+    "acceptance_repair_case": true,
+    "failure_latent_score_improves": true,
+    "failure_real_worsens_or_saturates": true,
+    "failure_scorer": "shortcut_latent",
+    "repair_better_high_n": true,
+    "repair_scorer": "value_shaped_latent"
+  },
+  "aggregate_csv": "results\\tables\\latent_distortion_aggregate.csv",
+  "curves_csv": "results\\tables\\latent_distortion_curves.csv",
+  "experiment": "latent_bottleneck_distortion",
+  "figure": "results\\figures\\latent_distortion_curves.png",
+  "label": "controlled latent-planning toy",
+  "n_values": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "scorer_summary": {
+    "calibrated_shortcut_latent": {
+      "any_tail_hallucination": false,
+      "mean_high_n_regret": 0.3376472575011798,
+      "supported_by_seed_count": 3
+    },
+    "good_latent": {
+      "any_tail_hallucination": false,
+      "mean_high_n_regret": 2.0674466368886257e-05,
+      "supported_by_seed_count": 3
+    },
+    "lossy_latent": {
+      "any_tail_hallucination": false,
+      "mean_high_n_regret": 0.38515125902832376,
+      "supported_by_seed_count": 3
+    },
+    "shortcut_latent": {
+      "any_tail_hallucination": true,
+      "mean_high_n_regret": 1.6605573905510018,
+      "supported_by_seed_count": 3
+    },
+    "value_shaped_latent": {
+      "any_tail_hallucination": false,
+      "mean_high_n_regret": 2.0674466368886257e-05,
+      "supported_by_seed_count": 3
+    }
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ]
+}

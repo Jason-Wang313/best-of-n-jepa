@@ -1,0 +1,15 @@
+{
+  "aggregate_csv": "results\\tables\\representation_comparison_aggregate.csv",
+  "baseline_name": "state_space_planner_baseline",
+  "curves_csv": "results\\tables\\representation_comparison_curves.csv",
+  "experiment": "representation_space_planning_comparison",
+  "figure": "results\\figures\\representation_comparison_curves.png",
+  "label": "controlled latent-planning toy",
+  "repair_success": true,
+  "repair_success_seed_count": 3,
+  "seeds": [
+    1,
+    2,
+    3
+  ]
+}

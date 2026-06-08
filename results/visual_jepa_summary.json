@@ -1,0 +1,34 @@
+{
+  "aggregate_csv": "results\\tables\\visual_jepa_aggregate.csv",
+  "calibrated_repair_seed_count": 3,
+  "curves_csv": "results\\tables\\visual_jepa_curves.csv",
+  "experiment": "visual_jepa_style_latent_planning",
+  "figure": "results\\figures\\visual_jepa_curves.png",
+  "grid": 12,
+  "jepa_validity_checklist": {
+    "latent_space_prediction_and_scoring": true,
+    "learned_action_conditioned_predictor": true,
+    "learned_latent_encoder": true,
+    "predictive_target_embedding": true,
+    "raw_reconstruction_main_objective": false,
+    "visual_observations": true
+  },
+  "label": "JEPA-style visual toy",
+  "loss_decreased_seed_count": 3,
+  "main_score": "negative_visual_target_embedding_energy",
+  "no_raw_reconstruction_objective": true,
+  "objective": "joint_embedding_prediction_from_flattened_visual_observations",
+  "paper_figures": {
+    "fig7_visual_hallucination": "results\\figures\\fig7_visual_jepa_tail_hallucination.png",
+    "fig8_visual_repair": "results\\figures\\fig8_visual_jepa_repair_comparison.png",
+    "fig9_visual_tail_diagnostics": "results\\figures\\fig9_visual_jepa_tail_diagnostics.png"
+  },
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "shortcut_note": "Raw visual JEPA scoring compares predicted future embeddings to a decoy-centered visual target, testing visual shortcut rank distortion.",
+  "tail_calibrated_repair_seed_count": 3,
+  "training_csv": "results\\tables\\visual_jepa_training.csv"
+}

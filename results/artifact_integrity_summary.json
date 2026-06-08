@@ -1,0 +1,10 @@
+{
+  "failed_checks": [],
+  "figure": "results\\figures\\fig14_artifact_integrity.png",
+  "markdown": "results\\artifact_integrity_report.md",
+  "num_checks": 113,
+  "num_fail": 0,
+  "num_pass": 113,
+  "overall_status": "PASS",
+  "table": "results\\tables\\artifact_integrity_checks.csv"
+}

@@ -1,0 +1,87 @@
+{
+  "N_max": 64,
+  "N_min": 1,
+  "aggregate_csv": "results\\tables\\observability_ablation_aggregate.csv",
+  "alphas": [
+    {
+      "alpha": 0.0,
+      "high_n_real": -0.5138076788553841,
+      "high_n_regret": 1.6605573905510018,
+      "latent_tail_gap": -0.5995328533422833,
+      "real_change": -0.6609945980130898,
+      "score_gain": 1.4697762438428301,
+      "scorer": "observability_alpha_0.00",
+      "tail_rank": 0.10989765007664505
+    },
+    {
+      "alpha": 0.25,
+      "high_n_real": -0.35209385478241456,
+      "high_n_regret": 1.4988435664780322,
+      "latent_tail_gap": -0.563802608333079,
+      "real_change": -0.4992807739401202,
+      "score_gain": 0.9458890271264799,
+      "scorer": "observability_alpha_0.25",
+      "tail_rank": 0.20555425726040188
+    },
+    {
+      "alpha": 0.5,
+      "high_n_real": -0.1362803422335673,
+      "high_n_regret": 1.2830300539291848,
+      "latent_tail_gap": 0.17293440784050648,
+      "real_change": -0.28346726139127293,
+      "score_gain": 0.4774968968342537,
+      "scorer": "observability_alpha_0.50",
+      "tail_rank": -0.3572138412592541
+    },
+    {
+      "alpha": 0.75,
+      "high_n_real": 1.1081928254467728,
+      "high_n_regret": 0.038556886248844645,
+      "latent_tail_gap": 0.7913541740487932,
+      "real_change": 0.9610059062890672,
+      "score_gain": 0.7334012752692075,
+      "scorer": "observability_alpha_0.75",
+      "tail_rank": 0.0708858201663616
+    },
+    {
+      "alpha": 1.0,
+      "high_n_real": 1.1467290372292487,
+      "high_n_regret": 2.0674466368886257e-05,
+      "latent_tail_gap": 0.7688652359078333,
+      "real_change": 0.9995421180715431,
+      "score_gain": 1.1492796061613781,
+      "scorer": "observability_alpha_1.00",
+      "tail_rank": 0.07670419036283492
+    }
+  ],
+  "boundary": "controlled representation observability ablation, not a learned JEPA-style experiment",
+  "curves_csv": "results\\tables\\observability_ablation_curves.csv",
+  "experiment": "hidden_mode_observability_ablation",
+  "figure": "results\\figures\\fig15_observability_ablation.png",
+  "hidden_blind_high_n_regret": 1.6605573905510018,
+  "hidden_blind_real_change": -0.6609945980130898,
+  "hidden_blind_score_gain": 1.4697762438428301,
+  "hidden_blind_tail_rank": 0.10989765007664505,
+  "label": "controlled latent-planning toy",
+  "mode_aware_high_n_regret": 2.0674466368886257e-05,
+  "mode_aware_minus_hidden_blind_real": 1.660536716084633,
+  "mode_aware_tail_rank": 0.07670419036283492,
+  "n_values": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64
+  ],
+  "regret_reduction": 1.660536716084633,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "supports_observability_mechanism": true,
+  "tail_gap_improvement": 1.3683980892501166,
+  "tail_rank_improvement": -0.03319345971381013
+}

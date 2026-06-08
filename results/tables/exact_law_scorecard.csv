@@ -1,0 +1,7 @@
+aggregate_csv,all_real_mae_below_0_03,all_score_mae_below_0_03,family,max_exact_vs_mc_real_mae,max_exact_vs_mc_score_mae,max_high_n_regret,mean_exact_vs_mc_real_mae,mean_exact_vs_mc_score_mae,min_tail_rank_correlation,num_rows,num_scorers
+results\tables\latent_distortion_aggregate.csv,True,True,controlled_latent_distortion,0.0034123547868305,0.0074141356563635,1.6605573905510018,0.00300320822108858,0.004911195208365041,-0.0854584417090346,35,5
+results\tables\learned_jepa_aggregate.csv,True,True,learned_jepa,0.0066088047575072,0.0067780632395793,1.826368264327892,0.0034218546592310853,0.0039551281941944,-0.1529704285784106,49,7
+results\tables\visual_jepa_aggregate.csv,True,True,visual_jepa,0.006045904412853,0.0083879752205087,1.73462745732577,0.00419910041907325,0.00478929138700125,-0.0935080788668232,56,8
+results\tables\multimodal_latent_aggregate.csv,True,True,multimodal_latent,0.0028697118777499,0.0056506807481129,0.4901318263004135,0.0027718914714372,0.004780002239076199,-0.2038728167250352,21,3
+results\tables\observability_ablation_aggregate.csv,True,True,observability_ablation,0.0053105398717177,0.0038847671605504,1.6605573905510018,0.00367104560908968,0.0023505118380985996,-0.3572138412592541,35,5
+results\tables\representation_comparison_aggregate.csv,True,True,representation_comparison,0.005831108300086,0.0054393118852099,0.9007978304423612,0.0033337147928019857,0.004009035706974772,-0.106527102447535,49,7

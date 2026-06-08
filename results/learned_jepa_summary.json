@@ -1,0 +1,43 @@
+{
+  "aggregate_csv": "results\\tables\\learned_jepa_aggregate.csv",
+  "calibrated_repair_seed_count": 3,
+  "calibrated_repair_supported": true,
+  "calibration_budget_aggregate_csv": "results\\tables\\learned_jepa_calibration_budget_aggregate.csv",
+  "calibration_budget_csv": "results\\tables\\learned_jepa_calibration_budget.csv",
+  "curves_csv": "results\\tables\\learned_jepa_curves.csv",
+  "experiment": "learned_jepa_style_latent_planning",
+  "figure": "results\\figures\\learned_jepa_curves.png",
+  "jepa_validity_checklist": {
+    "latent_space_prediction_and_scoring": true,
+    "learned_action_conditioned_predictor": true,
+    "learned_latent_encoder": true,
+    "predictive_target_embedding": true,
+    "raw_reconstruction_main_objective": false
+  },
+  "label": "JEPA-style",
+  "loss_decreased_seed_count": 3,
+  "main_score": "negative_shortcut_task_embedding_energy",
+  "no_raw_reconstruction_objective": true,
+  "objective": "joint_embedding_prediction",
+  "paper_figures": {
+    "fig1_hallucination": "results\\figures\\fig1_learned_jepa_tail_hallucination.png",
+    "fig2_repair": "results\\figures\\fig2_learned_jepa_repair_comparison.png",
+    "fig3_tail_diagnostics": "results\\figures\\fig3_learned_jepa_tail_diagnostics.png",
+    "fig4_exact_law": "results\\figures\\fig4_learned_jepa_exact_law_validation.png",
+    "fig6_pilot_budget": "results\\figures\\fig6_learned_jepa_pilot_budget.png"
+  },
+  "pilot_budget_states": [
+    2,
+    4,
+    6
+  ],
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "tail_calibrated_repair_seed_count": 3,
+  "tail_calibrated_repair_supported": true,
+  "task_embedding_note": "The learned JEPA scorer uses a shortcut task embedding in latent space to test latent-real rank distortion.",
+  "training_csv": "results\\tables\\learned_jepa_training.csv"
+}
