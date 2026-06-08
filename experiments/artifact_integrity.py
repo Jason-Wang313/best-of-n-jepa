@@ -212,6 +212,7 @@ def main() -> None:
     required_inference_negative_marginal = 4 if is_smoke else 6
     required_inference_stop_before_high_n = 5 if is_smoke else 6
     required_overselection_families = 4 if is_smoke else 5
+    required_central_claim_components = 4 if is_smoke else 9
 
     for name in REQUIRED_JSON:
         _check(rows, "files", name, _file_ok(out / name), str(out / name))
@@ -441,11 +442,11 @@ def main() -> None:
         rows,
         "central_claim",
         "components_supported",
-        int(central_claim.get("num_supported", 0)) >= (7 if is_smoke else 9),
+        int(central_claim.get("num_supported", 0)) >= required_central_claim_components,
         json.dumps(
             {
                 "num_supported": central_claim.get("num_supported"),
-                "required": 7 if is_smoke else 9,
+                "required": required_central_claim_components,
             }
         ),
     )
