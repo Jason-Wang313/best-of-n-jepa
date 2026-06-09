@@ -47,6 +47,14 @@ For tests:
 pytest
 ```
 
+For the anonymous ICLR-style submission package:
+
+```bash
+python scripts/build_paper.py --target iclr-submission
+```
+
+This writes `build/paper/best-of-n-jepa-iclr-submission.pdf`, `build/supplement/best-of-n-jepa-anonymous-supplement.zip`, and exports those two artifacts to Downloads. Use `--check-only` to run the submission-readiness checks without exporting.
+
 ## Key Results
 
 The strongest learned JEPA-style artifact is `results/tables/learned_jepa_aggregate.csv`.

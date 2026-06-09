@@ -12,7 +12,8 @@ This repository is designed for CPU-first regeneration. The canonical run is ser
 | `python experiments/acceptance_criteria_scorecard.py` | Regenerate the paper-strengthening acceptance gate. | PASS in `docs/final_audit.md` |
 | `python scripts/claim_audit.py --fail-on-error` | Regenerate `results/claims_status.md` and `results/claims_status.json`. | PASS in `docs/final_audit.md` |
 | `python -m pytest -q` | Unit tests for theorem identities, diagnostics, and reproducibility. | PASS in `docs/final_audit.md` |
-| `python scripts/build_paper.py` | Compile the LaTeX manuscript under `paper/` and export `best-of-n-jepa.pdf` to Downloads. | PASS in `docs/final_audit.md` |
+| `python scripts/build_paper.py --target iclr-submission` | Compile the anonymous ICLR manuscript, build the anonymous supplement zip, run submission-readiness checks, and export the two submission artifacts to Downloads. | PASS in local submission-readiness check |
+| `python scripts/build_paper.py --check-only` | Run the ICLR PDF and supplement checks without exporting to Downloads. | PASS in local submission-readiness check |
 
 ## Artifact Contract
 
@@ -70,7 +71,7 @@ Smoke artifacts use the same layout under `results/smoke/`.
 - The full profile uses the canonical CPU-scale defaults in `scripts/run_all.sh`.
 - Exact finite-pool expectations are deterministic from the generated score/utility pools.
 - Monte Carlo columns are seeded checks of the exact law and are reported with errors/intervals rather than used for monotonic selected-score claims.
-- Paper build intermediates are written under `build/paper/`, which is ignored. The exported artifact is exactly `best-of-n-jepa.pdf` in the user's Downloads directory.
+- Paper build intermediates are written under `build/paper/`, and the anonymous supplement is written under `build/supplement/`; both directories are ignored. The exported submission artifacts are exactly `best-of-n-jepa-iclr-submission.pdf` and `best-of-n-jepa-anonymous-supplement.zip` in the user's Downloads directory.
 
 ## Environment Boundary
 

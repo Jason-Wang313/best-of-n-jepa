@@ -1,13 +1,12 @@
-\documentclass[10pt]{article}
+\documentclass{article}
 
-\usepackage[margin=1in]{geometry}
+\usepackage{iclr2026_conference,times}
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsthm}
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage[numbers,sort&compress]{natbib}
 \usepackage{url}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
@@ -16,8 +15,9 @@
 \newcommand{\R}{\mathbb{R}}
 
 \title{When More Latent Imagination Hurts:\\ Best-of-$N$ Inference Laws for JEPA-Style World-Model Planning}
-\author{Jason Wang}
-\date{}
+
+% Kept anonymous for initial double-blind review. Do not uncomment \iclrfinalcopy.
+\author{Anonymous authors\\Paper under double-blind review}
 
 \begin{document}
 \maketitle
@@ -206,6 +206,21 @@ Calibration uses pilot real-utility labels. The no-value safe scorer removes the
 
 Best-of-$N$ latent planning is a selection procedure. Its real utility is controlled by the joint distribution of latent score and true utility in the selected tail, not only by prediction loss or average score correlation. The finite tie-aware law makes that dependence exact for fixed candidate pools. Across controlled toys, learned JEPA-style artifacts, nonlinear visual observations, and guarded classic control, the generated artifacts show that more latent candidates can improve the selected latent score while harming or failing to improve real utility. The same artifacts also show a sober repair path: selected-tail pilot calibration, uncertainty penalties, false-positive penalties, and task-aware representation signals help only when they change the ordering of candidates that high $N$ will actually select.
 
+\section*{Ethics Statement}
+
+This paper studies failure diagnostics and repair mechanisms for latent planning in controlled CPU-scale artifacts and Gymnasium classic-control environments. The work does not involve human subjects, private user data, real-robot deployment, or claims of safety in physical systems. A foreseeable risk is over-reading toy repair results as deployment guarantees; the manuscript therefore states explicit non-claims about robotics, Fetch, Meta-World, broad benchmark validation, universal JEPA training, and universal repair.
+
+\section*{Reproducibility Statement}
+
+The anonymized supplement contains source code, experiment scripts, tests, generated result tables and figures used by the paper, and reproduction instructions. The main verification commands are \texttt{python -m compileall src experiments scripts tests -q}, \texttt{python -m pytest -q}, \texttt{python experiments/acceptance\_criteria\_scorecard.py}, \texttt{python experiments/artifact\_integrity.py}, \texttt{python scripts/claim\_audit.py --fail-on-error}, and \texttt{python scripts/build\_paper.py --target iclr-submission}. Experiments are deterministic for the configured seeds and are designed for CPU execution; the optional external benchmark uses Gymnasium classic control only.
+
+\section*{LLM Usage Statement}
+
+LLM assistance was used during manuscript preparation, claim tightening, code editing, and submission-package preparation. Human oversight determined the paper's claims, scope boundaries, experiment artifacts, and final submission contents. No LLM-generated text or code was accepted without local verification against the repository artifacts.
+
+\bibliographystyle{paper/iclr2026_conference}
+\bibliography{paper/references}
+
 \appendix
 \section{Audit and Reproducibility Details}
 
@@ -251,10 +266,11 @@ python -m pytest -q
 python experiments/acceptance_criteria_scorecard.py
 python experiments/artifact_integrity.py
 python scripts/claim_audit.py --fail-on-error
-python scripts/build_paper.py
+python scripts/build_paper.py --target iclr-submission
 \end{verbatim}
 
-\bibliographystyle{plainnat}
-\bibliography{paper/references}
+\section{Reviewer-Facing Artifact Map}
+
+The anonymous supplement is organized for paper review rather than as a public repository pointer. The top-level \texttt{README.md} gives setup and reproduction commands. The \texttt{src/}, \texttt{experiments/}, \texttt{scripts/}, and \texttt{tests/} directories contain the implementation, canonical artifact generators, build and audit scripts, and unit tests. The \texttt{results/} directory contains the generated JSON summaries, CSV tables, and selected figures cited by the manuscript. The \texttt{docs/} directory contains claim traceability and reproducibility notes with local paths and public repository metadata removed. Build caches, Git metadata, local machine paths, LaTeX intermediates, and Downloads exports are excluded.
 
 \end{document}
