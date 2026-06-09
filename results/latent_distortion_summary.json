@@ -40,9 +40,19 @@
       "mean_high_n_regret": 0.38515125902832376,
       "supported_by_seed_count": 3
     },
+    "safe_tail_calibrated_shortcut_latent": {
+      "any_tail_hallucination": false,
+      "mean_high_n_regret": 0.005820027898255198,
+      "supported_by_seed_count": 3
+    },
     "shortcut_latent": {
       "any_tail_hallucination": true,
       "mean_high_n_regret": 1.6605573905510018,
+      "supported_by_seed_count": 3
+    },
+    "tail_calibrated_shortcut_latent": {
+      "any_tail_hallucination": false,
+      "mean_high_n_regret": 0.34126538017082925,
       "supported_by_seed_count": 3
     },
     "value_shaped_latent": {

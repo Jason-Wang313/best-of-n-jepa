@@ -1,0 +1,47 @@
+{
+  "aggregate_csv": "results\\tables\\visual_nonlinear_jepa_aggregate.csv",
+  "curves_csv": "results\\tables\\visual_nonlinear_jepa_curves.csv",
+  "experiment": "visual_nonlinear_jepa_style_latent_planning",
+  "figure": "results\\figures\\visual_nonlinear_jepa_curves.png",
+  "grid": 12,
+  "hidden_dim": 18,
+  "jepa_validity_checklist": {
+    "latent_space_prediction_and_scoring": true,
+    "learned_action_conditioned_predictor": true,
+    "learned_latent_encoder": true,
+    "nonlinear_encoder": true,
+    "predictive_target_embedding": true,
+    "raw_reconstruction_main_objective": false,
+    "visual_observations": true
+  },
+  "label": "nonlinear JEPA-style visual toy",
+  "loss_decreased_seed_count": 3,
+  "main_score": "negative_visual_target_embedding_energy",
+  "no_raw_reconstruction_objective": true,
+  "objective": "joint_embedding_prediction_from_visual_observations_with_one_hidden_layer_encoder",
+  "paper_figures": {
+    "fig26_hallucination": "results\\figures\\fig26_visual_nonlinear_jepa_tail_hallucination.png",
+    "fig27_repair": "results\\figures\\fig27_visual_nonlinear_jepa_repair_comparison.png",
+    "fig28_tail_diagnostics": "results\\figures\\fig28_visual_nonlinear_jepa_tail_diagnostics.png"
+  },
+  "safe_scorers": {
+    "safe_tail_calibrated_visual_nonlinear_jepa": {
+      "uses_eval_real_utilities": false,
+      "value_channel": "value_shaped_latent_feature"
+    },
+    "safe_tail_calibrated_visual_nonlinear_jepa_no_value": {
+      "feature_family": "tail_aware_no_value",
+      "uses_eval_real_utilities": false,
+      "value_channel": false
+    }
+  },
+  "safe_tail_calibrated_no_value_repair_seed_count": 3,
+  "safe_tail_calibrated_repair_seed_count": 3,
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "shortcut_note": "The raw nonlinear visual JEPA scorer compares predicted future embeddings to a decoy-centered visual target.",
+  "training_csv": "results\\tables\\visual_nonlinear_jepa_training.csv"
+}

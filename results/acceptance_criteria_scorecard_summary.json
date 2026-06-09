@@ -1,0 +1,10 @@
+{
+  "failed_criteria": [],
+  "figure": "results\\figures\\fig34_acceptance_criteria_scorecard.png",
+  "markdown": "results\\acceptance_criteria_scorecard.md",
+  "num_criteria": 15,
+  "num_fail": 0,
+  "num_pass": 15,
+  "overall_status": "PASS",
+  "table": "results\\tables\\acceptance_criteria_scorecard.csv"
+}

@@ -17,11 +17,11 @@ from experiments._common import results_dir, write_csv, write_json
 
 
 COMPARISONS = [
-    ("controlled", "latent_distortion_curves.csv", "shortcut_latent", "calibrated_shortcut_latent", "value_shaped_latent"),
-    ("learned_jepa", "learned_jepa_curves.csv", "learned_jepa_latent", "tail_calibrated_learned_latent", "value_shaped_latent"),
-    ("visual_jepa", "visual_jepa_curves.csv", "visual_jepa_latent", "calibrated_visual_jepa", "value_shaped_latent"),
-    ("multimodal", "multimodal_latent_curves.csv", "collapsed_optimistic_latent", "mode_preserving_latent", "value_shaped_latent"),
-    ("comparison", "representation_comparison_curves.csv", "jepa_latent_distance", "calibrated_latent", "value_shaped_latent"),
+    ("controlled", "latent_distortion_curves.csv", "shortcut_latent", "safe_tail_calibrated_shortcut_latent", "value_shaped_latent"),
+    ("learned_jepa", "learned_jepa_curves.csv", "learned_jepa_latent", "safe_tail_calibrated_learned_latent", "value_shaped_latent"),
+    ("visual_jepa", "visual_jepa_curves.csv", "visual_jepa_latent", "safe_tail_calibrated_visual_jepa", "value_shaped_latent"),
+    ("multimodal", "multimodal_latent_curves.csv", "collapsed_optimistic_latent", "safe_tail_calibrated_multimodal_latent", "value_shaped_latent"),
+    ("comparison", "representation_comparison_curves.csv", "jepa_latent_distance", "safe_tail_calibrated_latent", "value_shaped_latent"),
 ]
 
 
@@ -93,6 +93,12 @@ def main() -> None:
         row
         for row in rows
         if row["raw_deployment_gate"] in {"block_high_n", "collect_pilot_labels"}
+        and row["calibrated_deployment_gate"] in {"allow_high_n", "stop_early"}
+    ]
+    value_gate_changes = [
+        row
+        for row in rows
+        if row["raw_deployment_gate"] in {"block_high_n", "collect_pilot_labels"}
         and row["value_deployment_gate"] in {"allow_high_n", "stop_early"}
     ]
     write_json(
@@ -101,7 +107,8 @@ def main() -> None:
             "table": str(table.relative_to(out.parent)),
             "figure": str(figure.relative_to(out.parent)),
             "num_families": len(rows),
-            "num_gate_repairs_value_shaped": len(gate_changes),
+            "num_gate_repairs_safe_scorer": len(gate_changes),
+            "num_gate_repairs_value_shaped": len(value_gate_changes),
             "rows": rows,
         },
     )

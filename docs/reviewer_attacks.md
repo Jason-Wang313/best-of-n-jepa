@@ -2,11 +2,11 @@
 
 ## 1. “This is not really JEPA.”
 
-The learned experiments are JEPA-style, not full modern JEPAs. They have learned encoders, target future embeddings, action-conditioned predictors, and joint-embedding predictive losses without raw reconstruction objectives. One uses low-dimensional observations and one uses flattened visual toy observations. Both are CPU toy instantiations used to isolate selection behavior.
+The learned experiments are JEPA-style, not full modern JEPAs. They have learned encoders, target future embeddings, action-conditioned predictors, and joint-embedding predictive losses without raw reconstruction objectives. The artifact set now includes low-dimensional, flattened-visual, and one-hidden-layer nonlinear visual variants. They remain CPU-scale instantiations used to isolate selection behavior.
 
 ## 2. “This is only a toy.”
 
-Correct. The repository makes toy and controlled claims. The value is mechanism isolation: high-N selection stresses the latent-score tail and can amplify rank distortion. Real robotics validation is not claimed.
+Correct. The repository makes toy, controlled, and narrow Gymnasium classic-control claims. The value is mechanism isolation: high-N selection stresses the latent-score tail and can amplify rank distortion. Real robotics validation is not claimed.
 
 ## 3. “The theorem is reused from the WAM/Best-of-N paper.”
 
@@ -26,7 +26,7 @@ The failure is not primarily an explicit rollout dynamics mismatch. It is rank d
 
 ## 7. “Where is robotics?”
 
-Not in v1/v2. Robotics is motivation and future work. The repository explicitly avoids real-robot validation claims.
+Not here. The external benchmark is limited to Gymnasium classic control (`MountainCarContinuous-v0` and `Pendulum-v1`). Robotics, Fetch, Meta-World, and real-robot validation remain future work and explicit non-claims.
 
 ## 8. “Does calibration solve everything?”
 
@@ -58,8 +58,8 @@ The project reframes Best-of-N inference scaling for JEPA-style latent planners 
 
 ## 15. “What would make this publishable?”
 
-A sharper paper narrative, stronger learned/nonlinear representation experiments, pilot-label robustness, better figures, and at least one guarded external benchmark would make the case much stronger. The current repo is a paper-quality toy/mechanism foundation, not a completed robotics validation paper.
+A sharper paper narrative and harder external benchmarks would still help. The current repo now includes nonlinear visual evidence, pilot-budget robustness, no-value safe-scorer realism, and a guarded classic-control benchmark, but it is still not a completed robotics validation paper.
 
 ## 16. “The visual experiment is just flattened images.”
 
-Yes. The visual artifact is meant to move beyond explicit state vectors while staying CPU-first and deterministic. It does not claim modern vision-model realism. A nonlinear image encoder is a natural next step.
+Yes. The visual artifact is meant to move beyond explicit state vectors while staying CPU-first and deterministic. A nonlinear one-hidden-layer visual encoder is now included, but it still does not claim modern vision-model realism.

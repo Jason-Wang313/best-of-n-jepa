@@ -95,6 +95,8 @@ def forbidden_overclaim_hits(text: str, terms: list[str]) -> list[str]:
         "not claim",
         "no real-robot",
         "not real-robot",
+        "no universal",
+        "no jepa solved",
         "not a universal",
         "unsupported",
         "future work",
@@ -131,6 +133,7 @@ def main() -> None:
     observability = load_json("observability_ablation_summary.json")
     learned = load_json("learned_jepa_summary.json")
     visual = load_json("visual_jepa_summary.json")
+    visual_nonlinear = load_json("visual_nonlinear_jepa_summary.json")
     comparison = load_json("representation_comparison_summary.json")
     repair = load_json("repair_deployment_summary.json")
     scorecard = load_json("paper_scorecard_summary.json")
@@ -143,6 +146,14 @@ def main() -> None:
     overselection_scorecard = load_json("overselection_scorecard_summary.json")
     central_claim_scorecard = load_json("central_claim_scorecard_summary.json")
     claim_margin_scorecard = load_json("claim_margin_scorecard_summary.json")
+    fix_effectiveness_scorecard = load_json("fix_effectiveness_scorecard_summary.json")
+    oracle_gap_scorecard = load_json("oracle_gap_closure_scorecard_summary.json")
+    repair_ablation_scorecard = load_json("repair_ablation_scorecard_summary.json")
+    nonlinear_visual_scorecard = load_json("nonlinear_visual_scorecard_summary.json")
+    gymnasium_benchmark_scorecard = load_json("gymnasium_benchmark_scorecard_summary.json")
+    safe_realism_scorecard = load_json("safe_realism_scorecard_summary.json")
+    pilot_robustness_scorecard = load_json("pilot_robustness_scorecard_summary.json")
+    acceptance_criteria_scorecard = load_json("acceptance_criteria_scorecard_summary.json")
     artifact_integrity = load_json("artifact_integrity_summary.json")
 
     claims: list[dict[str, Any]] = []
@@ -190,6 +201,7 @@ def main() -> None:
             "observability_ablation_curves.csv",
             "learned_jepa_curves.csv",
             "visual_jepa_curves.csv",
+            "visual_nonlinear_jepa_curves.csv",
             "representation_comparison_curves.csv",
         ]
     )
@@ -259,6 +271,7 @@ def main() -> None:
     learned_64 = row(learned_rows, "learned_jepa_latent", 64)
     calibrated_64 = row(learned_rows, "calibrated_learned_latent", 64)
     tail_calibrated_64 = row(learned_rows, "tail_calibrated_learned_latent", 64)
+    safe_learned_64 = row(learned_rows, "safe_tail_calibrated_learned_latent", 64)
     learned_value_64 = row(learned_rows, "value_shaped_latent", 64)
     random_64_learned = row(learned_rows, "random", 64)
     loss_ratios = []
@@ -294,6 +307,9 @@ def main() -> None:
         "calibrated_minus_learned_high_n": f(calibrated_64, "exact_selected_real_mean") - f(learned_64, "exact_selected_real_mean"),
         "tail_calibrated_minus_learned_high_n": f(tail_calibrated_64, "exact_selected_real_mean") - f(learned_64, "exact_selected_real_mean"),
         "tail_calibrated_minus_calibrated_high_n": f(tail_calibrated_64, "exact_selected_real_mean") - f(calibrated_64, "exact_selected_real_mean"),
+        "safe_tail_calibrated_minus_learned_high_n": f(safe_learned_64, "exact_selected_real_mean") - f(learned_64, "exact_selected_real_mean"),
+        "safe_tail_calibrated_minus_tail_high_n": f(safe_learned_64, "exact_selected_real_mean") - f(tail_calibrated_64, "exact_selected_real_mean"),
+        "safe_gap_closed": oracle_gap_scorecard.get("learned_jepa_safe_gap_closed"),
         "tail_budget_max_minus_ordinary_high_n": budget_tail_gain,
         "value_minus_learned_high_n": f(learned_value_64, "exact_selected_real_mean") - f(learned_64, "exact_selected_real_mean"),
         "random_minus_learned_high_n": f(random_64_learned, "exact_selected_real_mean") - f(learned_64, "exact_selected_real_mean"),
@@ -311,6 +327,9 @@ def main() -> None:
         and learned_strength["calibrated_minus_learned_high_n"] > 1.0
         and learned_strength["tail_calibrated_minus_learned_high_n"] > 1.0
         and learned_strength["tail_calibrated_minus_calibrated_high_n"] > 0.0
+        and learned_strength["safe_tail_calibrated_minus_learned_high_n"] > 1.0
+        and learned_strength["safe_tail_calibrated_minus_tail_high_n"] > 0.0
+        and float(learned_strength["safe_gap_closed"] or 0.0) >= 0.90
         and learned_strength["tail_budget_max_minus_ordinary_high_n"] > 0.0
         and learned_strength["value_minus_learned_high_n"] > 1.5
         and learned_strength["calibrated_repair_seed_count"] == len(learned.get("seeds", []))
@@ -333,6 +352,7 @@ def main() -> None:
     visual_64 = row(visual_rows, "visual_jepa_latent", 64)
     visual_cal_64 = row(visual_rows, "calibrated_visual_jepa", 64)
     visual_tail_cal_64 = row(visual_rows, "tail_calibrated_visual_jepa", 64)
+    visual_safe_64 = row(visual_rows, "safe_tail_calibrated_visual_jepa", 64)
     visual_value_64 = row(visual_rows, "value_shaped_latent", 64)
     visual_loss_ratios = []
     for seed in sorted({item.get("seed") for item in visual_train}):
@@ -349,6 +369,9 @@ def main() -> None:
         "visual_tail_rank": f(visual_64, "tail_rank_correlation_mean"),
         "calibrated_minus_visual_high_n": f(visual_cal_64, "exact_selected_real_mean") - f(visual_64, "exact_selected_real_mean"),
         "tail_calibrated_minus_visual_high_n": f(visual_tail_cal_64, "exact_selected_real_mean") - f(visual_64, "exact_selected_real_mean"),
+        "safe_tail_calibrated_minus_visual_high_n": f(visual_safe_64, "exact_selected_real_mean") - f(visual_64, "exact_selected_real_mean"),
+        "safe_tail_calibrated_minus_tail_high_n": f(visual_safe_64, "exact_selected_real_mean") - f(visual_tail_cal_64, "exact_selected_real_mean"),
+        "safe_gap_closed": oracle_gap_scorecard.get("visual_jepa_safe_gap_closed"),
         "value_minus_visual_high_n": f(visual_value_64, "exact_selected_real_mean") - f(visual_64, "exact_selected_real_mean"),
         "calibrated_repair_seed_count": visual.get("calibrated_repair_seed_count"),
         "tail_calibrated_repair_seed_count": visual.get("tail_calibrated_repair_seed_count"),
@@ -367,6 +390,9 @@ def main() -> None:
         and visual_strength["visual_tail_rank"] < -0.05
         and visual_strength["calibrated_minus_visual_high_n"] > 1.0
         and visual_strength["tail_calibrated_minus_visual_high_n"] > 1.0
+        and visual_strength["safe_tail_calibrated_minus_visual_high_n"] > 1.0
+        and visual_strength["safe_tail_calibrated_minus_tail_high_n"] > 0.0
+        and float(visual_strength["safe_gap_closed"] or 0.0) >= 0.80
         and visual_strength["value_minus_visual_high_n"] > 1.5
         and visual_strength["calibrated_repair_seed_count"] == len(visual.get("seeds", []))
         and visual_strength["tail_calibrated_repair_seed_count"] == len(visual.get("seeds", []))
@@ -377,6 +403,97 @@ def main() -> None:
         "Visual-observation JEPA-style toy reproduces latent tail hallucination and selected-tail repair.",
         status(visual_ok, bool(visual_rows and visual_train)),
         json.dumps(visual_strength, sort_keys=True),
+    )
+
+    nonlinear_visual_strength = {
+        "artifact_present": nonlinear_visual_scorecard.get("artifact_present"),
+        "nonlinear_visual_guard_passed": nonlinear_visual_scorecard.get("nonlinear_visual_guard_passed"),
+        "num_rows": nonlinear_visual_scorecard.get("num_rows"),
+        "summary_present": bool(visual_nonlinear),
+        "nonlinear_encoder": (visual_nonlinear.get("jepa_validity_checklist") or {}).get("nonlinear_encoder"),
+        "no_raw_reconstruction_objective": visual_nonlinear.get("no_raw_reconstruction_objective"),
+        "table": nonlinear_visual_scorecard.get("table"),
+        "figure": nonlinear_visual_scorecard.get("figure"),
+    }
+    add(
+        claims,
+        "nonlinear_visual_jepa_style_toy",
+        "A nonlinear visual JEPA-style toy artifact with a one-hidden-layer learned encoder reproduces score-up/utility-down failure and selected-tail repair.",
+        status(nonlinear_visual_scorecard.get("nonlinear_visual_guard_passed") is True, bool(nonlinear_visual_scorecard)),
+        json.dumps(nonlinear_visual_strength, sort_keys=True),
+    )
+
+    safe_repair_strength = {
+        "fix_num_families": fix_effectiveness_scorecard.get("num_families"),
+        "fix_num_safe_improves_raw": fix_effectiveness_scorecard.get("num_safe_improves_raw"),
+        "fix_num_safe_gate_improvements": fix_effectiveness_scorecard.get("num_safe_gate_improvements"),
+        "learned_jepa_safe_gap_closed": oracle_gap_scorecard.get("learned_jepa_safe_gap_closed"),
+        "visual_jepa_safe_gap_closed": oracle_gap_scorecard.get("visual_jepa_safe_gap_closed"),
+        "learned_jepa_conservative_safe_gap_closed_lower": oracle_gap_scorecard.get("learned_jepa_conservative_safe_gap_closed_lower"),
+        "visual_jepa_conservative_safe_gap_closed_lower": oracle_gap_scorecard.get("visual_jepa_conservative_safe_gap_closed_lower"),
+        "num_core_bottom_quartile_reduction_50": oracle_gap_scorecard.get("num_core_bottom_quartile_reduction_50"),
+        "learned_visual_positive_conservative_lower": oracle_gap_scorecard.get("learned_visual_positive_conservative_lower"),
+        "learned_jepa_safe_beats_tail": repair_ablation_scorecard.get("learned_jepa_safe_beats_tail"),
+        "visual_jepa_safe_beats_tail": repair_ablation_scorecard.get("visual_jepa_safe_beats_tail"),
+        "learned_jepa_safe_repair_lower": claim_margin_scorecard.get("learned_jepa_safe_repair_lower"),
+        "visual_jepa_safe_repair_lower": claim_margin_scorecard.get("visual_jepa_safe_repair_lower"),
+    }
+    safe_repair_ok = (
+        int(safe_repair_strength["fix_num_families"] or 0) >= 5
+        and int(safe_repair_strength["fix_num_safe_improves_raw"] or 0) >= 5
+        and float(safe_repair_strength["learned_jepa_safe_gap_closed"] or 0.0) >= 0.90
+        and float(safe_repair_strength["visual_jepa_safe_gap_closed"] or 0.0) >= 0.80
+        and int(safe_repair_strength["num_core_bottom_quartile_reduction_50"] or 0) >= 3
+        and safe_repair_strength["learned_visual_positive_conservative_lower"] is True
+        and safe_repair_strength["learned_jepa_safe_beats_tail"] is True
+        and safe_repair_strength["visual_jepa_safe_beats_tail"] is True
+        and float(safe_repair_strength["learned_jepa_safe_repair_lower"] or 0.0) > 0.0
+        and float(safe_repair_strength["visual_jepa_safe_repair_lower"] or 0.0) > 0.0
+    )
+    add(
+        claims,
+        "safe_tail_repair",
+        "Risk-sensitive selected-tail calibration nearly closes the learned/visual oracle gap and reduces selected-tail false positives in controlled toy settings.",
+        status(safe_repair_ok, bool(fix_effectiveness_scorecard or oracle_gap_scorecard or repair_ablation_scorecard)),
+        json.dumps(safe_repair_strength, sort_keys=True),
+    )
+
+    safe_realism_strength = {
+        "learned_visual_no_value_improves_raw": safe_realism_scorecard.get("learned_visual_no_value_improves_raw"),
+        "learned_visual_positive_no_value_lower": safe_realism_scorecard.get("learned_visual_positive_no_value_lower"),
+        "safe_realism_guard_passed": safe_realism_scorecard.get("safe_realism_guard_passed"),
+        "num_families": safe_realism_scorecard.get("num_families"),
+        "table": safe_realism_scorecard.get("table"),
+        "figure": safe_realism_scorecard.get("figure"),
+    }
+    safe_realism_ok = (
+        safe_realism_scorecard.get("learned_visual_no_value_improves_raw") is True
+        and safe_realism_scorecard.get("learned_visual_positive_no_value_lower") is True
+        and safe_realism_scorecard.get("safe_realism_guard_passed") is True
+    )
+    add(
+        claims,
+        "safe_tail_repair",
+        "The no-value safe scorer improves raw high-N utility in learned and visual artifacts without using eval utilities or the value-shaped feature channel.",
+        status(safe_realism_ok, bool(safe_realism_scorecard)),
+        json.dumps(safe_realism_strength, sort_keys=True),
+    )
+
+    pilot_robustness_strength = {
+        "learned_budget_states": pilot_robustness_scorecard.get("learned_budget_states"),
+        "visual_budget_states": pilot_robustness_scorecard.get("visual_budget_states"),
+        "learned_canonical_budgets_present": pilot_robustness_scorecard.get("learned_canonical_budgets_present"),
+        "visual_budget_rows_present": pilot_robustness_scorecard.get("visual_budget_rows_present"),
+        "pilot_robustness_guard_passed": pilot_robustness_scorecard.get("pilot_robustness_guard_passed"),
+        "table": pilot_robustness_scorecard.get("table"),
+        "figure": pilot_robustness_scorecard.get("figure"),
+    }
+    add(
+        claims,
+        "pilot_budget_robustness",
+        "Learned and visual JEPA-style pilot-budget artifacts cover ordinary, tail-aware, no-value safe, and value-channel safe repairs, including the canonical learned budget grid.",
+        status(pilot_robustness_scorecard.get("pilot_robustness_guard_passed") is True, bool(pilot_robustness_scorecard)),
+        json.dumps(pilot_robustness_strength, sort_keys=True),
     )
 
     multi_rows = csv_rows("multimodal_latent_aggregate.csv")
@@ -466,15 +583,19 @@ def main() -> None:
     repair_rows = repair.get("rows") or []
     repair_ok = (
         bool(repair_rows)
+        and repair.get("num_gate_repairs_safe_scorer", 0) >= 2
         and repair.get("num_gate_repairs_value_shaped", 0) >= 2
         and all(row.get("value_minus_raw", 0.0) > 0.25 for row in repair_rows)
     )
     add(
         claims,
         "repair_and_calibration",
-        "Repair/deployment summary shows raw high-N risk gates can be improved by value-shaped or calibrated scoring.",
+        "Repair/deployment summary shows raw high-N risk gates can be improved by safe or value-shaped scoring.",
         status(repair_ok, bool(repair)),
-        f"num_gate_repairs_value_shaped={repair.get('num_gate_repairs_value_shaped')}; table={repair.get('table')}",
+        (
+            f"num_gate_repairs_safe_scorer={repair.get('num_gate_repairs_safe_scorer')}; "
+            f"num_gate_repairs_value_shaped={repair.get('num_gate_repairs_value_shaped')}; table={repair.get('table')}"
+        ),
     )
 
     scorecard_ok = (
@@ -525,6 +646,30 @@ def main() -> None:
         "Exact finite-pool Best-of-N curves agree with Monte Carlo checks across experiment families.",
         status(exact_law_scorecard_ok, bool(exact_law_scorecard)),
         json.dumps(exact_law_scorecard_evidence, sort_keys=True),
+    )
+
+    benchmark_strength = {
+        "dependency_available": gymnasium_benchmark_scorecard.get("dependency_available"),
+        "classic_control_only": gymnasium_benchmark_scorecard.get("classic_control_only"),
+        "benchmark_guard_passed": gymnasium_benchmark_scorecard.get("benchmark_guard_passed"),
+        "num_envs": gymnasium_benchmark_scorecard.get("num_envs"),
+        "num_envs_passing_guard": gymnasium_benchmark_scorecard.get("num_envs_passing_guard"),
+        "claim_boundary": gymnasium_benchmark_scorecard.get("claim_boundary"),
+        "table": gymnasium_benchmark_scorecard.get("table"),
+        "figure": gymnasium_benchmark_scorecard.get("figure"),
+    }
+    benchmark_ok = (
+        gymnasium_benchmark_scorecard.get("dependency_available") is True
+        and gymnasium_benchmark_scorecard.get("classic_control_only") is True
+        and gymnasium_benchmark_scorecard.get("benchmark_guard_passed") is True
+        and int(gymnasium_benchmark_scorecard.get("num_envs_passing_guard", 0)) >= 2
+    )
+    add(
+        claims,
+        "external_classic_control_benchmark",
+        "Guarded Gymnasium classic-control benchmarks show high-N lossy-proxy risk and selected-tail repair under actual environment rollout returns.",
+        status(benchmark_ok, bool(gymnasium_benchmark_scorecard)),
+        json.dumps(benchmark_strength, sort_keys=True),
     )
 
     interval_scorecard_ok = (
@@ -692,6 +837,7 @@ def main() -> None:
         and central_claim_scorecard.get("num_unsupported", 1) == 0
         and central_claim_scorecard.get("learned_raw_score_gain", 0.0) > 1.0
         and central_claim_scorecard.get("learned_raw_real_change", 1.0) < -0.25
+        and central_claim_scorecard.get("learned_safe_tail_calibrated_repair", 0.0) > 1.0
         and central_claim_scorecard.get("learned_value_repair", 0.0) > 1.0
     )
     central_claim_scorecard_evidence = {
@@ -704,6 +850,7 @@ def main() -> None:
         "learned_tail_rank_correlation": central_claim_scorecard.get("learned_tail_rank_correlation"),
         "learned_high_n_regret": central_claim_scorecard.get("learned_high_n_regret"),
         "learned_calibrated_repair": central_claim_scorecard.get("learned_calibrated_repair"),
+        "learned_safe_tail_calibrated_repair": central_claim_scorecard.get("learned_safe_tail_calibrated_repair"),
         "learned_value_repair": central_claim_scorecard.get("learned_value_repair"),
         "table": central_claim_scorecard.get("table"),
         "figure": central_claim_scorecard.get("figure"),
@@ -725,6 +872,8 @@ def main() -> None:
         and claim_margin_scorecard.get("num_robust_value_or_mode_repair", 0) >= 6
         and claim_margin_scorecard.get("num_robust_calibrated_or_mode_repair", 0) >= 5
         and claim_margin_scorecard.get("learned_jepa_calibrated_repair_lower", 0.0) > 0.50
+        and claim_margin_scorecard.get("learned_jepa_safe_repair_lower", 0.0) > 0.0
+        and claim_margin_scorecard.get("visual_jepa_safe_repair_lower", 0.0) > 0.0
         and claim_margin_scorecard.get("learned_jepa_value_repair_lower", 0.0) > 1.0
     )
     claim_margin_scorecard_evidence = {
@@ -737,6 +886,8 @@ def main() -> None:
         "learned_jepa_robust_hallucination_margin": claim_margin_scorecard.get("learned_jepa_robust_hallucination_margin"),
         "visual_jepa_robust_hallucination_margin": claim_margin_scorecard.get("visual_jepa_robust_hallucination_margin"),
         "learned_jepa_calibrated_repair_lower": claim_margin_scorecard.get("learned_jepa_calibrated_repair_lower"),
+        "learned_jepa_safe_repair_lower": claim_margin_scorecard.get("learned_jepa_safe_repair_lower"),
+        "visual_jepa_safe_repair_lower": claim_margin_scorecard.get("visual_jepa_safe_repair_lower"),
         "learned_jepa_value_repair_lower": claim_margin_scorecard.get("learned_jepa_value_repair_lower"),
         "table": claim_margin_scorecard.get("table"),
         "figure": claim_margin_scorecard.get("figure"),
@@ -748,6 +899,28 @@ def main() -> None:
         status(claim_margin_scorecard_ok, bool(claim_margin_scorecard)),
         json.dumps(claim_margin_scorecard_evidence, sort_keys=True),
     )
+
+    if acceptance_criteria_scorecard:
+        acceptance_criteria_ok = (
+            acceptance_criteria_scorecard.get("overall_status") == "PASS"
+            and acceptance_criteria_scorecard.get("num_fail", 1) == 0
+            and acceptance_criteria_scorecard.get("num_criteria", 0) >= 15
+        )
+        acceptance_criteria_evidence = {
+            "overall_status": acceptance_criteria_scorecard.get("overall_status"),
+            "num_criteria": acceptance_criteria_scorecard.get("num_criteria"),
+            "num_pass": acceptance_criteria_scorecard.get("num_pass"),
+            "num_fail": acceptance_criteria_scorecard.get("num_fail"),
+            "table": acceptance_criteria_scorecard.get("table"),
+            "figure": acceptance_criteria_scorecard.get("figure"),
+        }
+        add(
+            claims,
+            "acceptance_criteria_scorecard",
+            "Paper-strengthening acceptance-criteria scorecard directly verifies the plan gates against canonical artifacts.",
+            status(acceptance_criteria_ok, bool(acceptance_criteria_scorecard)),
+            json.dumps(acceptance_criteria_evidence, sort_keys=True),
+        )
 
     artifact_integrity_ok = (
         artifact_integrity.get("overall_status") == "PASS"
@@ -764,7 +937,7 @@ def main() -> None:
     add(
         claims,
         "artifact_integrity",
-        "Generated artifact-integrity report checks file presence, schemas, central effect sizes, exact-law agreement, intervals, deployment gates, selected-tail diagnostics, rank preservation, inference scaling, over-selection, the central claim bundle, conservative claim margins, and JEPA validity metadata.",
+        "Generated artifact-integrity report checks file presence, schemas, central effect sizes, exact-law agreement, intervals, deployment gates, selected-tail diagnostics, rank preservation, inference scaling, over-selection, the central claim bundle, conservative claim margins, safe-scorer realism, pilot robustness, nonlinear visual JEPA validity, optional acceptance criteria, and optional classic-control benchmark artifacts.",
         status(artifact_integrity_ok, bool(artifact_integrity)),
         json.dumps(artifact_integrity_evidence, sort_keys=True),
     )
@@ -776,6 +949,8 @@ def main() -> None:
         "universal JEPA training recipe",
         "Best-of-N always helps",
         "Calibration always fixes latent planning",
+        "universal fix",
+        "JEPA solved",
         "This is not toy evidence",
     ]
     forbidden_hits = forbidden_overclaim_hits(all_text, forbidden_terms)
@@ -789,6 +964,7 @@ def main() -> None:
         "tail_rank_artifact_exists": "tail_rank_correlation" in read_text(RESULTS / "tables" / "latent_distortion_curves.csv"),
         "learned_jepa_artifact_exists": bool(learned),
         "visual_jepa_artifact_exists": bool(visual),
+        "visual_nonlinear_jepa_artifact_exists": nonlinear_visual_scorecard.get("nonlinear_visual_guard_passed") is True,
         "observability_ablation_exists": observability.get("supports_observability_mechanism") is True,
         "repair_artifact_exists": bool(repair),
         "paper_scorecard_exists": bool(scorecard),
@@ -801,6 +977,12 @@ def main() -> None:
         "overselection_scorecard_exists": overselection_scorecard.get("num_families", 0) >= 6,
         "central_claim_scorecard_exists": central_claim_scorecard.get("central_claim_supported") is True,
         "claim_margin_scorecard_exists": claim_margin_scorecard.get("learned_jepa_robust_hallucination_margin") is True,
+        "fix_effectiveness_scorecard_exists": fix_effectiveness_scorecard.get("num_families", 0) >= 5,
+        "oracle_gap_closure_scorecard_exists": oracle_gap_scorecard.get("learned_jepa_safe_gap_closed", 0.0) >= 0.90,
+        "repair_ablation_scorecard_exists": repair_ablation_scorecard.get("learned_jepa_safe_beats_tail") is True,
+        "safe_realism_scorecard_exists": safe_realism_scorecard.get("safe_realism_guard_passed") is True,
+        "pilot_robustness_scorecard_exists": pilot_robustness_scorecard.get("pilot_robustness_guard_passed") is True,
+        "gymnasium_classic_control_scorecard_exists": gymnasium_benchmark_scorecard.get("benchmark_guard_passed") is True,
         "artifact_integrity_exists": artifact_integrity.get("overall_status") == "PASS",
         "forbidden_hits": forbidden_hits,
     }
@@ -816,10 +998,10 @@ def main() -> None:
     boundaries.extend(
         [
             {
-                "category": "optional_benchmark_claims",
+                "category": "unsupported_future_benchmark_claims",
                 "status": "UNSUPPORTED",
-                "claim": "Gymnasium, Fetch, Meta-World, or robotics benchmark validation.",
-                "evidence": "No guarded benchmark artifact is implemented in v1/v2 core.",
+                "claim": "Fetch, Meta-World, robotics benchmark validation, or broad benchmark generalization.",
+                "evidence": "Only guarded Gymnasium classic-control artifacts are audited; heavier robotics-style benchmark claims remain non-claims.",
             },
             {
                 "category": "unsupported_future_robotics_claims",

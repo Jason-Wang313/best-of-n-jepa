@@ -19,6 +19,6 @@ This file is generated from aggregate CSV artifacts. It summarizes whether the u
 | visual_jepa | 0.5312 | 2.1250 | 0.2281 | 0.5312 | 0.5312 |
 | multimodal_latent | 0.0000 | 0.0000 | 0.7104 | 0.0000 | 0.0000 |
 | observability_ablation | 0.4524 | 1.8095 | 0.2557 | 0.4524 | 0.4524 |
-| representation_comparison | 0.0000 | 0.0000 | 0.7397 | 0.0000 | 0.0000 |
+| representation_comparison | 0.0000 | 0.0000 | 0.7648 | 0.0000 | 0.0000 |
 
 Boundary: false-positive rates are pool-relative diagnostics for toy artifacts, not external safety certification.

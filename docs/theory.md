@@ -81,14 +81,39 @@ As `N` grows, selection increasingly concentrates on the upper latent-score tail
 
 **Rank-preservation requirement**: representation-space planning under high `N` is reliable only if the latent score preserves real-utility ordering in the upper score tail induced by selection.
 
+**Conservative selected-tail lower bound** is the fitted real-utility mean for a candidate minus pilot-estimated epistemic uncertainty and similarity to pilot false positives. It is a repair diagnostic, not a new theorem.
+
 ## 5. Corollaries
 
 **Aligned tail.** If the upper latent-score tail is monotonically rank-aligned with real utility, increasing `N` improves or saturates expected selected real utility.
 
 **Noisy or anti-aligned tail.** If the upper latent-score tail is noisy or anti-aligned with real utility, increasing `N` can degrade selected real utility even while selected latent score improves.
 
+**Rank-preservation impossibility without task information.** If the task-relevant variables that determine `R` are unobserved by the scorer and no feedback labels or task-aligned value features are available, no latent scorer can guarantee real-utility ranking across all candidate pools. Two candidates can share all visible latent features and still have different hidden-mode outcomes. A score using only the visible latent state must assign them the same ordering, so an adversarial or unlucky hidden variable can break real-utility rank preservation.
+
+**Sufficient repair condition.** A repair helps high-N selection only when its lower-confidence selected-tail ranking is better aligned with real utility than the raw latent ranking. Pilot-label calibration, value-shaped features, uncertainty penalties, and false-positive penalties are useful only insofar as they change the ordering of candidates that high `N` is likely to select.
+
 **Calibration and value shaping.** Calibrated or value-shaped latent scoring helps only if it repairs tail ranking. Improving average correlation or predictive loss is not sufficient for high-N planning if the selected upper tail remains distorted.
 
-## 6. Boundary
+## 6. Repair Mechanisms
 
-The theorem does not prove that JEPA learns good representations. It audits a fixed encoder, predictor, scorer, and candidate generator. Empirical claims in this repository are CPU toy or controlled latent-planning claims unless a real benchmark artifact is actually implemented and audited. No real-robot validation or universal JEPA training recipe is claimed.
+The repository distinguishes four repair types:
+
+- **Representation repair** changes what information is available to the latent score, as in mode-aware or value-shaped features.
+- **Scorer calibration repair** fits a real-utility predictor from pilot labels.
+- **Uncertainty-aware selection repair** uses an ensemble lower-confidence score so high `N` is less able to exploit epistemic holes.
+- **Execution gating** blocks, stops, or sends high-N execution to pilot labeling when selected-tail diagnostics remain unsafe.
+
+The full safe scorer uses pilot labels to fit:
+
+```text
+S_safe = mu_calibrated(z, a)
+         - beta * sigma_calibrated(z, a)
+         - gamma * false_positive_risk(z, a).
+```
+
+The false-positive term is fitted only from high-raw-score pilot candidates with low real utility. The uncertainty term is a bootstrap ensemble standard deviation. In the controlled toy settings, an optional value-shaped feature can reveal task information that the raw latent score ignored; this is why the safe scorer can nearly close the oracle gap there. That does not imply a universal repair recipe.
+
+## 7. Boundary
+
+The theorem does not prove that JEPA learns good representations. It audits a fixed encoder, predictor, scorer, and candidate generator. Empirical claims in this repository are CPU toy, controlled latent-planning, or guarded Gymnasium classic-control claims. No real-robot validation, Fetch/Meta-World validation, or universal JEPA training recipe is claimed.

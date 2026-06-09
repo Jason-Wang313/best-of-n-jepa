@@ -20,8 +20,9 @@ from experiments._common import results_dir, write_csv, write_json
 
 CLAIM_SENTENCE = (
     "Best-of-N latent planning can amplify representation-space rank errors: as N grows, "
-    "the best-looking JEPA latent future can become worse or no better in real utility, "
-    "but value-shaped or calibrated latent scoring can repair the selected tail."
+    "the best-looking JEPA latent future can become worse or no better in real utility, while "
+    "risk-sensitive selected-tail calibration and value-shaped scoring can repair the selected "
+    "tail in the controlled toy settings audited here."
 )
 
 
@@ -92,6 +93,7 @@ def _learned_component(out: Path) -> tuple[dict[str, Any], dict[str, Any], dict[
     raw_max = _row(df, "learned_jepa_latent", n_max)
     calibrated_max = _row(df, "calibrated_learned_latent", n_max)
     tail_cal_max = _row(df, "tail_calibrated_learned_latent", n_max)
+    safe_max = _row(df, "safe_tail_calibrated_learned_latent", n_max)
     value_max = _row(df, "value_shaped_latent", n_max)
     score_gain = _f(raw_max, "exact_selected_score_mean") - _f(raw_1, "exact_selected_score_mean")
     real_change = _f(raw_max, "exact_selected_real_mean") - _f(raw_1, "exact_selected_real_mean")
@@ -100,6 +102,7 @@ def _learned_component(out: Path) -> tuple[dict[str, Any], dict[str, Any], dict[
     exact_mae = _f(raw_max, "exact_vs_mc_real_mae_mean")
     calibrated_repair = _f(calibrated_max, "exact_selected_real_mean") - _f(raw_max, "exact_selected_real_mean")
     tail_calibrated_repair = _f(tail_cal_max, "exact_selected_real_mean") - _f(raw_max, "exact_selected_real_mean")
+    safe_repair = _f(safe_max, "exact_selected_real_mean") - _f(raw_max, "exact_selected_real_mean")
     value_repair = _f(value_max, "exact_selected_real_mean") - _f(raw_max, "exact_selected_real_mean")
     learned_failure = _component(
         "learned_jepa_tail_hallucination",
@@ -117,11 +120,12 @@ def _learned_component(out: Path) -> tuple[dict[str, Any], dict[str, Any], dict[
     )
     learned_repair = _component(
         "learned_jepa_selected_tail_repair",
-        calibrated_repair > 0.50 and tail_calibrated_repair > 0.50 and value_repair > 1.0,
+        calibrated_repair > 0.50 and tail_calibrated_repair > 0.50 and safe_repair > 1.0 and value_repair > 1.0,
         calibrated_repair > 0.10 or value_repair > 0.25,
         {
             "calibrated_minus_raw_high_n": calibrated_repair,
             "tail_calibrated_minus_raw_high_n": tail_calibrated_repair,
+            "safe_tail_calibrated_minus_raw_high_n": safe_repair,
             "value_minus_raw_high_n": value_repair,
         },
     )
@@ -135,14 +139,16 @@ def _visual_component(out: Path) -> dict[str, Any]:
     raw_1 = _row(df, "visual_jepa_latent", n_min)
     raw_max = _row(df, "visual_jepa_latent", n_max)
     cal_max = _row(df, "calibrated_visual_jepa", n_max)
+    safe_max = _row(df, "safe_tail_calibrated_visual_jepa", n_max)
     value_max = _row(df, "value_shaped_latent", n_max)
     score_gain = _f(raw_max, "exact_selected_score_mean") - _f(raw_1, "exact_selected_score_mean")
     real_change = _f(raw_max, "exact_selected_real_mean") - _f(raw_1, "exact_selected_real_mean")
     calibrated_repair = _f(cal_max, "exact_selected_real_mean") - _f(raw_max, "exact_selected_real_mean")
+    safe_repair = _f(safe_max, "exact_selected_real_mean") - _f(raw_max, "exact_selected_real_mean")
     value_repair = _f(value_max, "exact_selected_real_mean") - _f(raw_max, "exact_selected_real_mean")
     return _component(
         "visual_jepa_replication",
-        score_gain > 1.0 and real_change < -0.30 and calibrated_repair > 0.50 and value_repair > 1.0,
+        score_gain > 1.0 and real_change < -0.30 and calibrated_repair > 0.50 and safe_repair > 1.0 and value_repair > 1.0,
         score_gain > 0.25 and real_change <= 0.02 and value_repair > 0.25,
         {
             "raw_score_gain": score_gain,
@@ -150,6 +156,7 @@ def _visual_component(out: Path) -> dict[str, Any]:
             "tail_rank_correlation": _f(raw_max, "tail_rank_correlation_mean"),
             "high_n_regret": _f(raw_max, "high_n_regret_mean"),
             "calibrated_minus_raw_high_n": calibrated_repair,
+            "safe_tail_calibrated_minus_raw_high_n": safe_repair,
             "value_minus_raw_high_n": value_repair,
         },
     )
@@ -221,12 +228,13 @@ def scorecard_rows(out: Path) -> list[dict[str, Any]]:
             and deployment.get("num_raw_block_or_collect", 0) >= 5,
             bool(deployment),
             {
-                "num_raw_block_or_collect": deployment.get("num_raw_block_or_collect"),
-                "num_calibrated_gate_improvements": deployment.get("num_calibrated_gate_improvements"),
-                "num_value_gate_improvements": deployment.get("num_value_gate_improvements"),
-                "mean_value_minus_raw_high_n_real": deployment.get("mean_value_minus_raw_high_n_real"),
-            },
-        )
+            "num_raw_block_or_collect": deployment.get("num_raw_block_or_collect"),
+            "num_calibrated_gate_improvements": deployment.get("num_calibrated_gate_improvements"),
+            "num_safe_gate_improvements": deployment.get("num_safe_gate_improvements"),
+            "num_value_gate_improvements": deployment.get("num_value_gate_improvements"),
+            "mean_value_minus_raw_high_n_real": deployment.get("mean_value_minus_raw_high_n_real"),
+        },
+    )
     )
     rows.append(
         _component(
@@ -297,9 +305,10 @@ def plot_scorecard(path: Path, rows: list[dict[str, Any]]) -> None:
         ("real change", float(learned["raw_real_change"])),
         ("cal repair", float(repair["calibrated_minus_raw_high_n"])),
         ("tail cal repair", float(repair["tail_calibrated_minus_raw_high_n"])),
+        ("safe repair", float(repair["safe_tail_calibrated_minus_raw_high_n"])),
         ("value repair", float(repair["value_minus_raw_high_n"])),
     ]
-    colors = ["#2563eb", "#b23a48", "#10b981", "#0f766e", "#111827"]
+    colors = ["#2563eb", "#b23a48", "#10b981", "#0f766e", "#6366f1", "#111827"]
     axes[1].bar([name for name, _ in metrics], [value for _, value in metrics], color=colors)
     axes[1].axhline(0.0, color="black", linewidth=0.8)
     axes[1].set_ylabel("Learned JEPA high-N effect")
@@ -336,6 +345,7 @@ def main() -> None:
         "learned_high_n_regret": float(learned_failure["high_n_regret"]),
         "learned_calibrated_repair": float(learned_repair["calibrated_minus_raw_high_n"]),
         "learned_tail_calibrated_repair": float(learned_repair["tail_calibrated_minus_raw_high_n"]),
+        "learned_safe_tail_calibrated_repair": float(learned_repair["safe_tail_calibrated_minus_raw_high_n"]),
         "learned_value_repair": float(learned_repair["value_minus_raw_high_n"]),
         "components": rows,
     }

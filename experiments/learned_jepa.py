@@ -26,13 +26,17 @@ from latent_best_of_n.plotting import (
 )
 from latent_best_of_n.scorers import (
     apply_calibrated_linear_score,
+    apply_risk_sensitive_tail_score,
     calibration_features,
     controlled_latent_scores,
     fit_calibrated_linear_score,
+    fit_risk_sensitive_tail_scorer,
     fit_weighted_calibrated_linear_score,
     oracle_scores,
     random_scores,
     real_utilities,
+    safe_calibration_features,
+    safe_calibration_features_no_value,
     state_space_planner_scores,
     tail_aware_calibration_features,
     tail_aware_sample_weights,
@@ -100,11 +104,48 @@ def fit_tail_aware_learned_calibrator(
     )
 
 
+def fit_safe_learned_calibrator(
+    model: LinearJEPAModel,
+    env: LatentPointEnv,
+    seed: int,
+    states: int,
+    candidates: int,
+    value_channel: bool,
+):
+    feature_rows = []
+    utility_rows = []
+    latent_rows = []
+    for idx, state in enumerate(env.sample_states(states, seed + 291)):
+        actions = env.sample_action_sequences(state, candidates, seed + 6000 + idx)
+        latent = learned_scores(model, env, state, actions)
+        utilities = real_utilities(env, state, actions)
+        if value_channel:
+            value = controlled_latent_scores(env, state, actions, "value_shaped_latent")
+            feature_rows.append(safe_calibration_features(env, state, actions, latent, value_scores=value))
+        else:
+            feature_rows.append(safe_calibration_features_no_value(env, state, actions, latent))
+        utility_rows.append(utilities)
+        latent_rows.append(latent)
+    return fit_risk_sensitive_tail_scorer(
+        np.vstack(feature_rows),
+        np.concatenate(utility_rows),
+        np.concatenate(latent_rows),
+        ensemble_size=16,
+        beta=1.0,
+        gamma=1.0,
+        tail_fraction=0.25,
+        seed=seed + 703,
+        ridge=5e-2,
+        value_channel=value_channel,
+    )
+
+
 def budget_values(raw: list[str] | None, pilot_states: int) -> list[int]:
     if raw:
         values = {max(1, int(item)) for token in raw for item in str(token).replace(",", " ").split()}
     else:
-        values = {max(1, pilot_states // 3), max(2, (2 * pilot_states) // 3), int(pilot_states)}
+        values = {value for value in [1, 2, 4, 6, 8, 12] if value <= int(pilot_states)}
+        values.add(int(pilot_states))
     return sorted(value for value in values if value <= int(pilot_states))
 
 
@@ -224,6 +265,8 @@ def plot_budget_ablation(aggregate_rows: list[dict], out_path: Path) -> None:
     for scorer, label in [
         ("calibrated_learned_latent", "ordinary pilot calibration"),
         ("tail_calibrated_learned_latent", "tail-aware pilot calibration"),
+        ("safe_tail_calibrated_learned_latent_no_value", "safe no-value scorer"),
+        ("safe_tail_calibrated_learned_latent", "safe selected-tail scorer"),
     ]:
         group = sorted([row for row in latest if row["scorer"] == scorer], key=lambda x: x["pilot_states"])
         if not group:
@@ -251,7 +294,7 @@ def main() -> None:
     parser.add_argument("--val-states", type=int, default=16)
     parser.add_argument("--eval-states", type=int, default=24)
     parser.add_argument("--eval-candidates", type=int, default=128)
-    parser.add_argument("--pilot-states", type=int, default=8)
+    parser.add_argument("--pilot-states", type=int, default=12)
     parser.add_argument("--pilot-candidates", type=int, default=96)
     parser.add_argument("--pilot-budget-states", nargs="*", default=None)
     parser.add_argument("--epochs", type=int, default=140)
@@ -308,6 +351,12 @@ def main() -> None:
 
         weights = fit_learned_calibrator(model, env, seed, args.pilot_states, args.pilot_candidates)
         tail_weights = fit_tail_aware_learned_calibrator(model, env, seed, args.pilot_states, args.pilot_candidates)
+        safe_no_value_model = fit_safe_learned_calibrator(
+            model, env, seed, args.pilot_states, args.pilot_candidates, value_channel=False
+        )
+        safe_model = fit_safe_learned_calibrator(
+            model, env, seed, args.pilot_states, args.pilot_candidates, value_channel=True
+        )
         scorers = {
             "random": lambda e, s, a, i, seed=seed: random_scores(seed + i * 19, len(a)),
             "learned_jepa_latent": lambda e, s, a, i, m=model: learned_scores(m, e, s, a),
@@ -316,6 +365,44 @@ def main() -> None:
             ),
             "tail_calibrated_learned_latent": lambda e, s, a, i, m=model, w=tail_weights: apply_calibrated_linear_score(
                 tail_aware_calibration_features(e, s, a, learned_scores(m, e, s, a)), w
+            ),
+            "uncertainty_calibrated_learned_latent": lambda e, s, a, i, m=model, sm=safe_model: apply_risk_sensitive_tail_score(
+                safe_calibration_features(
+                    e,
+                    s,
+                    a,
+                    learned_scores(m, e, s, a),
+                    value_scores=controlled_latent_scores(e, s, a, "value_shaped_latent"),
+                ),
+                sm,
+                beta=1.0,
+                gamma=0.0,
+            ),
+            "fp_penalized_learned_latent": lambda e, s, a, i, m=model, sm=safe_model: apply_risk_sensitive_tail_score(
+                safe_calibration_features(
+                    e,
+                    s,
+                    a,
+                    learned_scores(m, e, s, a),
+                    value_scores=controlled_latent_scores(e, s, a, "value_shaped_latent"),
+                ),
+                sm,
+                beta=0.0,
+                gamma=1.0,
+            ),
+            "safe_tail_calibrated_learned_latent_no_value": lambda e, s, a, i, m=model, sm=safe_no_value_model: apply_risk_sensitive_tail_score(
+                safe_calibration_features_no_value(e, s, a, learned_scores(m, e, s, a)),
+                sm,
+            ),
+            "safe_tail_calibrated_learned_latent": lambda e, s, a, i, m=model, sm=safe_model: apply_risk_sensitive_tail_score(
+                safe_calibration_features(
+                    e,
+                    s,
+                    a,
+                    learned_scores(m, e, s, a),
+                    value_scores=controlled_latent_scores(e, s, a, "value_shaped_latent"),
+                ),
+                sm,
             ),
             "value_shaped_latent": lambda e, s, a, i: controlled_latent_scores(e, s, a, "value_shaped_latent"),
             "state_space_planner_baseline": lambda e, s, a, i: state_space_planner_scores(e, s, a),
@@ -335,6 +422,12 @@ def main() -> None:
         for budget in budgets:
             budget_weights = fit_learned_calibrator(model, env, seed, budget, args.pilot_candidates)
             budget_tail_weights = fit_tail_aware_learned_calibrator(model, env, seed, budget, args.pilot_candidates)
+            budget_safe_no_value = fit_safe_learned_calibrator(
+                model, env, seed, budget, args.pilot_candidates, value_channel=False
+            )
+            budget_safe = fit_safe_learned_calibrator(
+                model, env, seed, budget, args.pilot_candidates, value_channel=True
+            )
             budget_rows.extend(
                 evaluate_exact_budget_scorer(
                     env,
@@ -358,6 +451,40 @@ def main() -> None:
                     budget,
                     lambda e, s, a, i, m=model, w=budget_tail_weights: apply_calibrated_linear_score(
                         tail_aware_calibration_features(e, s, a, learned_scores(m, e, s, a)), w
+                    ),
+                )
+            )
+            budget_rows.extend(
+                evaluate_exact_budget_scorer(
+                    env,
+                    seed,
+                    args.eval_states,
+                    args.eval_candidates,
+                    "safe_tail_calibrated_learned_latent_no_value",
+                    budget,
+                    lambda e, s, a, i, m=model, sm=budget_safe_no_value: apply_risk_sensitive_tail_score(
+                        safe_calibration_features_no_value(e, s, a, learned_scores(m, e, s, a)),
+                        sm,
+                    ),
+                )
+            )
+            budget_rows.extend(
+                evaluate_exact_budget_scorer(
+                    env,
+                    seed,
+                    args.eval_states,
+                    args.eval_candidates,
+                    "safe_tail_calibrated_learned_latent",
+                    budget,
+                    lambda e, s, a, i, m=model, sm=budget_safe: apply_risk_sensitive_tail_score(
+                        safe_calibration_features(
+                            e,
+                            s,
+                            a,
+                            learned_scores(m, e, s, a),
+                            value_scores=controlled_latent_scores(e, s, a, "value_shaped_latent"),
+                        ),
+                        sm,
                     ),
                 )
             )
@@ -395,6 +522,10 @@ def main() -> None:
             "learned_jepa_latent",
             "calibrated_learned_latent",
             "tail_calibrated_learned_latent",
+            "uncertainty_calibrated_learned_latent",
+            "fp_penalized_learned_latent",
+            "safe_tail_calibrated_learned_latent_no_value",
+            "safe_tail_calibrated_learned_latent",
             "value_shaped_latent",
             "oracle_real_utility",
         ],
@@ -407,14 +538,20 @@ def main() -> None:
     nmax = str(max(N_VALUES))
     repair_count = 0
     tail_repair_count = 0
+    safe_no_value_repair_count = 0
+    safe_repair_count = 0
     loss_count = 0
     for summary in summaries.values():
         loss_count += int(summary["loss_decreased"])
         learned = summary["scorers"]["learned_jepa_latent"]["exact_real_curve"][nmax]
         repaired = summary["scorers"]["calibrated_learned_latent"]["exact_real_curve"][nmax]
         tail_repaired = summary["scorers"]["tail_calibrated_learned_latent"]["exact_real_curve"][nmax]
+        safe_no_value_repaired = summary["scorers"]["safe_tail_calibrated_learned_latent_no_value"]["exact_real_curve"][nmax]
+        safe_repaired = summary["scorers"]["safe_tail_calibrated_learned_latent"]["exact_real_curve"][nmax]
         repair_count += int(repaired > learned + 0.03)
         tail_repair_count += int(tail_repaired > learned + 0.03)
+        safe_no_value_repair_count += int(safe_no_value_repaired > learned + 0.03)
+        safe_repair_count += int(safe_repaired > learned + 0.03)
 
     write_json(
         out / "learned_jepa_summary.json",
@@ -443,9 +580,42 @@ def main() -> None:
             "loss_decreased_seed_count": loss_count,
             "calibrated_repair_seed_count": repair_count,
             "tail_calibrated_repair_seed_count": tail_repair_count,
+            "safe_tail_calibrated_no_value_repair_seed_count": safe_no_value_repair_count,
+            "safe_tail_calibrated_repair_seed_count": safe_repair_count,
             "calibrated_repair_supported": bool(repair_count >= max(1, len(summaries) // 2)),
             "tail_calibrated_repair_supported": bool(tail_repair_count >= max(1, len(summaries) // 2)),
+            "safe_tail_calibrated_no_value_repair_supported": bool(
+                safe_no_value_repair_count >= max(1, len(summaries) // 2)
+            ),
+            "safe_tail_calibrated_repair_supported": bool(safe_repair_count >= max(1, len(summaries) // 2)),
             "pilot_budget_states": budgets,
+            "safe_scorers": {
+                "safe_tail_calibrated_learned_latent_no_value": {
+                    "ensemble_size": 16,
+                    "beta": 1.0,
+                    "gamma": 1.0,
+                    "tail_fraction": 0.25,
+                    "uses_eval_real_utilities": False,
+                    "value_channel": False,
+                    "feature_family": "tail_aware_no_value",
+                },
+                "safe_tail_calibrated_learned_latent": {
+                    "ensemble_size": 16,
+                    "beta": 1.0,
+                    "gamma": 1.0,
+                    "tail_fraction": 0.25,
+                    "uses_eval_real_utilities": False,
+                    "value_channel": "value_shaped_latent_feature",
+                },
+            },
+            "safe_scorer": {
+                "ensemble_size": 16,
+                "beta": 1.0,
+                "gamma": 1.0,
+                "tail_fraction": 0.25,
+                "uses_eval_real_utilities": False,
+                "value_channel": "value_shaped_latent_feature",
+            },
         },
     )
 

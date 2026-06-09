@@ -17,11 +17,11 @@ from experiments._common import results_dir, write_csv, write_json
 
 
 FAMILIES = [
-    ("controlled_shortcut", "latent_distortion_curves.csv", "shortcut_latent", "calibrated_shortcut_latent", "value_shaped_latent"),
-    ("learned_jepa", "learned_jepa_curves.csv", "learned_jepa_latent", "tail_calibrated_learned_latent", "value_shaped_latent"),
-    ("visual_jepa", "visual_jepa_curves.csv", "visual_jepa_latent", "calibrated_visual_jepa", "value_shaped_latent"),
-    ("multimodal_latent", "multimodal_latent_curves.csv", "collapsed_optimistic_latent", "mode_preserving_latent", "value_shaped_latent"),
-    ("representation_comparison", "representation_comparison_curves.csv", "jepa_latent_distance", "calibrated_latent", "value_shaped_latent"),
+    ("controlled_shortcut", "latent_distortion_curves.csv", "shortcut_latent", "safe_tail_calibrated_shortcut_latent", "value_shaped_latent"),
+    ("learned_jepa", "learned_jepa_curves.csv", "learned_jepa_latent", "safe_tail_calibrated_learned_latent", "value_shaped_latent"),
+    ("visual_jepa", "visual_jepa_curves.csv", "visual_jepa_latent", "safe_tail_calibrated_visual_jepa", "value_shaped_latent"),
+    ("multimodal_latent", "multimodal_latent_curves.csv", "collapsed_optimistic_latent", "safe_tail_calibrated_multimodal_latent", "value_shaped_latent"),
+    ("representation_comparison", "representation_comparison_curves.csv", "jepa_latent_distance", "safe_tail_calibrated_latent", "value_shaped_latent"),
 ]
 
 GATE_SEVERITY = {
@@ -164,6 +164,7 @@ def main() -> None:
         "num_raw_block_or_collect": int(sum(row["raw_gate"] in {"block_high_n", "collect_pilot_labels"} for row in family_rows)),
         "num_value_allow_or_stop": int(sum(row["value_gate"] in {"allow_high_n", "stop_early"} for row in family_rows)),
         "num_calibrated_gate_improvements": int(sum(row["calibrated_gate_improves"] for row in family_rows)),
+        "num_safe_gate_improvements": int(sum(row["calibrated_gate_improves"] for row in family_rows)),
         "num_value_gate_improvements": int(sum(row["value_gate_improves"] for row in family_rows)),
         "mean_calibrated_minus_raw_high_n_real": float(sum(row["calibrated_minus_raw_high_n_real"] for row in family_rows) / len(family_rows)),
         "mean_value_minus_raw_high_n_real": float(sum(row["value_minus_raw_high_n_real"] for row in family_rows) / len(family_rows)),

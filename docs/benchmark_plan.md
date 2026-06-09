@@ -1,25 +1,28 @@
-# Benchmark Plan
+# Guarded Benchmark Boundary
 
-No optional robotics or heavy benchmark adapter is part of the core v1/v2 artifact set.
+The repository now includes one guarded external benchmark artifact:
 
-The current repository is CPU-first and toy-level. Optional benchmark validation is future work unless it is guarded by separate scripts, dependency probes, artifact checks, and explicit claim boundaries.
+- `experiments/gymnasium_latent_benchmark.py`
+- `experiments/gymnasium_benchmark_scorecard.py`
+- `results/gymnasium_latent_benchmark_summary.json`
+- `results/gymnasium_benchmark_scorecard_summary.json`
 
-Potential future adapters:
+Scope: Gymnasium classic control only, currently `MountainCarContinuous-v0` and `Pendulum-v1`.
 
-- Gymnasium classic control or simple navigation for cheap state-space validation;
-- visual toy observations with a learned encoder before real robotics;
-- FetchReach or FetchPush only if dependencies are already available;
-- Meta-World only if installation and runtime are stable.
+The benchmark claim is promoted only when the scorecard verifies:
 
-Any future benchmark claim must report:
+- dependency availability for `gymnasium[classic-control]>=1.2`;
+- exact environment names;
+- deterministic candidate pools by seed/state;
+- lossy proxy raw scoring;
+- actual Gymnasium rollout return as real utility;
+- exact finite-pool/Monte Carlo diagnostics;
+- high-N selected-tail risk;
+- repair by pilot-label safe scoring with and without a value-shaped proxy channel.
 
-- dependency availability;
-- exact environment/task name;
-- candidate generator;
-- latent encoder/predictor/scorer;
-- real utility definition;
-- exact finite-pool law validation;
-- selected latent score and selected real utility vs `N`;
-- not-real-robot boundary unless a real robot is actually used.
+Still unsupported:
 
-Until then, benchmark and robotics claims remain unsupported future work.
+- FetchReach, FetchPush, Meta-World, or robotics benchmark validation;
+- real-robot validation;
+- broad benchmark generalization;
+- universal repair or representation-training claims.

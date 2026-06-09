@@ -2,9 +2,9 @@
   "failed_checks": [],
   "figure": "results\\figures\\fig14_artifact_integrity.png",
   "markdown": "results\\artifact_integrity_report.md",
-  "num_checks": 120,
+  "num_checks": 173,
   "num_fail": 0,
-  "num_pass": 120,
+  "num_pass": 173,
   "overall_status": "PASS",
   "table": "results\\tables\\artifact_integrity_checks.csv"
 }

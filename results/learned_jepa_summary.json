@@ -27,10 +27,44 @@
     "fig6_pilot_budget": "results\\figures\\fig6_learned_jepa_pilot_budget.png"
   },
   "pilot_budget_states": [
+    1,
     2,
     4,
-    6
+    6,
+    8,
+    12
   ],
+  "safe_scorer": {
+    "beta": 1.0,
+    "ensemble_size": 16,
+    "gamma": 1.0,
+    "tail_fraction": 0.25,
+    "uses_eval_real_utilities": false,
+    "value_channel": "value_shaped_latent_feature"
+  },
+  "safe_scorers": {
+    "safe_tail_calibrated_learned_latent": {
+      "beta": 1.0,
+      "ensemble_size": 16,
+      "gamma": 1.0,
+      "tail_fraction": 0.25,
+      "uses_eval_real_utilities": false,
+      "value_channel": "value_shaped_latent_feature"
+    },
+    "safe_tail_calibrated_learned_latent_no_value": {
+      "beta": 1.0,
+      "ensemble_size": 16,
+      "feature_family": "tail_aware_no_value",
+      "gamma": 1.0,
+      "tail_fraction": 0.25,
+      "uses_eval_real_utilities": false,
+      "value_channel": false
+    }
+  },
+  "safe_tail_calibrated_no_value_repair_seed_count": 3,
+  "safe_tail_calibrated_no_value_repair_supported": true,
+  "safe_tail_calibrated_repair_seed_count": 3,
+  "safe_tail_calibrated_repair_supported": true,
   "seeds": [
     1,
     2,

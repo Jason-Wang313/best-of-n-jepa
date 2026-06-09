@@ -15,6 +15,6 @@
 - [x] Deployment gate scorecard artifact exists.
 - [x] Claim audit separates supported toy claims from unsupported future claims.
 - [x] No real-robot validation claimed.
-- [ ] Nonlinear learned representation experiment.
-- [ ] External benchmark artifact.
+- [x] Nonlinear learned representation experiment.
+- [x] Guarded Gymnasium classic-control benchmark artifact.
 - [ ] Submission-ready prose and figures.

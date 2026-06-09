@@ -7,7 +7,7 @@ This file is generated from aggregate CSV artifacts. It audits the paper's rank-
 - Families audited: `6`
 - Raw high-N rank-preservation violations: `6`
 - Raw selected tails with low real-utility quality: `4`
-- Calibrated or mode-aware tail repairs: `5`
+- Calibrated or mode-aware tail repairs: `6`
 - Value-shaped or mode-aware tail repairs: `6`
 - Value-shaped or mode-aware selected tails passing the toy safety proxy: `6`
 
@@ -20,6 +20,6 @@ This file is generated from aggregate CSV artifacts. It audits the paper's rank-
 | visual_jepa | -0.0935 | -0.6884 | 0.2281 | 1.7346 | True | True | True |
 | multimodal_latent | -0.2039 | 0.5533 | 0.7104 | 0.4901 | True | True | True |
 | observability_ablation | 0.1099 | -0.5995 | 0.2557 | 1.6606 | True | True | True |
-| representation_comparison | -0.0855 | 0.6165 | 0.7397 | 0.3852 | True | False | True |
+| representation_comparison | -0.0229 | 0.6835 | 0.7648 | 0.3331 | True | True | True |
 
 Boundary: this is a selected-tail diagnostic for toy artifacts. It does not certify a representation or planner outside these generated pools.

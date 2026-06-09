@@ -41,7 +41,7 @@ The repository must include all of the following:
 - generated selected-tail false-positive and rank-preservation scorecards;
 - generated inference-scaling marginal-value and stop-rule scorecard;
 - generated over-selection scorecard comparing real-utility peak `N` against high-N latent score gains;
-- value-shaped or calibrated latent scoring repair;
+- risk-sensitive selected-tail calibration and value-shaped latent scoring repair;
 - a state-space planner baseline named as such, not as a WAM scorer.
 
 If these artifacts are absent, the build should be treated as scientifically incomplete.

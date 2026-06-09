@@ -1,0 +1,2 @@
+N_max,N_min,action_conditioned_predictor,family,learned_encoder,loss_decreased_seed_count,max_val_loss_ratio,no_raw_reconstruction,nonlinear_encoder,num_seeds,passes_guard,raw_exact_vs_mc_real_mae,raw_high_n_regret,raw_real_change,raw_score_gain,raw_tail_rank,safe_gap_closed,safe_minus_raw,safe_no_value_minus_raw,visual_observations
+64,1,True,visual_nonlinear_jepa,True,3,0.2471263251636773,True,True,3,True,0.0049787550757016,1.744056058628604,-0.7471353485611895,2.0381537608055162,-0.1131539611360239,0.9932358432459507,1.732258990060191,1.4199004032161096,True

@@ -2,6 +2,7 @@ category,check,evidence,status
 files,latent_distortion_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\latent_distortion_summary.json,PASS
 files,learned_jepa_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\learned_jepa_summary.json,PASS
 files,visual_jepa_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\visual_jepa_summary.json,PASS
+files,visual_nonlinear_jepa_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\visual_nonlinear_jepa_summary.json,PASS
 files,multimodal_latent_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\multimodal_latent_summary.json,PASS
 files,observability_ablation_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\observability_ablation_summary.json,PASS
 files,representation_comparison_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\representation_comparison_summary.json,PASS
@@ -16,18 +17,40 @@ files,inference_scaling_scorecard_summary.json,C:\Users\wangz\latent-best-of-n-j
 files,overselection_scorecard_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\overselection_scorecard_summary.json,PASS
 files,central_claim_scorecard_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\central_claim_scorecard_summary.json,PASS
 files,claim_margin_scorecard_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\claim_margin_scorecard_summary.json,PASS
+files,fix_effectiveness_scorecard_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\fix_effectiveness_scorecard_summary.json,PASS
+files,oracle_gap_closure_scorecard_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\oracle_gap_closure_scorecard_summary.json,PASS
+files,repair_ablation_scorecard_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\repair_ablation_scorecard_summary.json,PASS
+files,nonlinear_visual_scorecard_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\nonlinear_visual_scorecard_summary.json,PASS
+files,safe_realism_scorecard_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\safe_realism_scorecard_summary.json,PASS
+files,pilot_robustness_scorecard_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\pilot_robustness_scorecard_summary.json,PASS
+files,gymnasium_latent_benchmark_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\gymnasium_latent_benchmark_summary.json,PASS
+files,gymnasium_benchmark_scorecard_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\gymnasium_benchmark_scorecard_summary.json,PASS
+files,acceptance_criteria_scorecard_summary.json,C:\Users\wangz\latent-best-of-n-jepa\results\acceptance_criteria_scorecard_summary.json,PASS
 files,latent_distortion_curves.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\latent_distortion_curves.csv,PASS
 files,learned_jepa_curves.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\learned_jepa_curves.csv,PASS
 files,visual_jepa_curves.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\visual_jepa_curves.csv,PASS
+files,visual_nonlinear_jepa_curves.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\visual_nonlinear_jepa_curves.csv,PASS
 files,multimodal_latent_curves.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\multimodal_latent_curves.csv,PASS
 files,observability_ablation_curves.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\observability_ablation_curves.csv,PASS
 files,representation_comparison_curves.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\representation_comparison_curves.csv,PASS
+files,gymnasium_latent_benchmark_curves.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\gymnasium_latent_benchmark_curves.csv,PASS
 files,latent_distortion_aggregate.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\latent_distortion_aggregate.csv,PASS
 files,learned_jepa_aggregate.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\learned_jepa_aggregate.csv,PASS
 files,visual_jepa_aggregate.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\visual_jepa_aggregate.csv,PASS
+files,visual_nonlinear_jepa_aggregate.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\visual_nonlinear_jepa_aggregate.csv,PASS
 files,multimodal_latent_aggregate.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\multimodal_latent_aggregate.csv,PASS
 files,observability_ablation_aggregate.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\observability_ablation_aggregate.csv,PASS
 files,representation_comparison_aggregate.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\representation_comparison_aggregate.csv,PASS
+files,gymnasium_latent_benchmark_aggregate.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\gymnasium_latent_benchmark_aggregate.csv,PASS
+files,learned_jepa_calibration_budget.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\learned_jepa_calibration_budget.csv,PASS
+files,learned_jepa_calibration_budget_aggregate.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\learned_jepa_calibration_budget_aggregate.csv,PASS
+files,visual_jepa_calibration_budget.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\visual_jepa_calibration_budget.csv,PASS
+files,visual_jepa_calibration_budget_aggregate.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\visual_jepa_calibration_budget_aggregate.csv,PASS
+files,nonlinear_visual_scorecard.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\nonlinear_visual_scorecard.csv,PASS
+files,safe_realism_scorecard.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\safe_realism_scorecard.csv,PASS
+files,pilot_robustness_scorecard.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\pilot_robustness_scorecard.csv,PASS
+files,gymnasium_benchmark_scorecard.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\gymnasium_benchmark_scorecard.csv,PASS
+files,acceptance_criteria_scorecard.csv,C:\Users\wangz\latent-best-of-n-jepa\results\tables\acceptance_criteria_scorecard.csv,PASS
 files,fig1_learned_jepa_tail_hallucination.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig1_learned_jepa_tail_hallucination.png,PASS
 files,fig2_learned_jepa_repair_comparison.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig2_learned_jepa_repair_comparison.png,PASS
 files,fig3_learned_jepa_tail_diagnostics.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig3_learned_jepa_tail_diagnostics.png,PASS
@@ -37,6 +60,10 @@ files,fig6_learned_jepa_pilot_budget.png,C:\Users\wangz\latent-best-of-n-jepa\re
 files,fig7_visual_jepa_tail_hallucination.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig7_visual_jepa_tail_hallucination.png,PASS
 files,fig8_visual_jepa_repair_comparison.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig8_visual_jepa_repair_comparison.png,PASS
 files,fig9_visual_jepa_tail_diagnostics.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig9_visual_jepa_tail_diagnostics.png,PASS
+files,fig25_visual_jepa_pilot_budget.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig25_visual_jepa_pilot_budget.png,PASS
+files,fig26_visual_nonlinear_jepa_tail_hallucination.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig26_visual_nonlinear_jepa_tail_hallucination.png,PASS
+files,fig27_visual_nonlinear_jepa_repair_comparison.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig27_visual_nonlinear_jepa_repair_comparison.png,PASS
+files,fig28_visual_nonlinear_jepa_tail_diagnostics.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig28_visual_nonlinear_jepa_tail_diagnostics.png,PASS
 files,fig10_paper_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig10_paper_scorecard.png,PASS
 files,fig11_exact_law_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig11_exact_law_scorecard.png,PASS
 files,fig12_interval_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig12_interval_scorecard.png,PASS
@@ -48,35 +75,48 @@ files,fig18_inference_scaling_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa
 files,fig19_overselection_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig19_overselection_scorecard.png,PASS
 files,fig20_central_claim_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig20_central_claim_scorecard.png,PASS
 files,fig21_claim_margin_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig21_claim_margin_scorecard.png,PASS
+files,fig22_fix_effectiveness_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig22_fix_effectiveness_scorecard.png,PASS
+files,fig23_oracle_gap_closure_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig23_oracle_gap_closure_scorecard.png,PASS
+files,fig24_repair_ablation_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig24_repair_ablation_scorecard.png,PASS
+files,fig31_nonlinear_visual_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig31_nonlinear_visual_scorecard.png,PASS
+files,fig32_safe_realism_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig32_safe_realism_scorecard.png,PASS
+files,fig33_pilot_robustness_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig33_pilot_robustness_scorecard.png,PASS
+files,fig29_gymnasium_latent_benchmark.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig29_gymnasium_latent_benchmark.png,PASS
+files,fig30_gymnasium_benchmark_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig30_gymnasium_benchmark_scorecard.png,PASS
+files,fig34_acceptance_criteria_scorecard.png,C:\Users\wangz\latent-best-of-n-jepa\results\figures\fig34_acceptance_criteria_scorecard.png,PASS
 schemas,latent_distortion_curves.csv,curve table has required selected-tail columns,PASS
 schemas,learned_jepa_curves.csv,curve table has required selected-tail columns,PASS
 schemas,visual_jepa_curves.csv,curve table has required selected-tail columns,PASS
+schemas,visual_nonlinear_jepa_curves.csv,curve table has required selected-tail columns,PASS
 schemas,multimodal_latent_curves.csv,curve table has required selected-tail columns,PASS
 schemas,observability_ablation_curves.csv,curve table has required selected-tail columns,PASS
 schemas,representation_comparison_curves.csv,curve table has required selected-tail columns,PASS
+schemas,gymnasium_latent_benchmark_curves.csv,curve table has required selected-tail columns,PASS
 schemas,latent_distortion_aggregate.csv,aggregate table has required CI and selected-tail columns,PASS
 schemas,learned_jepa_aggregate.csv,aggregate table has required CI and selected-tail columns,PASS
 schemas,visual_jepa_aggregate.csv,aggregate table has required CI and selected-tail columns,PASS
+schemas,visual_nonlinear_jepa_aggregate.csv,aggregate table has required CI and selected-tail columns,PASS
 schemas,multimodal_latent_aggregate.csv,aggregate table has required CI and selected-tail columns,PASS
 schemas,observability_ablation_aggregate.csv,aggregate table has required CI and selected-tail columns,PASS
 schemas,representation_comparison_aggregate.csv,aggregate table has required CI and selected-tail columns,PASS
+schemas,gymnasium_latent_benchmark_aggregate.csv,aggregate table has required CI and selected-tail columns,PASS
 effect_sizes,families_audited,"{""num_families"": 5}",PASS
 effect_sizes,score_up_utility_down,"{""num_score_up_utility_down"": 3}",PASS
 effect_sizes,large_high_n_regret,"{""num_large_high_n_regret"": 5, ""required"": 5}",PASS
 effect_sizes,weak_tail_rank,"{""num_weak_or_negative_tail_rank"": 5, ""required"": 5}",PASS
 effect_sizes,value_repairs_tail,"{""num_value_repairs_tail"": 5}",PASS
 effect_sizes,calibrated_repairs_tail,"{""num_calibrated_repairs_tail"": 5}",PASS
-exact_law,real_mae_below_0_03,"{""max_exact_vs_mc_real_mae"": 0.0066088047575072}",PASS
-exact_law,score_mae_below_0_03,"{""max_exact_vs_mc_score_mae"": 0.0083879752205087}",PASS
-exact_law,row_coverage,"{""total_rows"": 245}",PASS
-intervals,interval_score_up_utility_down,"{""num_interval_score_up_utility_down"": 3}",PASS
+exact_law,real_mae_below_0_03,"{""max_exact_vs_mc_real_mae"": 0.0121658967191526}",PASS
+exact_law,score_mae_below_0_03,"{""max_exact_vs_mc_score_mae"": 0.0231669561580086}",PASS
+exact_law,row_coverage,"{""total_rows"": 392}",PASS
+intervals,interval_score_up_utility_down,"{""num_interval_score_up_utility_down"": 4}",PASS
 intervals,interval_large_regret,"{""num_interval_large_regret"": 5, ""required"": 5}",PASS
 intervals,interval_weak_tail_rank,"{""num_interval_weak_tail_rank"": 5, ""required"": 5}",PASS
-intervals,interval_value_repair,"{""num_interval_value_repair"": 5}",PASS
-intervals,interval_calibrated_repair,"{""num_interval_calibrated_repair"": 4}",PASS
+intervals,interval_value_repair,"{""num_interval_value_repair"": 6}",PASS
+intervals,interval_calibrated_repair,"{""num_interval_calibrated_repair"": 6}",PASS
 deployment,raw_block_or_collect,"{""num_raw_block_or_collect"": 5, ""required"": 5}",PASS
 deployment,value_allow_or_stop,"{""num_value_allow_or_stop"": 5}",PASS
-deployment,calibrated_gate_improvements,"{""num_calibrated_gate_improvements"": 4}",PASS
+deployment,calibrated_gate_improvements,"{""num_calibrated_gate_improvements"": 5}",PASS
 deployment,value_gate_improvements,"{""num_value_gate_improvements"": 5, ""required"": 5}",PASS
 tail_false_positive,families_audited,"{""num_families"": 6}",PASS
 tail_false_positive,raw_bottom_quartile_enrichment,"{""num_raw_bottom_quartile_enriched"": 4}",PASS
@@ -94,21 +134,33 @@ inference_scaling,raw_negative_real_marginal,"{""num_raw_any_negative_real_margi
 inference_scaling,raw_stop_before_high_n,"{""num_raw_stop_before_high_n"": 6, ""required"": 6}",PASS
 inference_scaling,value_or_mode_high_n_repairs,"{""num_value_or_mode_high_n_repairs"": 6}",PASS
 overselection,families_audited,"{""num_families"": 6}",PASS
-overselection,real_peak_before_high_n,"{""num_raw_real_peak_before_high_n"": 5, ""required"": 5}",PASS
+overselection,real_peak_before_high_n,"{""num_raw_real_peak_before_high_n"": 6, ""required"": 5}",PASS
 overselection,overselection_loss,"{""num_raw_overselection_loss_gt_0_03"": 5, ""required"": 5}",PASS
 overselection,severe_overselection_loss,"{""num_raw_severe_overselection_loss"": 4}",PASS
-overselection,score_keeps_improving_after_peak,"{""num_raw_score_keeps_improving_after_peak"": 5, ""required"": 5}",PASS
+overselection,score_keeps_improving_after_peak,"{""num_raw_score_keeps_improving_after_peak"": 6, ""required"": 5}",PASS
 overselection,value_or_mode_high_n_repairs,"{""num_value_or_mode_high_n_repairs"": 6}",PASS
 central_claim,components_present,"{""num_components"": 9}",PASS
 central_claim,components_supported,"{""num_supported"": 9, ""required"": 9}",PASS
 central_claim,no_unsupported_components,"{""num_unsupported"": 0}",PASS
 central_claim,learned_failure_strength,"{""learned_high_n_regret"": 1.826368264327892, ""learned_raw_real_change"": -0.82680547178998, ""learned_raw_score_gain"": 2.8207357711029672}",PASS
-central_claim,learned_repair_strength,"{""learned_calibrated_repair"": 1.4748326904145086, ""learned_value_repair"": 1.8263475898615233}",PASS
+central_claim,learned_repair_strength,"{""learned_calibrated_repair"": 1.4633516932297728, ""learned_value_repair"": 1.8263475898615233}",PASS
 claim_margins,families_audited,"{""num_families"": 6}",PASS
 claim_margins,learned_and_visual_robust,"{""learned_jepa_robust_hallucination_margin"": true, ""visual_jepa_robust_hallucination_margin"": true}",PASS
 claim_margins,robust_hallucination_count,"{""num_robust_hallucination_margin"": 3, ""required"": 3}",PASS
-claim_margins,repair_lower_bounds,"{""num_robust_calibrated_or_mode_repair"": 5, ""num_robust_value_or_mode_repair"": 6}",PASS
-claim_margins,learned_repair_lower_bounds,"{""learned_jepa_calibrated_repair_lower"": 1.3326902673506291, ""learned_jepa_value_repair_lower"": 1.7305588574562623}",PASS
+claim_margins,repair_lower_bounds,"{""num_robust_calibrated_or_mode_repair"": 6, ""num_robust_value_or_mode_repair"": 6}",PASS
+claim_margins,learned_repair_lower_bounds,"{""learned_jepa_calibrated_repair_lower"": 1.7250696919285051, ""learned_jepa_value_repair_lower"": 1.7305588574562623}",PASS
+safe_repair,fix_effectiveness_present,"{""num_families"": 5, ""num_safe_improves_raw"": 5}",PASS
+safe_repair,learned_oracle_gap_closed,"{""learned_jepa_safe_gap_closed"": 0.9968042809885118, ""required"": 0.9}",PASS
+safe_repair,visual_oracle_gap_closed,"{""required"": 0.8, ""visual_jepa_safe_gap_closed"": 0.9900597672604823}",PASS
+safe_repair,tail_false_positive_reduction,"{""num_core_bottom_quartile_reduction_50"": 3, ""required"": 3}",PASS
+safe_repair,positive_conservative_lower_bounds,"{""learned_jepa_safe_repair_lower"": 1.7250696919285051, ""learned_visual_positive_conservative_lower"": true, ""visual_jepa_safe_repair_lower"": 1.607015324587574}",PASS
+safe_repair,ablation_safe_beats_tail,"{""learned_jepa_safe_beats_tail"": true, ""visual_jepa_safe_beats_tail"": true}",PASS
+safe_realism,no_value_safe_improves_raw,"{""learned_visual_no_value_improves_raw"": true, ""num_families"": 2}",PASS
+safe_realism,no_value_positive_lower_bounds,"{""learned_visual_positive_no_value_lower"": true, ""safe_realism_guard_passed"": true}",PASS
+pilot_robustness,budget_rows_present,"{""guard"": true, ""learned_budget_states"": [1, 2, 4, 6, 8, 12], ""smoke"": false, ""visual_budget_states"": [1, 2, 4, 6, 8, 12]}",PASS
+nonlinear_visual,nonlinear_visual_guard,"{""artifact_present"": true, ""nonlinear_visual_guard_passed"": true}",PASS
+gymnasium_benchmark,classic_control_guard,"{""benchmark_guard_passed"": true, ""dependency_available"": true, ""num_envs_passing_guard"": 2}",PASS
+acceptance_criteria,paper_strengthening_acceptance_guard,"{""num_criteria"": 15, ""num_fail"": 0, ""overall_status"": ""PASS""}",PASS
 observability,hidden_blind_failure,"{""hidden_blind_high_n_regret"": 1.6605573905510018, ""hidden_blind_real_change"": -0.6609945980130898, ""hidden_blind_score_gain"": 1.4697762438428301}",PASS
 observability,mode_observability_repairs_tail,"{""mode_aware_minus_hidden_blind_real"": 1.660536716084633, ""regret_reduction"": 1.660536716084633, ""supports_observability_mechanism"": true, ""tail_gap_improvement"": 1.3683980892501166}",PASS
 jepa_validity,learned_encoder,"{""latent_space_prediction_and_scoring"": true, ""learned_action_conditioned_predictor"": true, ""learned_latent_encoder"": true, ""predictive_target_embedding"": true, ""raw_reconstruction_main_objective"": false}",PASS
@@ -116,6 +168,7 @@ jepa_validity,action_conditioned_predictor,"{""latent_space_prediction_and_scori
 jepa_validity,target_future_embedding,"{""latent_space_prediction_and_scoring"": true, ""learned_action_conditioned_predictor"": true, ""learned_latent_encoder"": true, ""predictive_target_embedding"": true, ""raw_reconstruction_main_objective"": false}",PASS
 jepa_validity,latent_scoring_no_reconstruction_main_objective,"{""latent_space_prediction_and_scoring"": true, ""learned_action_conditioned_predictor"": true, ""learned_latent_encoder"": true, ""predictive_target_embedding"": true, ""raw_reconstruction_main_objective"": false}",PASS
 jepa_validity,visual_jepa_artifact,"{""visual_observations"": true}",PASS
+jepa_validity,visual_nonlinear_jepa_artifact,"{""nonlinear_encoder"": true, ""raw_reconstruction_main_objective"": false, ""visual_observations"": true}",PASS
 paper_support,claim_traceability_matrix.md,docs\claim_traceability_matrix.md,PASS
 paper_support,reproducibility_manifest.md,docs\reproducibility_manifest.md,PASS
 paper_support,figure_captions.md,paper\figure_captions.md,PASS

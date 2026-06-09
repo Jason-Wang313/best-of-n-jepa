@@ -5,10 +5,10 @@ This file is generated from aggregate CSV artifacts. It audits whether real util
 ## Summary
 
 - Families audited: `6`
-- Raw families whose real-utility peak occurs before high `N`: `5`
+- Raw families whose real-utility peak occurs before high `N`: `6`
 - Raw families with over-selection loss above 0.03: `5`
 - Raw families with severe over-selection loss above 0.50: `4`
-- Raw families where score keeps improving after the real peak: `5`
+- Raw families where score keeps improving after the real peak: `6`
 - Raw families whose stop rule triggers before high `N`: `6`
 - Value-shaped or mode-aware high-N repairs: `6`
 
@@ -21,6 +21,6 @@ This file is generated from aggregate CSV artifacts. It audits whether real util
 | visual_jepa | 1 | 64 | 0.1573 | -0.5804 | 0.7377 | 2.1255 | 2.00 | 1.7346 |
 | multimodal_latent | 8 | 64 | 0.6964 | 0.6566 | 0.0398 | 0.2863 | 16.00 | 0.4901 |
 | observability_ablation | 1 | 64 | 0.1472 | -0.5138 | 0.6610 | 1.4698 | 2.00 | 1.6605 |
-| representation_comparison | 64 | 64 | 0.7616 | 0.7616 | 0.0000 | 0.0000 | 21.33 | 0.3851 |
+| representation_comparison | 16 | 64 | 0.8052 | 0.8038 | 0.0015 | 0.0476 | 32.00 | 0.3331 |
 
 Boundary: over-selection loss is measured on finite toy candidate pools. It is a diagnostic for these artifacts, not a universal stopping guarantee.

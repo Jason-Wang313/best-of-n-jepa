@@ -2,22 +2,44 @@
 
 Project: "When More Latent Imagination Hurts: Best-of-N Inference Laws for JEPA-Style World-Model Planning"
 
-Date: 2026-06-08
+Date: 2026-06-09
+
+## 2026-06-09 Strengthening Update
+
+The artifact set has been extended beyond the earlier v1/v2 audit with:
+
+- `experiments/visual_nonlinear_jepa.py` and `experiments/nonlinear_visual_scorecard.py`;
+- `experiments/gymnasium_latent_benchmark.py` and `experiments/gymnasium_benchmark_scorecard.py`;
+- `experiments/safe_realism_scorecard.py`;
+- `experiments/pilot_robustness_scorecard.py`;
+- no-value safe scorer variants in learned and visual JEPA artifacts;
+- visual pilot-budget tables;
+- optional `benchmark = ["gymnasium[classic-control]>=1.2"]`.
+
+The new benchmark claim is narrow: Gymnasium classic-control only. Fetch, Meta-World, robotics, real-robot validation, universal repair, and universal JEPA training remain explicit non-claims.
 
 ## Command Results
 
 | Command | Result | Runtime | Notes |
 |---|---:|---:|---|
-| `bash scripts/run_smoke.sh` | PASS | 148.26 s final checked smoke run | Smoke artifacts written under `results/smoke/`; smoke artifact-integrity passed 106 checks with selected-tail false-positive, rank-preservation, inference-scaling, and over-selection scorecards included. Smoke claim audit is report-only and may mark small-profile effects as `PARTIAL`; canonical claim audit remains strict. |
-| `bash scripts/run_all.sh` | PASS | 804.98 s final checked canonical run | Canonical artifacts regenerated under `results/`; artifact-integrity passed 106 checks and all scorecards were regenerated. |
-| `bash scripts/run_claim_audit.sh` | PASS | 26.03 s final checked standalone run | All promotable canonical claims supported; `tail_false_positive_scorecard_exists=True`; `rank_preservation_scorecard_exists=True`; `inference_scaling_scorecard_exists=True`; `overselection_scorecard_exists=True`; `forbidden_hits=[]`; benchmark and robotics boundaries remain unsupported non-claims. |
-| `pytest` | PASS | 50.16 s final checked run | Plain `pytest` passes directly from the repo root: 22 tests passed. |
+| `python -m compileall src experiments scripts tests -q` | PASS | 19.3 s final checked run | Python sources compile after the nonlinear visual, Gymnasium benchmark, safe-realism, pilot-robustness, and audit changes. |
+| `python -m pytest -q` | PASS | 96.9 s final checked run | Plain pytest passes directly from the repo root: 30 tests passed. |
+| `bash scripts/run_smoke.sh` | PASS | 521.8 s final checked smoke run | Smoke artifacts written under `results/smoke/`; the profile includes reduced nonlinear visual JEPA, optional Gymnasium probing, new scorecards, artifact integrity, and pytest. |
+| `python scripts/run_all_profile.py` | PASS | 2248.3 s latest full canonical generation profile | Canonical artifacts regenerated under `results/`; Gymnasium classic-control and nonlinear visual artifacts were included; artifact integrity and strict claim audit passed. The later acceptance meta-gate wiring was verified by standalone acceptance, integrity, and claim-audit runs rather than another full profile rerun. |
+| `python experiments/acceptance_criteria_scorecard.py` | PASS | 29.3 s final checked standalone run | Paper-strengthening acceptance criteria report 15 checks, 15 passes, and 0 failures. |
+| `python experiments/artifact_integrity.py` | PASS | 34.1 s final checked standalone run | Artifact integrity reports 173 checks, 173 passes, and 0 failures, including the optional acceptance scorecard artifacts. |
+| `python scripts/claim_audit.py --fail-on-error` | PASS | 10.9 s final checked standalone run | Strict claim audit reports 28 supported promotable claims, 0 partial, 0 unsupported, and forbidden overclaim hits `[]`. |
+| `python scripts/build_paper.py` | PASS | 114.5 s final checked run | LaTeX compiled with resolved citations/references, embedded the selected paper figures, wrote build intermediates under `build/paper/`, and exported only `best-of-n-jepa.pdf` to `C:\Users\wangz\Downloads`. |
 
-Additional finalization guard: after adding selected-tail false-positive diagnostics, rank-preservation diagnostics, inference-scaling diagnostics, over-selection diagnostics, artifact-integrity checks, paper-facing docs, and the scorecard figures, `bash scripts/run_claim_audit.sh` passed with `tail_false_positive_scorecard_exists=True`, `rank_preservation_scorecard_exists=True`, `inference_scaling_scorecard_exists=True`, `overselection_scorecard_exists=True`, `artifact_integrity_exists=True`, and `forbidden_hits=[]`.
+The `bash scripts/run_all.sh` wrapper is pytest plus `scripts/run_all_profile.py`. For the final canonical verification, the two underlying steps were run directly and passed; a later duplicate wrapper run was intentionally stopped after pytest to avoid repeating the already-passed 37.5-minute profile.
 
-Post-central-claim-bundle verification: after adding `experiments/central_claim_scorecard.py`, Figure 20, and the central-claim audit checks, `python experiments/central_claim_scorecard.py`, `python experiments/artifact_integrity.py`, `bash scripts/run_claim_audit.sh`, and `pytest` passed. The strict claim audit now reports `central_claim_scorecard_exists=True`, 21 supported promotable claims, and `forbidden_hits=[]`; artifact integrity reports 113 checks and 0 failures.
+Additional finalization guard: after adding the risk-sensitive safe scorer, selected-tail false-positive diagnostics, rank-preservation diagnostics, inference-scaling diagnostics, over-selection diagnostics, artifact-integrity checks, paper-facing docs, and the scorecard figures, strict claim audit passed with all expected scorecard artifacts present and `forbidden_hits=[]`.
 
-Post-claim-margin verification: the repository now includes `experiments/claim_margin_scorecard.py`, Figure 21, and a conservative interval-margin audit for the central claim. The generated canonical margin scorecard reports learned JEPA score-gain lower bound `2.1619`, real-change upper bound `-0.7431`, tail-calibrated repair lower bound `1.3327`, and value-shaped repair lower bound `1.7306`.
+Post-strengthening verification: after adding nonlinear visual JEPA, guarded Gymnasium classic-control, no-value safe scorers, visual pilot-budget rows, and the safe-realism/pilot-robustness/nonlinear/benchmark scorecards, the canonical profile and standalone gates passed. The strict claim audit now reports `visual_nonlinear_jepa_artifact_exists=True`, `gymnasium_classic_control_scorecard_exists=True`, `safe_realism_scorecard_exists=True`, `pilot_robustness_scorecard_exists=True`, 28 supported promotable claims, 0 partial promotable claims, 0 unsupported promotable claims, and `forbidden_hits=[]`.
+
+Post-acceptance-gate verification: `experiments/acceptance_criteria_scorecard.py` now directly audits the paper-strengthening acceptance criteria against canonical artifacts. It reports 15 criteria, 15 passes, 0 failures, and is included in the final artifact-integrity and claim-audit ledgers.
+
+Post-safe-repair verification: the repository now includes `experiments/fix_effectiveness_scorecard.py`, `experiments/oracle_gap_closure_scorecard.py`, `experiments/repair_ablation_scorecard.py`, Figures 22-24, and strict claim-audit gates for the full safe scorer. The canonical full safe scorer closes `99.68%` of the learned JEPA high-N oracle gap and `99.01%` of the visual JEPA high-N oracle gap; conservative lower-bound closures are `94.45%` and `92.64%`. The no-value safe scorer also improves raw high-N utility in learned and visual artifacts without using eval utilities or the value-shaped feature channel.
 
 ## Artifact Inventory
 
@@ -27,6 +49,8 @@ Key JSON artifacts:
 - `results/latent_distortion_summary.json`
 - `results/learned_jepa_summary.json`
 - `results/visual_jepa_summary.json`
+- `results/visual_nonlinear_jepa_summary.json`
+- `results/gymnasium_latent_benchmark_summary.json`
 - `results/multimodal_latent_summary.json`
 - `results/observability_ablation_summary.json`
 - `results/representation_comparison_summary.json`
@@ -41,6 +65,14 @@ Key JSON artifacts:
 - `results/overselection_scorecard_summary.json`
 - `results/central_claim_scorecard_summary.json`
 - `results/claim_margin_scorecard_summary.json`
+- `results/fix_effectiveness_scorecard_summary.json`
+- `results/oracle_gap_closure_scorecard_summary.json`
+- `results/repair_ablation_scorecard_summary.json`
+- `results/nonlinear_visual_scorecard_summary.json`
+- `results/gymnasium_benchmark_scorecard_summary.json`
+- `results/safe_realism_scorecard_summary.json`
+- `results/pilot_robustness_scorecard_summary.json`
+- `results/acceptance_criteria_scorecard_summary.json`
 - `results/artifact_integrity_summary.json`
 
 Key CSV artifacts:
@@ -55,6 +87,13 @@ Key CSV artifacts:
 - `results/tables/visual_jepa_curves.csv`
 - `results/tables/visual_jepa_aggregate.csv`
 - `results/tables/visual_jepa_training.csv`
+- `results/tables/visual_jepa_calibration_budget.csv`
+- `results/tables/visual_jepa_calibration_budget_aggregate.csv`
+- `results/tables/visual_nonlinear_jepa_curves.csv`
+- `results/tables/visual_nonlinear_jepa_aggregate.csv`
+- `results/tables/visual_nonlinear_jepa_training.csv`
+- `results/tables/gymnasium_latent_benchmark_curves.csv`
+- `results/tables/gymnasium_latent_benchmark_aggregate.csv`
 - `results/tables/multimodal_latent_curves.csv`
 - `results/tables/multimodal_latent_aggregate.csv`
 - `results/tables/observability_ablation_curves.csv`
@@ -73,6 +112,14 @@ Key CSV artifacts:
 - `results/tables/overselection_scorecard.csv`
 - `results/tables/central_claim_scorecard.csv`
 - `results/tables/claim_margin_scorecard.csv`
+- `results/tables/fix_effectiveness_scorecard.csv`
+- `results/tables/oracle_gap_closure_scorecard.csv`
+- `results/tables/repair_ablation_scorecard.csv`
+- `results/tables/nonlinear_visual_scorecard.csv`
+- `results/tables/gymnasium_benchmark_scorecard.csv`
+- `results/tables/safe_realism_scorecard.csv`
+- `results/tables/pilot_robustness_scorecard.csv`
+- `results/tables/acceptance_criteria_scorecard.csv`
 - `results/tables/artifact_integrity_checks.csv`
 
 Key Markdown reports:
@@ -87,6 +134,14 @@ Key Markdown reports:
 - `results/overselection_scorecard.md`
 - `results/central_claim_scorecard.md`
 - `results/claim_margin_scorecard.md`
+- `results/fix_effectiveness_scorecard.md`
+- `results/oracle_gap_closure_scorecard.md`
+- `results/repair_ablation_scorecard.md`
+- `results/nonlinear_visual_scorecard.md`
+- `results/gymnasium_benchmark_scorecard.md`
+- `results/safe_realism_scorecard.md`
+- `results/pilot_robustness_scorecard.md`
+- `results/acceptance_criteria_scorecard.md`
 - `results/artifact_integrity_report.md`
 
 Paper-critical figures:
@@ -112,12 +167,28 @@ Paper-critical figures:
 - `results/figures/fig19_overselection_scorecard.png`
 - `results/figures/fig20_central_claim_scorecard.png`
 - `results/figures/fig21_claim_margin_scorecard.png`
+- `results/figures/fig22_fix_effectiveness_scorecard.png`
+- `results/figures/fig23_oracle_gap_closure_scorecard.png`
+- `results/figures/fig24_repair_ablation_scorecard.png`
+- `results/figures/fig25_visual_jepa_pilot_budget.png`
+- `results/figures/fig26_visual_nonlinear_jepa_tail_hallucination.png`
+- `results/figures/fig27_visual_nonlinear_jepa_repair_comparison.png`
+- `results/figures/fig28_visual_nonlinear_jepa_tail_diagnostics.png`
+- `results/figures/fig29_gymnasium_latent_benchmark.png`
+- `results/figures/fig30_gymnasium_benchmark_scorecard.png`
+- `results/figures/fig31_nonlinear_visual_scorecard.png`
+- `results/figures/fig32_safe_realism_scorecard.png`
+- `results/figures/fig33_pilot_robustness_scorecard.png`
+- `results/figures/fig34_acceptance_criteria_scorecard.png`
 
 Paper-support documents:
 
 - `docs/claim_traceability_matrix.md`
 - `docs/reproducibility_manifest.md`
+- `paper/main.tex`
+- `paper/references.bib`
 - `paper/figure_captions.md`
+- `scripts/build_paper.py`
 
 Additional figures:
 
@@ -173,6 +244,7 @@ Learned JEPA repair row at N=64:
 | `learned_jepa_latent` | -0.6796 | [-0.7615, -0.5977] | 1.8264 | -0.1530 | `block_high_n` |
 | `calibrated_learned_latent` | 0.7952 | [0.7574, 0.8330] | 0.3515 | -0.0540 | `collect_pilot_labels` |
 | `tail_calibrated_learned_latent` | 0.8234 | [0.7350, 0.9118] | 0.3234 | -0.0613 | `collect_pilot_labels` |
+| `safe_tail_calibrated_learned_latent` | 1.1409 | [1.1290, 1.1523] | 0.0058 | 0.8958 tail quantile | `allow_high_n` |
 | `value_shaped_latent` | 1.1467 | [1.1328, 1.1606] | 0.0000 | 0.9950 | `allow_high_n` |
 | `oracle_real_utility` | 1.1467 | [1.1329, 1.1606] | 0.0000 | 1.0000 | oracle baseline |
 
@@ -180,18 +252,22 @@ Repair margins at N=64:
 
 - Calibrated minus raw learned latent: +1.4748 real utility.
 - Tail-aware calibrated minus raw learned latent: +1.5030 real utility.
+- Safe tail-calibrated minus raw learned latent: +1.8205 real utility.
+- Safe tail-calibrated minus tail-aware calibrated: +0.3129 real utility.
+- Learned JEPA safe oracle-gap closure: 0.9968.
+- Learned JEPA conservative safe gap-closure lower bound: 0.9445.
 - Tail-aware calibrated minus ordinary calibrated at canonical pilot budget: +0.0282 real utility.
 - Value-shaped minus raw learned latent: +1.8263 real utility.
 - Raw learned gate to value-shaped gate: `block_high_n` -> `allow_high_n`.
 
-Interpretation: the repair evidence is strongest for value-shaped scoring and useful but incomplete for pilot calibration. Ordinary pilot calibration improves selected-tail utility substantially. Tail-aware pilot calibration adds a modest canonical-budget gain, but it remains conservatively gated and should be presented as a targeted diagnostic repair rather than a general solution.
+Interpretation: ordinary and tail-aware pilot calibration repair much of the raw learned high-N failure but remain far from the oracle. The full safe scorer nearly closes the toy oracle gap by combining pilot labels, tail-aware weighting, uncertainty, false-positive penalties, and a value-shaped feature channel. It should be presented as controlled selected-tail repair, not as a general solution.
 
 Pilot-label budget artifact:
 
 - `results/tables/learned_jepa_calibration_budget_aggregate.csv`
 - Figure: `results/figures/fig6_learned_jepa_pilot_budget.png`
 
-At N=64, ordinary calibration reaches `0.8514`, `0.8414`, and `0.7952` selected real utility for 2, 4, and 6 pilot states. Tail-aware calibration reaches `0.7990`, `0.8124`, and `0.8234`. The useful claim is narrow: both calibration variants repair the raw high-N failure, and tail-aware weighting improves the canonical 6-state selected-tail result by `0.0282`; it is not uniformly better at every tiny pilot budget.
+At N=64, the canonical learned budget grid is `{1,2,4,6,8,12}` pilot states. Ordinary calibration reaches `0.8731`, `0.8514`, `0.8414`, `0.7952`, `0.8086`, and `0.7837`; tail-aware calibration reaches `0.7946`, `0.7990`, `0.8124`, `0.8234`, `0.8185`, and `0.8280`. The useful claim is narrow: both calibration variants repair the raw high-N failure, and tail-aware weighting improves the 6-, 8-, and 12-state selected-tail results; it is not uniformly better at every tiny pilot budget.
 
 ## Visual JEPA Artifact
 
@@ -218,10 +294,122 @@ Visual repair margins:
 
 - Ordinary calibrated visual minus raw visual at N=64: +1.3916.
 - Tail-calibrated visual minus raw visual at N=64: +1.3835.
+- Safe tail-calibrated visual minus raw visual at N=64: +1.7174.
+- Visual JEPA safe oracle-gap closure: 0.9901.
 - Value-shaped minus raw visual at N=64: +1.7346.
 - Raw visual gate to value-shaped gate: `block_high_n` -> `allow_high_n`.
 
-Interpretation: this strengthens the learned-representation story because the failure now appears in both low-dimensional JEPA-style observations and flattened visual toy observations. It remains a toy visual artifact, not benchmark or robot evidence.
+Interpretation: this strengthens the learned-representation story because the failure appears in low-dimensional flattened visual observations and is repaired by both no-value and value-channel safe variants. Nonlinear visual evidence and external classic-control evidence are handled by separate guarded scorecards; none of this is robot evidence.
+
+## Nonlinear Visual JEPA Artifact
+
+Artifacts:
+
+- `results/visual_nonlinear_jepa_summary.json`
+- `results/tables/visual_nonlinear_jepa_aggregate.csv`
+- `results/tables/visual_nonlinear_jepa_training.csv`
+- `results/nonlinear_visual_scorecard_summary.json`
+- Figure: `results/figures/fig31_nonlinear_visual_scorecard.png`
+
+The nonlinear visual experiment uses the same toy visual observations but replaces the flattened-linear evidence with a one-hidden-layer learned NumPy MLP encoder, an action-conditioned predictor, and a fixed target embedding. It has no raw reconstruction objective.
+
+Nonlinear visual guard summary:
+
+- Seeds: 3.
+- Validation loss decreased for all 3 seeds; max validation-loss ratio: 0.2471.
+- Raw latent score gain from N=1 to N=64: 2.0382.
+- Raw real-utility change from N=1 to N=64: -0.7471.
+- Raw high-N regret: 1.7441.
+- Raw tail-rank correlation: -0.1132.
+- No-value safe repair over raw at N=64: +1.4199.
+- Full safe repair over raw at N=64: +1.7323.
+- Full safe oracle-gap closure: 0.9932.
+- Nonlinear visual scorecard guard: PASS.
+
+Interpretation: this closes the narrow "only a flattened linear visual representation" weakness for the current toy setting. It remains a small NumPy mechanism artifact, not a high-capacity visual world model or robotics benchmark.
+
+## Safe-Scorer Realism
+
+Artifacts:
+
+- `results/safe_realism_scorecard_summary.json`
+- `results/tables/safe_realism_scorecard.csv`
+- Figure: `results/figures/fig32_safe_realism_scorecard.png`
+
+The no-value safe scorer variants use pilot labels, tail weighting, uncertainty, and false-positive penalties, but do not use eval real utilities and do not use the value-shaped feature channel.
+
+No-value safe realism summary at N=64:
+
+| Family | Raw high-N real | No-value safe high-N real | No-value repair | Conservative lower repair |
+|---|---:|---:|---:|---:|
+| learned JEPA | -0.6796 | 0.8103 | +1.4900 | +1.3608 |
+| visual JEPA | -0.5804 | 0.8032 | +1.3836 | +1.2337 |
+
+Scorecard guard: PASS. The no-value safe scorer improves raw high-N utility in both learned and visual artifacts and removes the bottom-quartile selected-tail mass in both scorecard rows. The full value-channel safe scorer remains stronger, but the no-value result keeps the repair evidence from depending entirely on a value-shaped feature.
+
+## Pilot Robustness
+
+Artifacts:
+
+- `results/pilot_robustness_scorecard_summary.json`
+- `results/tables/pilot_robustness_scorecard.csv`
+- `results/tables/learned_jepa_calibration_budget_aggregate.csv`
+- `results/tables/visual_jepa_calibration_budget_aggregate.csv`
+- Figure: `results/figures/fig33_pilot_robustness_scorecard.png`
+
+Pilot robustness summary:
+
+- Learned canonical pilot budgets present: `{1,2,4,6,8,12}`.
+- Visual pilot budgets present: `{1,2,4,6,8,12}`.
+- Rows cover ordinary calibration, tail calibration, no-value safe scoring, and value-channel safe scoring.
+- Full safe value-channel scorer is positive over ordinary calibration in all 12 learned/visual budget rows.
+- No-value safe scorer is positive over ordinary calibration in 6 of 12 rows and improves raw high-N utility in the canonical learned and visual artifacts.
+- Pilot robustness guard: PASS.
+
+Interpretation: the pilot-budget evidence is robust enough to support coverage and sensitivity claims. It should not be phrased as no-value safe scoring beating ordinary calibration at every budget.
+
+## Gymnasium Classic-Control Benchmark
+
+Artifacts:
+
+- `results/gymnasium_latent_benchmark_summary.json`
+- `results/tables/gymnasium_latent_benchmark_curves.csv`
+- `results/tables/gymnasium_latent_benchmark_aggregate.csv`
+- `results/gymnasium_benchmark_scorecard_summary.json`
+- Figure: `results/figures/fig30_gymnasium_benchmark_scorecard.png`
+
+The guarded benchmark uses `MountainCarContinuous-v0` and `Pendulum-v1` when `gymnasium[classic-control]` is installed. Candidate pools are deterministic sampled action sequences; real utility is actual environment rollout return for the candidate sequence; raw lossy proxy scorers intentionally omit key state/control information.
+
+Benchmark guard summary:
+
+| Environment | Raw high-N regret | Raw real change | No-value safe repair | Value-channel safe repair | Exact-law gate | Guard |
+|---|---:|---:|---:|---:|---:|---:|
+| MountainCarContinuous-v0 | 2.2636 | -0.6103 | +2.2622 | +2.2628 | PASS | PASS |
+| Pendulum-v1 | 42.9529 | -10.6161 | +24.5371 | +11.0606 | PASS | PASS |
+
+Interpretation: this supports a narrow external classic-control validation claim: lossy-proxy high-N risk and selected-tail repair appear under actual Gymnasium rollout returns in two classic-control environments. It does not support Fetch, Meta-World, robotics, real-robot, or broad benchmark generalization claims.
+
+## Acceptance Criteria Scorecard
+
+Artifacts:
+
+- `results/acceptance_criteria_scorecard_summary.json`
+- `results/tables/acceptance_criteria_scorecard.csv`
+- `results/acceptance_criteria_scorecard.md`
+- Figure: `results/figures/fig34_acceptance_criteria_scorecard.png`
+
+This generated scorecard audits the strengthening-plan acceptance criteria directly against canonical artifacts.
+
+Acceptance summary:
+
+- Criteria audited: 15.
+- Criteria passed: 15.
+- Criteria failed: 0.
+- Guard status: PASS.
+
+The criteria cover strict claim-audit cleanliness, artifact-integrity cleanliness, learned and visual safe gap-closure thresholds, selected-tail bottom-quartile reduction, no-value safe repair, nonlinear visual JEPA validity, Gymnasium classic-control benchmark validity, pilot-budget coverage, JEPA checklist metadata, optional Gymnasium dependency guarding, and explicit non-robotics claim boundaries.
+
+Interpretation: this is the highest-level generated gate for the current paper-strengthening plan. It is not new scientific evidence by itself; it verifies that the evidence bundle satisfies the plan's own acceptance thresholds.
 
 ## Cross-Family Scorecard
 
@@ -279,9 +467,9 @@ The exact-law scorecard is generated from aggregate CSV artifacts and checks Mon
 Exact-law summary:
 
 - Families audited: 6.
-- Aggregate rows audited: 245.
-- Max exact-vs-MC real-utility MAE: 0.006609.
-- Max exact-vs-MC selected-score MAE: 0.008388.
+- Aggregate rows audited: 392.
+- Max exact-vs-MC real-utility MAE: 0.012166.
+- Max exact-vs-MC selected-score MAE: 0.023167.
 - Families below real-MAE threshold 0.03: 6.
 - Families below selected-score-MAE threshold 0.03: 6.
 
@@ -300,14 +488,14 @@ The interval scorecard is generated from aggregate confidence intervals and uses
 
 Interval summary:
 
-- Families audited: 5.
-- Interval-supported score-up/utility-down families: 3.
+- Families audited: 6.
+- Interval-supported score-up/utility-down families: 4.
 - Interval-supported large-regret families: 5.
 - Interval-supported weak-tail-rank families: 5.
-- Interval-supported calibrated-repair families: 4.
-- Interval-supported value-repair families: 5.
+- Interval-supported calibrated-repair families: 6.
+- Interval-supported value-repair families: 6.
 
-Interpretation: controlled shortcut, learned JEPA, and visual JEPA retain positive score-gain lower bounds and negative real-change upper bounds. All five families retain positive value-shaped repair lower bounds; representation-comparison calibration is positive by point estimate but not by conservative interval lower bound.
+Interpretation: controlled shortcut, learned JEPA, visual JEPA, and nonlinear visual JEPA retain positive score-gain lower bounds and negative real-change upper bounds. All six audited interval families retain positive safe-calibrated and value-shaped repair lower bounds.
 
 ## Deployment Gate Scorecard
 
@@ -326,9 +514,10 @@ Deployment summary:
 - Families audited: 5.
 - Raw families blocked or sent to pilot labels: 5.
 - Value-shaped families allowed or stopped early: 5.
-- Calibrated gate improvements: 4.
+- Safe-calibrated gate improvements: 5.
 - Value-shaped gate improvements: 5.
-- Mean value-shaped high-N real-utility improvement: 1.2193.
+- Mean safe-calibrated high-N real-utility improvement: 1.2011.
+- Mean value-shaped high-N real-utility improvement: 1.2089.
 
 Interpretation: the deployment policy does not silently allow risky high-N raw latent planning in these toy artifacts. The gate improves after repair, especially for value-shaped scoring. This is a diagnostic gate for controlled experiments, not deployment certification.
 
@@ -470,9 +659,9 @@ Artifacts:
 Integrity summary:
 
 - Overall status: PASS.
-- Checks passed: 113.
+- Checks passed: 173.
 - Checks failed: 0.
-- The audit covers required files, curve schemas, aggregate schemas, central effect-size thresholds, exact-law agreement, interval robustness, deployment gates, selected-tail false-positive checks, rank-preservation checks, inference-scaling checks, over-selection checks, central-claim bundle checks, conservative claim-margin checks, observability-ablation thresholds, JEPA validity metadata, visual JEPA metadata, and paper-support documents.
+- The audit covers required files, curve schemas, aggregate schemas, central effect-size thresholds, exact-law agreement, interval robustness, deployment gates, selected-tail false-positive checks, rank-preservation checks, inference-scaling checks, over-selection checks, central-claim bundle checks, conservative claim-margin checks, safe-repair gates, no-value safe realism, pilot-budget robustness, nonlinear visual JEPA validity, optional acceptance criteria, optional Gymnasium classic-control artifacts, observability-ablation thresholds, JEPA validity metadata, visual JEPA metadata, and paper-support documents.
 - Boundary: this is an internal consistency check, not external robotics validation.
 
 ## Learned JEPA Validity Checklist
@@ -546,10 +735,11 @@ Canonical claim audit result:
 - Over-selection scorecard claims: SUPPORTED.
 - Central-claim scorecard claims: SUPPORTED.
 - Conservative claim-margin scorecard claims: SUPPORTED.
+- Acceptance-criteria scorecard claims: SUPPORTED.
 - Artifact-integrity claims: SUPPORTED.
 - Not-WAM-clone checks: SUPPORTED.
-- Optional benchmark claims: UNSUPPORTED boundary, kept as future work.
-- Future robotics claims: UNSUPPORTED boundary, kept as non-claims.
+- Gymnasium classic-control benchmark claim: guarded by `gymnasium_benchmark_scorecard`.
+- Fetch, Meta-World, robotics, and real-robot claims: UNSUPPORTED boundary, kept as non-claims.
 - Forbidden overclaim checks: SUPPORTED.
 
 Primary status file:
@@ -566,8 +756,13 @@ What is strong:
 - The thesis is now artifact-backed in the learned JEPA-style toy.
 - Exact-law curves, Monte Carlo estimates, confidence intervals, exact-law error, tail diagnostics, regret, and deployment gates are all generated.
 - Repair evidence is concrete and separated from oracle selection.
+- Risk-sensitive safe scoring now has generated fix-effectiveness, oracle-gap closure, and ablation scorecards.
 - The learned JEPA repair now includes ordinary calibration, tail-aware calibration, and pilot-label budget diagnostics.
 - A second learned visual-observation JEPA-style toy reproduces the score-up, utility-down failure and repair pattern.
+- A nonlinear learned visual JEPA-style toy with a one-hidden-layer encoder reproduces the score-up, utility-down failure and repair pattern.
+- A guarded Gymnasium classic-control benchmark supports the narrow external-validation claim for MountainCarContinuous-v0 and Pendulum-v1.
+- No-value safe scorers improve raw high-N utility in learned and visual artifacts without using eval utilities or a value-shaped feature channel.
+- Learned and visual pilot-budget artifacts now cover ordinary, tail-aware, no-value safe, and value-channel safe scoring across the canonical `{1,2,4,6,8,12}` budget grid.
 - A controlled hidden-mode observability ablation now links selected-tail failure to missing task-relevant representation information.
 - A cross-family scorecard now summarizes effect sizes from the canonical artifacts.
 - An exact-law validation scorecard now summarizes exact-vs-Monte-Carlo agreement across all core families.
@@ -579,24 +774,26 @@ What is strong:
 - An over-selection scorecard now identifies real-utility peak `N`, high-N loss after that peak, and latent-score gain after the real peak.
 - A central-claim scorecard now compresses the main paper sentence into nine auditable components, all supported in the canonical toy artifacts.
 - A conservative claim-margin scorecard now reports lower-bound margins for score gains and repairs, and upper-bound margins for real-utility changes.
+- A paper-strengthening acceptance-criteria scorecard now directly checks the plan gates against canonical artifacts.
 - An artifact-integrity report now verifies the generated result bundle, schemas, thresholds, and JEPA validity metadata.
 - The audit discipline is much stronger than a demo-first repo.
 
 What still needs work before a serious submission:
 
-- Benchmark validation is not implemented.
-- The learned model is intentionally small and constructed.
-- The visual observation model is still a flattened toy image model, not a high-capacity visual world model.
+- Benchmark validation is limited to guarded Gymnasium classic-control; it is not robotics, Meta-World, Fetch, or broad benchmark validation.
+- The learned models are intentionally small and constructed.
+- The visual observation models are still toy image models, not high-capacity visual world models.
 - Calibration uses small pilot labels in a toy distribution, so the repair claim should remain scoped; tail-aware weighting is positive at the canonical budget but not uniformly better at every pilot budget.
+- The strongest safe scorer uses pilot labels and a controlled value-shaped feature channel, so it should be framed as a mechanism result rather than a deployable repair; the no-value safe scorer is supportive but weaker.
 - More ablations are needed to separate shortcut learning, bottlenecking, mode collapse, and finite-pool sampling effects.
 
 ## Top Remaining Weaknesses
 
 1. Learned JEPA evidence is still a toy mechanism study.
-2. The failure distribution is constructed rather than discovered in a standard benchmark.
-3. The visual encoder is linear over flattened images rather than a convolutional or transformer encoder.
-4. No Gymnasium, Fetch, Meta-World, or robotics adapter is implemented.
-5. Tail-aware calibration is still a simple weighted linear pilot correction, not a full uncertainty-aware tail calibrator.
+2. The strongest failure distributions are still constructed, with Gymnasium classic-control acting as narrow external validation rather than broad benchmark discovery.
+3. The visual encoders are small flattened-image toy encoders, including the nonlinear MLP; they are not convolutional or transformer encoders.
+4. Gymnasium classic-control is implemented as a guarded optional benchmark; Fetch, Meta-World, and robotics adapters are not implemented.
+5. The full safe scorer is still a toy pilot-label repair and uses a controlled value-shaped feature channel; the no-value variant helps but does not close the oracle gap.
 6. Only three canonical seeds are used for the learned JEPA full artifacts.
 7. Value-shaped scoring is strong but close to an oracle-style representation ablation.
 8. Deployment gate thresholds are diagnostic and need external validation.
@@ -606,10 +803,10 @@ What still needs work before a serious submission:
 ## Exact Next Steps
 
 1. Profile smoke/full stage times and cache repeated deterministic candidate pools without changing canonical artifacts.
-2. Add a nonlinear visual encoder variant if runtime remains acceptable.
-3. Increase learned JEPA and visual JEPA seed counts or add a `--paper` profile for larger confidence intervals.
-4. Replace the current weighted linear tail-aware calibrator with a rank-aware or uncertainty-aware selected-tail calibrator.
-5. Add a cheap Gymnasium adapter only if it can run without destabilizing core scripts.
+2. Extend nonlinear visual evidence beyond the current one-hidden-layer toy if runtime remains acceptable.
+3. Increase learned JEPA, visual JEPA, nonlinear visual, and Gymnasium seed counts or add a `--paper` profile for larger confidence intervals.
+4. Stress-test the no-value safe scorer further and add rank-aware calibration variants.
+5. Keep the Gymnasium adapter guarded and expand only if it does not destabilize core scripts.
 6. Convert paper figures into manuscript-ready panels with captions tied to artifact paths.
 7. Expand ablations for latent dimension, pilot-label budget, and N up to 128.
-8. Keep robotics and benchmark claims unsupported until actual guarded artifacts exist.
+8. Keep robotics, Fetch, Meta-World, and broad benchmark claims unsupported until actual guarded artifacts exist.

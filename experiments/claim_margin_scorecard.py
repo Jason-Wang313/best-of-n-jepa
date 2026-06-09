@@ -17,12 +17,12 @@ from experiments._common import results_dir, write_csv, write_json
 
 
 FAMILIES = [
-    ("controlled_shortcut", "latent_distortion_aggregate.csv", "shortcut_latent", "calibrated_shortcut_latent", "value_shaped_latent"),
-    ("learned_jepa", "learned_jepa_aggregate.csv", "learned_jepa_latent", "tail_calibrated_learned_latent", "value_shaped_latent"),
-    ("visual_jepa", "visual_jepa_aggregate.csv", "visual_jepa_latent", "calibrated_visual_jepa", "value_shaped_latent"),
-    ("multimodal_latent", "multimodal_latent_aggregate.csv", "collapsed_optimistic_latent", "mode_preserving_latent", "value_shaped_latent"),
+    ("controlled_shortcut", "latent_distortion_aggregate.csv", "shortcut_latent", "safe_tail_calibrated_shortcut_latent", "value_shaped_latent"),
+    ("learned_jepa", "learned_jepa_aggregate.csv", "learned_jepa_latent", "safe_tail_calibrated_learned_latent", "value_shaped_latent"),
+    ("visual_jepa", "visual_jepa_aggregate.csv", "visual_jepa_latent", "safe_tail_calibrated_visual_jepa", "value_shaped_latent"),
+    ("multimodal_latent", "multimodal_latent_aggregate.csv", "collapsed_optimistic_latent", "safe_tail_calibrated_multimodal_latent", "value_shaped_latent"),
     ("observability_ablation", "observability_ablation_aggregate.csv", "observability_alpha_0.00", "observability_alpha_1.00", "observability_alpha_1.00"),
-    ("representation_comparison", "representation_comparison_aggregate.csv", "jepa_latent_distance", "calibrated_latent", "value_shaped_latent"),
+    ("representation_comparison", "representation_comparison_aggregate.csv", "jepa_latent_distance", "safe_tail_calibrated_latent", "value_shaped_latent"),
 ]
 
 
@@ -177,6 +177,8 @@ def main() -> None:
         "learned_jepa_robust_hallucination_margin": bool(by_family["learned_jepa"]["robust_hallucination_margin"]),
         "visual_jepa_robust_hallucination_margin": bool(by_family["visual_jepa"]["robust_hallucination_margin"]),
         "learned_jepa_calibrated_repair_lower": float(by_family["learned_jepa"]["calibrated_or_mode_repair_lower"]),
+        "learned_jepa_safe_repair_lower": float(by_family["learned_jepa"]["calibrated_or_mode_repair_lower"]),
+        "visual_jepa_safe_repair_lower": float(by_family["visual_jepa"]["calibrated_or_mode_repair_lower"]),
         "learned_jepa_value_repair_lower": float(by_family["learned_jepa"]["value_or_mode_repair_lower"]),
         "families": rows,
     }

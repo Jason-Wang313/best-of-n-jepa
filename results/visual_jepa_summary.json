@@ -1,6 +1,8 @@
 {
   "aggregate_csv": "results\\tables\\visual_jepa_aggregate.csv",
   "calibrated_repair_seed_count": 3,
+  "calibration_budget_aggregate_csv": "results\\tables\\visual_jepa_calibration_budget_aggregate.csv",
+  "calibration_budget_csv": "results\\tables\\visual_jepa_calibration_budget.csv",
   "curves_csv": "results\\tables\\visual_jepa_curves.csv",
   "experiment": "visual_jepa_style_latent_planning",
   "figure": "results\\figures\\visual_jepa_curves.png",
@@ -19,10 +21,48 @@
   "no_raw_reconstruction_objective": true,
   "objective": "joint_embedding_prediction_from_flattened_visual_observations",
   "paper_figures": {
+    "fig25_visual_pilot_budget": "results\\figures\\fig25_visual_jepa_pilot_budget.png",
     "fig7_visual_hallucination": "results\\figures\\fig7_visual_jepa_tail_hallucination.png",
     "fig8_visual_repair": "results\\figures\\fig8_visual_jepa_repair_comparison.png",
     "fig9_visual_tail_diagnostics": "results\\figures\\fig9_visual_jepa_tail_diagnostics.png"
   },
+  "pilot_budget_states": [
+    1,
+    2,
+    4,
+    6,
+    8,
+    12
+  ],
+  "safe_scorer": {
+    "beta": 1.0,
+    "ensemble_size": 16,
+    "gamma": 1.0,
+    "tail_fraction": 0.25,
+    "uses_eval_real_utilities": false,
+    "value_channel": "value_shaped_latent_feature"
+  },
+  "safe_scorers": {
+    "safe_tail_calibrated_visual_jepa": {
+      "beta": 1.0,
+      "ensemble_size": 16,
+      "gamma": 1.0,
+      "tail_fraction": 0.25,
+      "uses_eval_real_utilities": false,
+      "value_channel": "value_shaped_latent_feature"
+    },
+    "safe_tail_calibrated_visual_jepa_no_value": {
+      "beta": 1.0,
+      "ensemble_size": 16,
+      "feature_family": "tail_aware_no_value",
+      "gamma": 1.0,
+      "tail_fraction": 0.25,
+      "uses_eval_real_utilities": false,
+      "value_channel": false
+    }
+  },
+  "safe_tail_calibrated_no_value_repair_seed_count": 3,
+  "safe_tail_calibrated_repair_seed_count": 3,
   "seeds": [
     1,
     2,

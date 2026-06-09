@@ -8,11 +8,11 @@
       "max_exact_vs_mc_real_mae": 0.0034123547868305,
       "max_exact_vs_mc_score_mae": 0.0074141356563635,
       "max_high_n_regret": 1.6605573905510018,
-      "mean_exact_vs_mc_real_mae": 0.00300320822108858,
-      "mean_exact_vs_mc_score_mae": 0.004911195208365041,
+      "mean_exact_vs_mc_real_mae": 0.0029428737280662105,
+      "mean_exact_vs_mc_score_mae": 0.004135111331095779,
       "min_tail_rank_correlation": -0.0854584417090346,
-      "num_rows": 35,
-      "num_scorers": 5
+      "num_rows": 63,
+      "num_scorers": 9
     },
     {
       "aggregate_csv": "results\\tables\\learned_jepa_aggregate.csv",
@@ -22,11 +22,11 @@
       "max_exact_vs_mc_real_mae": 0.0066088047575072,
       "max_exact_vs_mc_score_mae": 0.0067780632395793,
       "max_high_n_regret": 1.826368264327892,
-      "mean_exact_vs_mc_real_mae": 0.0034218546592310853,
-      "mean_exact_vs_mc_score_mae": 0.0039551281941944,
+      "mean_exact_vs_mc_real_mae": 0.0032069185725612454,
+      "mean_exact_vs_mc_score_mae": 0.0038215347026824458,
       "min_tail_rank_correlation": -0.1529704285784106,
-      "num_rows": 49,
-      "num_scorers": 7
+      "num_rows": 77,
+      "num_scorers": 11
     },
     {
       "aggregate_csv": "results\\tables\\visual_jepa_aggregate.csv",
@@ -36,25 +36,25 @@
       "max_exact_vs_mc_real_mae": 0.006045904412853,
       "max_exact_vs_mc_score_mae": 0.0083879752205087,
       "max_high_n_regret": 1.73462745732577,
-      "mean_exact_vs_mc_real_mae": 0.00419910041907325,
-      "mean_exact_vs_mc_score_mae": 0.00478929138700125,
-      "min_tail_rank_correlation": -0.0935080788668232,
-      "num_rows": 56,
-      "num_scorers": 8
+      "mean_exact_vs_mc_real_mae": 0.004007740639626775,
+      "mean_exact_vs_mc_score_mae": 0.0045657280978248175,
+      "min_tail_rank_correlation": -0.1472286283721261,
+      "num_rows": 84,
+      "num_scorers": 12
     },
     {
       "aggregate_csv": "results\\tables\\multimodal_latent_aggregate.csv",
       "all_real_mae_below_0_03": true,
       "all_score_mae_below_0_03": true,
       "family": "multimodal_latent",
-      "max_exact_vs_mc_real_mae": 0.0028697118777499,
+      "max_exact_vs_mc_real_mae": 0.0029313904411774,
       "max_exact_vs_mc_score_mae": 0.0056506807481129,
       "max_high_n_regret": 0.4901318263004135,
-      "mean_exact_vs_mc_real_mae": 0.0027718914714372,
-      "mean_exact_vs_mc_score_mae": 0.004780002239076199,
+      "mean_exact_vs_mc_real_mae": 0.0028149658450887126,
+      "mean_exact_vs_mc_score_mae": 0.0034744476820096374,
       "min_tail_rank_correlation": -0.2038728167250352,
-      "num_rows": 21,
-      "num_scorers": 3
+      "num_rows": 56,
+      "num_scorers": 8
     },
     {
       "aggregate_csv": "results\\tables\\observability_ablation_aggregate.csv",
@@ -75,23 +75,23 @@
       "all_real_mae_below_0_03": true,
       "all_score_mae_below_0_03": true,
       "family": "representation_comparison",
-      "max_exact_vs_mc_real_mae": 0.005831108300086,
-      "max_exact_vs_mc_score_mae": 0.0054393118852099,
-      "max_high_n_regret": 0.9007978304423612,
-      "mean_exact_vs_mc_real_mae": 0.0033337147928019857,
-      "mean_exact_vs_mc_score_mae": 0.004009035706974772,
-      "min_tail_rank_correlation": -0.106527102447535,
-      "num_rows": 49,
-      "num_scorers": 7
+      "max_exact_vs_mc_real_mae": 0.0121658967191526,
+      "max_exact_vs_mc_score_mae": 0.0231669561580086,
+      "max_high_n_regret": 0.818369877032855,
+      "mean_exact_vs_mc_real_mae": 0.007941010565638333,
+      "mean_exact_vs_mc_score_mae": 0.012850230867970543,
+      "min_tail_rank_correlation": -0.0229099855027896,
+      "num_rows": 77,
+      "num_scorers": 11
     }
   ],
   "figure": "results\\figures\\fig11_exact_law_scorecard.png",
   "markdown": "results\\exact_law_scorecard.md",
-  "max_exact_vs_mc_real_mae": 0.0066088047575072,
-  "max_exact_vs_mc_score_mae": 0.0083879752205087,
+  "max_exact_vs_mc_real_mae": 0.0121658967191526,
+  "max_exact_vs_mc_score_mae": 0.0231669561580086,
   "num_families": 6,
   "num_real_mae_below_0_03": 6,
   "num_score_mae_below_0_03": 6,
   "table": "results\\tables\\exact_law_scorecard.csv",
-  "total_rows": 245
+  "total_rows": 392
 }

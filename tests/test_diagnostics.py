@@ -10,8 +10,13 @@ from latent_best_of_n.diagnostics import (
     tail_rank_correlation,
 )
 from latent_best_of_n.envs import LatentPointEnv
-from latent_best_of_n.latent_models import LinearJEPAModel, action_features
-from latent_best_of_n.scorers import fit_weighted_calibrated_linear_score, tail_aware_sample_weights
+from latent_best_of_n.latent_models import LinearJEPAModel, NonlinearMLPJEPAModel, action_features
+from latent_best_of_n.scorers import (
+    safe_calibration_features,
+    safe_calibration_features_no_value,
+    fit_weighted_calibrated_linear_score,
+    tail_aware_sample_weights,
+)
 
 
 def test_rank_correlations_have_expected_signs():
@@ -68,6 +73,36 @@ def test_tiny_learned_jepa_loss_decreases():
     pred = model.predict_latent(obs[:3], actions[:3])
     assert pred.shape == (3, model.latent_dim)
     assert model.metadata.reconstructs_raw_state is False
+
+
+def test_tiny_nonlinear_jepa_is_deterministic_and_loss_decreases():
+    env = LatentPointEnv(horizon=4)
+    obs, actions, future, _ = env.make_dataset(states=6, candidates=14, seed=321)
+    action_dim = action_features(actions[:1]).shape[1]
+    first = NonlinearMLPJEPAModel(obs_dim=obs.shape[1], action_feat_dim=action_dim, hidden_dim=10, seed=8)
+    second = NonlinearMLPJEPAModel(obs_dim=obs.shape[1], action_feat_dim=action_dim, hidden_dim=10, seed=8)
+    np.testing.assert_allclose(first.w_hidden, second.w_hidden)
+    before = first.loss(obs, actions, future)
+    first.train(obs, actions, future, epochs=60, lr=0.01, batch_size=48, seed=9)
+    after = first.loss(obs, actions, future)
+    assert after < before
+    pred = first.predict_latent(obs[:4], actions[:4])
+    assert pred.shape == (4, first.latent_dim)
+    assert first.metadata.nonlinear_encoder is True
+    assert first.metadata.reconstructs_raw_state is False
+
+
+def test_safe_no_value_feature_shape_omits_value_channel():
+    env = LatentPointEnv(horizon=4)
+    state = env.sample_states(1, seed=12)[0]
+    actions = env.sample_action_sequences(state, candidates=12, seed=13)
+    latent = np.linspace(-1.0, 1.0, actions.shape[0])
+    value = np.linspace(0.5, 1.5, actions.shape[0])
+    no_value = safe_calibration_features_no_value(env, state, actions, latent)
+    with_value = safe_calibration_features(env, state, actions, latent, value_scores=value)
+    assert no_value.shape[0] == actions.shape[0]
+    assert with_value.shape[0] == actions.shape[0]
+    assert no_value.shape[1] < with_value.shape[1]
 
 
 def test_learned_jepa_accepts_explicit_target_projection():

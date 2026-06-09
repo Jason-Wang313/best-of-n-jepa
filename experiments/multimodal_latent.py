@@ -4,6 +4,8 @@ import argparse
 import sys
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
@@ -13,10 +15,70 @@ if str(SRC) not in sys.path:
 
 from latent_best_of_n.envs import LatentPointEnv
 from latent_best_of_n.plotting import plot_curves
-from latent_best_of_n.scorers import controlled_latent_scores, optimistic_multimodal_scores
+from latent_best_of_n.scorers import (
+    apply_calibrated_linear_score,
+    apply_risk_sensitive_tail_score,
+    calibration_features,
+    controlled_latent_scores,
+    fit_calibrated_linear_score,
+    fit_risk_sensitive_tail_scorer,
+    fit_weighted_calibrated_linear_score,
+    optimistic_multimodal_scores,
+    real_utilities,
+    safe_calibration_features,
+    tail_aware_calibration_features,
+    tail_aware_sample_weights,
+)
 from latent_best_of_n.selection import N_VALUES, aggregate_seed_rows
 
 from experiments._common import evaluate_scorer_family, parse_seeds, results_dir, write_csv, write_json
+
+
+def fit_multimodal_calibrator(env: LatentPointEnv, seed: int, states: int, candidates: int, tail_aware: bool = False):
+    feature_rows = []
+    utility_rows = []
+    weight_rows = []
+    for idx, state in enumerate(env.sample_states(states, seed + 441)):
+        actions = env.sample_action_sequences(state, candidates, seed + 6000 + idx)
+        latent = optimistic_multimodal_scores(env, state, actions)
+        utilities = real_utilities(env, state, actions)
+        if tail_aware:
+            feature_rows.append(tail_aware_calibration_features(env, state, actions, latent))
+            weight_rows.append(tail_aware_sample_weights(latent, utilities, tail_fraction=0.25))
+        else:
+            feature_rows.append(calibration_features(env, state, actions, latent))
+        utility_rows.append(utilities)
+    features = np.vstack(feature_rows)
+    utilities = np.concatenate(utility_rows)
+    if tail_aware:
+        return fit_weighted_calibrated_linear_score(features, utilities, np.concatenate(weight_rows), ridge=5e-2)
+    return fit_calibrated_linear_score(features, utilities, ridge=1e-2)
+
+
+def fit_safe_multimodal_calibrator(env: LatentPointEnv, seed: int, states: int, candidates: int):
+    feature_rows = []
+    utility_rows = []
+    latent_rows = []
+    for idx, state in enumerate(env.sample_states(states, seed + 551)):
+        actions = env.sample_action_sequences(state, candidates, seed + 7000 + idx)
+        latent = optimistic_multimodal_scores(env, state, actions)
+        utilities = real_utilities(env, state, actions)
+        value = controlled_latent_scores(env, state, actions, "value_shaped_latent")
+        feature_rows.append(safe_calibration_features(env, state, actions, latent, value_scores=value))
+        utility_rows.append(utilities)
+        latent_rows.append(latent)
+    return fit_risk_sensitive_tail_scorer(
+        np.vstack(feature_rows),
+        np.concatenate(utility_rows),
+        np.concatenate(latent_rows),
+        ensemble_size=16,
+        beta=1.0,
+        gamma=1.0,
+        tail_fraction=0.25,
+        seed=seed + 1011,
+        ridge=5e-2,
+        value_channel=True,
+    )
 
 
 def main() -> None:
@@ -28,15 +90,60 @@ def main() -> None:
     args = parser.parse_args()
 
     env = LatentPointEnv(horizon=6)
-    scorers = {
-        "collapsed_optimistic_latent": lambda e, s, a, i: optimistic_multimodal_scores(e, s, a),
-        "mode_preserving_latent": lambda e, s, a, i: controlled_latent_scores(e, s, a, "good_latent"),
-        "value_shaped_latent": lambda e, s, a, i: controlled_latent_scores(e, s, a, "value_shaped_latent"),
-    }
 
     rows = []
     summaries = {}
     for seed in parse_seeds(args.seeds):
+        pilot_states = max(4, args.states // 3)
+        pilot_candidates = max(48, args.candidates // 2)
+        weights = fit_multimodal_calibrator(env, seed, pilot_states, pilot_candidates, tail_aware=False)
+        tail_weights = fit_multimodal_calibrator(env, seed, pilot_states, pilot_candidates, tail_aware=True)
+        safe_model = fit_safe_multimodal_calibrator(env, seed, pilot_states, pilot_candidates)
+        scorers = {
+            "collapsed_optimistic_latent": lambda e, s, a, i: optimistic_multimodal_scores(e, s, a),
+            "calibrated_multimodal_latent": lambda e, s, a, i, w=weights: apply_calibrated_linear_score(
+                calibration_features(e, s, a, optimistic_multimodal_scores(e, s, a)), w
+            ),
+            "tail_calibrated_multimodal_latent": lambda e, s, a, i, w=tail_weights: apply_calibrated_linear_score(
+                tail_aware_calibration_features(e, s, a, optimistic_multimodal_scores(e, s, a)), w
+            ),
+            "uncertainty_calibrated_multimodal_latent": lambda e, s, a, i, sm=safe_model: apply_risk_sensitive_tail_score(
+                safe_calibration_features(
+                    e,
+                    s,
+                    a,
+                    optimistic_multimodal_scores(e, s, a),
+                    value_scores=controlled_latent_scores(e, s, a, "value_shaped_latent"),
+                ),
+                sm,
+                beta=1.0,
+                gamma=0.0,
+            ),
+            "fp_penalized_multimodal_latent": lambda e, s, a, i, sm=safe_model: apply_risk_sensitive_tail_score(
+                safe_calibration_features(
+                    e,
+                    s,
+                    a,
+                    optimistic_multimodal_scores(e, s, a),
+                    value_scores=controlled_latent_scores(e, s, a, "value_shaped_latent"),
+                ),
+                sm,
+                beta=0.0,
+                gamma=1.0,
+            ),
+            "safe_tail_calibrated_multimodal_latent": lambda e, s, a, i, sm=safe_model: apply_risk_sensitive_tail_score(
+                safe_calibration_features(
+                    e,
+                    s,
+                    a,
+                    optimistic_multimodal_scores(e, s, a),
+                    value_scores=controlled_latent_scores(e, s, a, "value_shaped_latent"),
+                ),
+                sm,
+            ),
+            "mode_preserving_latent": lambda e, s, a, i: controlled_latent_scores(e, s, a, "good_latent"),
+            "value_shaped_latent": lambda e, s, a, i: controlled_latent_scores(e, s, a, "value_shaped_latent"),
+        }
         seed_rows, seed_summary = evaluate_scorer_family(
             "multimodal_latent_futures",
             env,

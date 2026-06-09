@@ -1,0 +1,32 @@
+{
+  "artifact_present": true,
+  "families": [
+    {
+      "N_max": 64,
+      "N_min": 1,
+      "action_conditioned_predictor": true,
+      "family": "visual_nonlinear_jepa",
+      "learned_encoder": true,
+      "loss_decreased_seed_count": 3,
+      "max_val_loss_ratio": 0.2471263251636773,
+      "no_raw_reconstruction": true,
+      "nonlinear_encoder": true,
+      "num_seeds": 3,
+      "passes_guard": true,
+      "raw_exact_vs_mc_real_mae": 0.0049787550757016,
+      "raw_high_n_regret": 1.744056058628604,
+      "raw_real_change": -0.7471353485611895,
+      "raw_score_gain": 2.0381537608055162,
+      "raw_tail_rank": -0.1131539611360239,
+      "safe_gap_closed": 0.9932358432459507,
+      "safe_minus_raw": 1.732258990060191,
+      "safe_no_value_minus_raw": 1.4199004032161096,
+      "visual_observations": true
+    }
+  ],
+  "figure": "results\\figures\\fig31_nonlinear_visual_scorecard.png",
+  "markdown": "results\\nonlinear_visual_scorecard.md",
+  "nonlinear_visual_guard_passed": true,
+  "num_rows": 1,
+  "table": "results\\tables\\nonlinear_visual_scorecard.csv"
+}

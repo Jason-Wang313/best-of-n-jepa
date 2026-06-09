@@ -127,3 +127,81 @@ Central-claim scorecard. The figure compresses the paper's main sentence into au
 `results/figures/fig21_claim_margin_scorecard.png`
 
 Conservative claim-margin scorecard. The figure reports interval lower bounds for raw latent score gains and repair effects, plus upper bounds for real-utility change. Learned JEPA and visual JEPA retain the score-up/utility-down and repair pattern under this conservative toy interval arithmetic.
+
+## Figure 22
+
+`results/figures/fig22_fix_effectiveness_scorecard.png`
+
+Fix effectiveness scorecard. The figure compares ordinary calibration, tail-aware calibration, and the full safe scorer against raw high-N latent planning, then reports how much of the oracle gap the safe scorer closes in each controlled toy family.
+
+## Figure 23
+
+`results/figures/fig23_oracle_gap_closure_scorecard.png`
+
+Oracle-gap closure scorecard. The figure audits the learned and visual safe-scorer acceptance gates, conservative lower-bound repair, and selected-tail bottom-quartile false-positive reduction. The oracle curve is a diagnostic upper bound.
+
+## Figure 24
+
+`results/figures/fig24_repair_ablation_scorecard.png`
+
+Repair ablation scorecard. The figure separates ordinary calibration, tail weighting, uncertainty lower-confidence scoring, false-positive penalties, and the full safe scorer, and includes learned JEPA pilot-budget robustness where cheap.
+
+## Figure 25
+
+`results/figures/fig25_visual_jepa_pilot_budget.png`
+
+Visual JEPA pilot-label budget analysis. The figure compares ordinary calibration, tail-aware calibration, no-value safe scoring, and the value-channel safe scorer across pilot-state budgets.
+
+## Figure 26
+
+`results/figures/fig26_visual_nonlinear_jepa_tail_hallucination.png`
+
+Nonlinear visual JEPA tail hallucination. A one-hidden-layer learned encoder and action-conditioned predictor reproduce the score-up/utility-down high-N failure on toy visual observations.
+
+## Figure 27
+
+`results/figures/fig27_visual_nonlinear_jepa_repair_comparison.png`
+
+Repair comparison for the nonlinear visual JEPA artifact. No-value and value-channel safe scorers are shown separately, with the oracle curve retained only as a diagnostic upper bound.
+
+## Figure 28
+
+`results/figures/fig28_visual_nonlinear_jepa_tail_diagnostics.png`
+
+Tail diagnostics for the nonlinear visual JEPA artifact. The selected high-score tail is audited with rank and real-utility uplift metrics.
+
+## Figure 29
+
+`results/figures/fig29_gymnasium_latent_benchmark.png`
+
+Guarded Gymnasium classic-control benchmark. The figure reports actual rollout-return curves for lossy proxy scoring, pilot-label repairs, value-shaped proxy scoring, and oracle scoring in `MountainCarContinuous-v0` and `Pendulum-v1`.
+
+## Figure 30
+
+`results/figures/fig30_gymnasium_benchmark_scorecard.png`
+
+Gymnasium benchmark claim gate. Both classic-control environments must pass exact-law diagnostics, high-N risk checks, and selected-tail repair checks before the narrow external benchmark claim is promoted.
+
+## Figure 31
+
+`results/figures/fig31_nonlinear_visual_scorecard.png`
+
+Nonlinear visual JEPA scorecard. The figure gates nonlinear encoder validity, training loss decrease, raw score-up/utility-down failure, and safe repair.
+
+## Figure 32
+
+`results/figures/fig32_safe_realism_scorecard.png`
+
+Safe-scorer realism ablation. The figure compares no-value safe scoring against value-channel safe scoring for learned and visual JEPA artifacts, explicitly checking that the no-value scorer does not use eval utilities or value-shaped features.
+
+## Figure 33
+
+`results/figures/fig33_pilot_robustness_scorecard.png`
+
+Pilot robustness scorecard. Learned and visual JEPA repairs are plotted over pilot-label budgets for ordinary, tail-aware, no-value safe, and value-channel safe scorers.
+
+## Figure 34
+
+`results/figures/fig34_acceptance_criteria_scorecard.png`
+
+Paper-strengthening acceptance scorecard. The figure audits the plan gates directly: strict claim audit cleanliness, artifact integrity, safe-repair thresholds, no-value safe realism, nonlinear visual JEPA validity, guarded Gymnasium classic-control evidence, pilot-budget coverage, JEPA metadata, and non-robotics claim boundaries.

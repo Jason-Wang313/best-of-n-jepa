@@ -1,0 +1,48 @@
+{
+  "aggregate_csv": "results\\tables\\gymnasium_latent_benchmark_aggregate.csv",
+  "benchmark_guard_passed": true,
+  "candidates": 64,
+  "claim_boundary": "Classic-control external validation only; no robotics, Fetch, Meta-World, or real-robot validation.",
+  "classic_control_only": true,
+  "curves_csv": "results\\tables\\gymnasium_latent_benchmark_curves.csv",
+  "dependency_available": true,
+  "env_ids": [
+    "MountainCarContinuous-v0",
+    "Pendulum-v1"
+  ],
+  "env_support": {
+    "mountain_car_continuous": {
+      "exact_law_seed_count": 1,
+      "passes_guard": true,
+      "risk_seed_count": 1,
+      "safe_no_value_repair_seed_count": 1,
+      "safe_value_repair_seed_count": 1,
+      "seed_count": 1
+    },
+    "pendulum": {
+      "exact_law_seed_count": 1,
+      "passes_guard": true,
+      "risk_seed_count": 1,
+      "safe_no_value_repair_seed_count": 1,
+      "safe_value_repair_seed_count": 1,
+      "seed_count": 1
+    }
+  },
+  "experiment": "gymnasium_latent_benchmark",
+  "figure": "results\\figures\\fig29_gymnasium_latent_benchmark.png",
+  "gymnasium_version": "1.2.3",
+  "pilot_states": 4,
+  "real_utility": "actual Gymnasium rollout return over the candidate action sequence",
+  "repairs_use_eval_real_utilities": false,
+  "scorers": {
+    "lossy_proxy_latent": "task proxy that omits key state/control information",
+    "oracle_real_utility": "actual rollout return scorer for upper-bound comparison",
+    "safe_tail_calibrated_gym": "pilot-label selected-tail safe scorer with value-shaped proxy channel",
+    "safe_tail_calibrated_gym_no_value": "pilot-label selected-tail safe scorer without value-shaped feature",
+    "value_shaped_proxy": "task-aware analytic proxy, not actual rollout return"
+  },
+  "seeds": [
+    1
+  ],
+  "states": 8
+}

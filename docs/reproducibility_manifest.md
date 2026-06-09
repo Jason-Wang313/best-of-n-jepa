@@ -7,9 +7,12 @@ This repository is designed for CPU-first regeneration. The canonical run is ser
 | Command | Purpose | Latest recorded status |
 |---|---|---|
 | `bash scripts/run_smoke.sh` | Small profile covering tests, all core experiment families, scorecards, and claim audit. | PASS in `docs/final_audit.md` |
-| `bash scripts/run_all.sh` | Canonical artifact regeneration under `results/`. | PASS in `docs/final_audit.md` |
-| `bash scripts/run_claim_audit.sh` | Regenerate `results/claims_status.md` and `results/claims_status.json`. | PASS in `docs/final_audit.md` |
-| `pytest` | Unit tests for theorem identities, diagnostics, and reproducibility. | PASS in `docs/final_audit.md` |
+| `python scripts/run_all_profile.py` | Canonical artifact regeneration under `results/`. | Full canonical generation PASS in `docs/final_audit.md`; final acceptance meta-gate verified standalone |
+| `bash scripts/run_all.sh` | Convenience wrapper for pytest plus the canonical profile. | Covered by direct pytest and profile checks in `docs/final_audit.md` |
+| `python experiments/acceptance_criteria_scorecard.py` | Regenerate the paper-strengthening acceptance gate. | PASS in `docs/final_audit.md` |
+| `python scripts/claim_audit.py --fail-on-error` | Regenerate `results/claims_status.md` and `results/claims_status.json`. | PASS in `docs/final_audit.md` |
+| `python -m pytest -q` | Unit tests for theorem identities, diagnostics, and reproducibility. | PASS in `docs/final_audit.md` |
+| `python scripts/build_paper.py` | Compile the LaTeX manuscript under `paper/` and export `best-of-n-jepa.pdf` to Downloads. | PASS in `docs/final_audit.md` |
 
 ## Artifact Contract
 
@@ -29,6 +32,8 @@ Smoke artifacts use the same layout under `results/smoke/`.
 | Controlled latent bottleneck distortion | `experiments/latent_distortion.py` | `results/latent_distortion_summary.json` | `results/tables/latent_distortion_aggregate.csv` |
 | Learned JEPA-style latent planning | `experiments/learned_jepa.py` | `results/learned_jepa_summary.json` | `results/tables/learned_jepa_aggregate.csv` |
 | Visual JEPA-style latent planning | `experiments/visual_jepa.py` | `results/visual_jepa_summary.json` | `results/tables/visual_jepa_aggregate.csv` |
+| Nonlinear visual JEPA-style latent planning | `experiments/visual_nonlinear_jepa.py` | `results/visual_nonlinear_jepa_summary.json` | `results/tables/visual_nonlinear_jepa_aggregate.csv` |
+| Guarded Gymnasium classic control | `experiments/gymnasium_latent_benchmark.py` | `results/gymnasium_latent_benchmark_summary.json` | `results/tables/gymnasium_latent_benchmark_aggregate.csv` |
 | Multimodal latent futures | `experiments/multimodal_latent.py` | `results/multimodal_latent_summary.json` | `results/tables/multimodal_latent_aggregate.csv` |
 | Hidden-mode observability ablation | `experiments/observability_ablation.py` | `results/observability_ablation_summary.json` | `results/tables/observability_ablation_aggregate.csv` |
 | Representation-space planning comparison | `experiments/representation_comparison.py` | `results/representation_comparison_summary.json` | `results/tables/representation_comparison_aggregate.csv` |
@@ -48,6 +53,14 @@ Smoke artifacts use the same layout under `results/smoke/`.
 | Over-selection after real peak | `experiments/overselection_scorecard.py` | `results/figures/fig19_overselection_scorecard.png` |
 | Central claim evidence bundle | `experiments/central_claim_scorecard.py` | `results/figures/fig20_central_claim_scorecard.png` |
 | Conservative claim margins | `experiments/claim_margin_scorecard.py` | `results/figures/fig21_claim_margin_scorecard.png` |
+| Fix effectiveness | `experiments/fix_effectiveness_scorecard.py` | `results/figures/fig22_fix_effectiveness_scorecard.png` |
+| Oracle gap closure | `experiments/oracle_gap_closure_scorecard.py` | `results/figures/fig23_oracle_gap_closure_scorecard.png` |
+| Repair ablations and pilot budgets | `experiments/repair_ablation_scorecard.py` | `results/figures/fig24_repair_ablation_scorecard.png` |
+| Nonlinear visual JEPA gate | `experiments/nonlinear_visual_scorecard.py` | `results/figures/fig31_nonlinear_visual_scorecard.png` |
+| Gymnasium classic-control gate | `experiments/gymnasium_benchmark_scorecard.py` | `results/figures/fig30_gymnasium_benchmark_scorecard.png` |
+| Safe no-value realism | `experiments/safe_realism_scorecard.py` | `results/figures/fig32_safe_realism_scorecard.png` |
+| Pilot-budget robustness | `experiments/pilot_robustness_scorecard.py` | `results/figures/fig33_pilot_robustness_scorecard.png` |
+| Paper-strengthening acceptance criteria | `experiments/acceptance_criteria_scorecard.py` | `results/figures/fig34_acceptance_criteria_scorecard.png` |
 | Artifact integrity | `experiments/artifact_integrity.py` | `results/figures/fig14_artifact_integrity.png` |
 
 ## Determinism Notes
@@ -57,7 +70,8 @@ Smoke artifacts use the same layout under `results/smoke/`.
 - The full profile uses the canonical CPU-scale defaults in `scripts/run_all.sh`.
 - Exact finite-pool expectations are deterministic from the generated score/utility pools.
 - Monte Carlo columns are seeded checks of the exact law and are reported with errors/intervals rather than used for monotonic selected-score claims.
+- Paper build intermediates are written under `build/paper/`, which is ignored. The exported artifact is exactly `best-of-n-jepa.pdf` in the user's Downloads directory.
 
 ## Environment Boundary
 
-No optional robotics or Gymnasium dependency is required for the core results. If optional adapters are added later, they should be guarded so these commands remain passing on a minimal CPU Python environment.
+The full paper profile uses the optional `benchmark` extra, `gymnasium[classic-control]>=1.2`, for guarded classic-control validation. This is not a robotics dependency. Fetch, Meta-World, and real-robot adapters remain absent and unsupported.

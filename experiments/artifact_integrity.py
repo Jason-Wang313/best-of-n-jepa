@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import csv
+import importlib.util
 import json
 import sys
 from pathlib import Path
@@ -23,24 +24,53 @@ CURVE_TABLES = [
     "latent_distortion_curves.csv",
     "learned_jepa_curves.csv",
     "visual_jepa_curves.csv",
+    "visual_nonlinear_jepa_curves.csv",
     "multimodal_latent_curves.csv",
     "observability_ablation_curves.csv",
     "representation_comparison_curves.csv",
+]
+
+OPTIONAL_BENCHMARK_CURVE_TABLES = [
+    "gymnasium_latent_benchmark_curves.csv",
 ]
 
 AGGREGATE_TABLES = [
     "latent_distortion_aggregate.csv",
     "learned_jepa_aggregate.csv",
     "visual_jepa_aggregate.csv",
+    "visual_nonlinear_jepa_aggregate.csv",
     "multimodal_latent_aggregate.csv",
     "observability_ablation_aggregate.csv",
     "representation_comparison_aggregate.csv",
+]
+
+OPTIONAL_BENCHMARK_AGGREGATE_TABLES = [
+    "gymnasium_latent_benchmark_aggregate.csv",
+]
+
+REQUIRED_TABLE_FILES = [
+    "learned_jepa_calibration_budget.csv",
+    "learned_jepa_calibration_budget_aggregate.csv",
+    "visual_jepa_calibration_budget.csv",
+    "visual_jepa_calibration_budget_aggregate.csv",
+    "nonlinear_visual_scorecard.csv",
+    "safe_realism_scorecard.csv",
+    "pilot_robustness_scorecard.csv",
+]
+
+OPTIONAL_ACCEPTANCE_TABLE_FILES = [
+    "acceptance_criteria_scorecard.csv",
+]
+
+OPTIONAL_BENCHMARK_TABLE_FILES = [
+    "gymnasium_benchmark_scorecard.csv",
 ]
 
 REQUIRED_JSON = [
     "latent_distortion_summary.json",
     "learned_jepa_summary.json",
     "visual_jepa_summary.json",
+    "visual_nonlinear_jepa_summary.json",
     "multimodal_latent_summary.json",
     "observability_ablation_summary.json",
     "representation_comparison_summary.json",
@@ -55,6 +85,21 @@ REQUIRED_JSON = [
     "overselection_scorecard_summary.json",
     "central_claim_scorecard_summary.json",
     "claim_margin_scorecard_summary.json",
+    "fix_effectiveness_scorecard_summary.json",
+    "oracle_gap_closure_scorecard_summary.json",
+    "repair_ablation_scorecard_summary.json",
+    "nonlinear_visual_scorecard_summary.json",
+    "safe_realism_scorecard_summary.json",
+    "pilot_robustness_scorecard_summary.json",
+]
+
+OPTIONAL_ACCEPTANCE_JSON = [
+    "acceptance_criteria_scorecard_summary.json",
+]
+
+OPTIONAL_BENCHMARK_JSON = [
+    "gymnasium_latent_benchmark_summary.json",
+    "gymnasium_benchmark_scorecard_summary.json",
 ]
 
 REQUIRED_FIGURES = [
@@ -67,6 +112,10 @@ REQUIRED_FIGURES = [
     "fig7_visual_jepa_tail_hallucination.png",
     "fig8_visual_jepa_repair_comparison.png",
     "fig9_visual_jepa_tail_diagnostics.png",
+    "fig25_visual_jepa_pilot_budget.png",
+    "fig26_visual_nonlinear_jepa_tail_hallucination.png",
+    "fig27_visual_nonlinear_jepa_repair_comparison.png",
+    "fig28_visual_nonlinear_jepa_tail_diagnostics.png",
     "fig10_paper_scorecard.png",
     "fig11_exact_law_scorecard.png",
     "fig12_interval_scorecard.png",
@@ -78,6 +127,21 @@ REQUIRED_FIGURES = [
     "fig19_overselection_scorecard.png",
     "fig20_central_claim_scorecard.png",
     "fig21_claim_margin_scorecard.png",
+    "fig22_fix_effectiveness_scorecard.png",
+    "fig23_oracle_gap_closure_scorecard.png",
+    "fig24_repair_ablation_scorecard.png",
+    "fig31_nonlinear_visual_scorecard.png",
+    "fig32_safe_realism_scorecard.png",
+    "fig33_pilot_robustness_scorecard.png",
+]
+
+OPTIONAL_ACCEPTANCE_FIGURES = [
+    "fig34_acceptance_criteria_scorecard.png",
+]
+
+OPTIONAL_BENCHMARK_FIGURES = [
+    "fig29_gymnasium_latent_benchmark.png",
+    "fig30_gymnasium_benchmark_scorecard.png",
 ]
 
 CURVE_COLUMNS = {
@@ -132,6 +196,10 @@ def _file_ok(path: Path) -> bool:
     return path.exists() and path.stat().st_size > 0
 
 
+def _gymnasium_available() -> bool:
+    return importlib.util.find_spec("gymnasium") is not None
+
+
 def _has_columns(path: Path, columns: set[str]) -> bool:
     if not path.exists():
         return False
@@ -178,7 +246,7 @@ def _write_markdown(path: Path, rows: list[dict[str, Any]], summary: dict[str, A
     lines = [
         "# Artifact Integrity Report",
         "",
-        "This report is generated from existing result artifacts. It checks file presence, table schemas, central effect-size thresholds, exact-law agreement, interval robustness, deployment gates, selected-tail false positives, rank preservation, inference scaling, over-selection, the central claim bundle, conservative claim margins, and JEPA validity metadata.",
+        "This report is generated from existing result artifacts. It checks file presence, table schemas, central effect-size thresholds, exact-law agreement, interval robustness, deployment gates, selected-tail false positives, rank preservation, inference scaling, over-selection, the central claim bundle, conservative claim margins, safe-scorer realism, pilot robustness, nonlinear visual JEPA validity, optional paper-strengthening acceptance criteria, and optional guarded classic-control benchmark evidence.",
         "",
         "## Summary",
         "",
@@ -210,22 +278,32 @@ def main() -> None:
     out = results_dir()
     rows: list[dict[str, Any]] = []
     is_smoke = out.name == "smoke"
+    benchmark_required = (not is_smoke) and _gymnasium_available()
+    acceptance_present = (out / "acceptance_criteria_scorecard_summary.json").exists()
+    curve_tables = CURVE_TABLES + (OPTIONAL_BENCHMARK_CURVE_TABLES if benchmark_required else [])
+    aggregate_tables = AGGREGATE_TABLES + (OPTIONAL_BENCHMARK_AGGREGATE_TABLES if benchmark_required else [])
+    required_json = REQUIRED_JSON + (OPTIONAL_BENCHMARK_JSON if benchmark_required else []) + (OPTIONAL_ACCEPTANCE_JSON if acceptance_present else [])
+    required_table_files = REQUIRED_TABLE_FILES + (OPTIONAL_BENCHMARK_TABLE_FILES if benchmark_required else []) + (OPTIONAL_ACCEPTANCE_TABLE_FILES if acceptance_present else [])
+    required_figures = REQUIRED_FIGURES + (OPTIONAL_BENCHMARK_FIGURES if benchmark_required else []) + (OPTIONAL_ACCEPTANCE_FIGURES if acceptance_present else [])
     required_broad_families = 4 if is_smoke else 5
     required_inference_negative_marginal = 4 if is_smoke else 6
     required_inference_stop_before_high_n = 5 if is_smoke else 6
     required_overselection_families = 4 if is_smoke else 5
     required_central_claim_components = 4 if is_smoke else 9
+    required_learned_safe_gap = 0.85 if is_smoke else 0.90
+    required_visual_safe_gap = 0.75 if is_smoke else 0.80
+    required_safe_bottom_reduction_families = 2 if is_smoke else 3
 
-    for name in REQUIRED_JSON:
+    for name in required_json:
         _check(rows, "files", name, _file_ok(out / name), str(out / name))
-    for name in CURVE_TABLES + AGGREGATE_TABLES:
+    for name in curve_tables + aggregate_tables + required_table_files:
         _check(rows, "files", name, _file_ok(out / "tables" / name), str(out / "tables" / name))
-    for name in REQUIRED_FIGURES:
+    for name in required_figures:
         _check(rows, "files", name, _file_ok(out / "figures" / name), str(out / "figures" / name))
 
-    for name in CURVE_TABLES:
+    for name in curve_tables:
         _check(rows, "schemas", name, _has_columns(out / "tables" / name, CURVE_COLUMNS), "curve table has required selected-tail columns")
-    for name in AGGREGATE_TABLES:
+    for name in aggregate_tables:
         _check(rows, "schemas", name, _has_columns(out / "tables" / name, AGGREGATE_COLUMNS), "aggregate table has required CI and selected-tail columns")
 
     paper = _load_json(out / "paper_scorecard_summary.json")
@@ -238,8 +316,17 @@ def main() -> None:
     overselection = _load_json(out / "overselection_scorecard_summary.json")
     central_claim = _load_json(out / "central_claim_scorecard_summary.json")
     claim_margin = _load_json(out / "claim_margin_scorecard_summary.json")
+    fix_effectiveness = _load_json(out / "fix_effectiveness_scorecard_summary.json")
+    oracle_gap = _load_json(out / "oracle_gap_closure_scorecard_summary.json")
+    repair_ablation = _load_json(out / "repair_ablation_scorecard_summary.json")
+    nonlinear_visual = _load_json(out / "nonlinear_visual_scorecard_summary.json")
+    safe_realism = _load_json(out / "safe_realism_scorecard_summary.json")
+    pilot_robustness = _load_json(out / "pilot_robustness_scorecard_summary.json")
+    gymnasium_benchmark = _load_json(out / "gymnasium_benchmark_scorecard_summary.json")
+    acceptance = _load_json(out / "acceptance_criteria_scorecard_summary.json")
     learned = _load_json(out / "learned_jepa_summary.json")
     visual = _load_json(out / "visual_jepa_summary.json")
+    visual_nonlinear = _load_json(out / "visual_nonlinear_jepa_summary.json")
     observability = _load_json(out / "observability_ablation_summary.json")
 
     _check(rows, "effect_sizes", "families_audited", int(paper.get("num_families", 0)) >= 5, json.dumps({"num_families": paper.get("num_families")}))
@@ -555,6 +642,178 @@ def main() -> None:
 
     _check(
         rows,
+        "safe_repair",
+        "fix_effectiveness_present",
+        int(fix_effectiveness.get("num_families", 0)) >= 5
+        and int(fix_effectiveness.get("num_safe_improves_raw", 0)) >= 5,
+        json.dumps(
+            {
+                "num_families": fix_effectiveness.get("num_families"),
+                "num_safe_improves_raw": fix_effectiveness.get("num_safe_improves_raw"),
+            },
+            sort_keys=True,
+        ),
+    )
+    _check(
+        rows,
+        "safe_repair",
+        "learned_oracle_gap_closed",
+        float(oracle_gap.get("learned_jepa_safe_gap_closed", 0.0)) >= required_learned_safe_gap,
+        json.dumps(
+            {
+                "learned_jepa_safe_gap_closed": oracle_gap.get("learned_jepa_safe_gap_closed"),
+                "required": required_learned_safe_gap,
+            },
+            sort_keys=True,
+        ),
+    )
+    _check(
+        rows,
+        "safe_repair",
+        "visual_oracle_gap_closed",
+        float(oracle_gap.get("visual_jepa_safe_gap_closed", 0.0)) >= required_visual_safe_gap,
+        json.dumps(
+            {
+                "visual_jepa_safe_gap_closed": oracle_gap.get("visual_jepa_safe_gap_closed"),
+                "required": required_visual_safe_gap,
+            },
+            sort_keys=True,
+        ),
+    )
+    _check(
+        rows,
+        "safe_repair",
+        "tail_false_positive_reduction",
+        int(oracle_gap.get("num_core_bottom_quartile_reduction_50", 0)) >= required_safe_bottom_reduction_families,
+        json.dumps(
+            {
+                "num_core_bottom_quartile_reduction_50": oracle_gap.get("num_core_bottom_quartile_reduction_50"),
+                "required": required_safe_bottom_reduction_families,
+            },
+            sort_keys=True,
+        ),
+    )
+    _check(
+        rows,
+        "safe_repair",
+        "positive_conservative_lower_bounds",
+        oracle_gap.get("learned_visual_positive_conservative_lower") is True
+        and float(claim_margin.get("learned_jepa_safe_repair_lower", 0.0)) > 0.0
+        and float(claim_margin.get("visual_jepa_safe_repair_lower", 0.0)) > 0.0,
+        json.dumps(
+            {
+                "learned_visual_positive_conservative_lower": oracle_gap.get("learned_visual_positive_conservative_lower"),
+                "learned_jepa_safe_repair_lower": claim_margin.get("learned_jepa_safe_repair_lower"),
+                "visual_jepa_safe_repair_lower": claim_margin.get("visual_jepa_safe_repair_lower"),
+            },
+            sort_keys=True,
+        ),
+    )
+    _check(
+        rows,
+        "safe_repair",
+        "ablation_safe_beats_tail",
+        repair_ablation.get("learned_jepa_safe_beats_tail") is True
+        and repair_ablation.get("visual_jepa_safe_beats_tail") is True,
+        json.dumps(
+            {
+                "learned_jepa_safe_beats_tail": repair_ablation.get("learned_jepa_safe_beats_tail"),
+                "visual_jepa_safe_beats_tail": repair_ablation.get("visual_jepa_safe_beats_tail"),
+            },
+            sort_keys=True,
+        ),
+    )
+
+    _check(
+        rows,
+        "safe_realism",
+        "no_value_safe_improves_raw",
+        safe_realism.get("learned_visual_no_value_improves_raw") is True,
+        json.dumps(
+            {
+                "learned_visual_no_value_improves_raw": safe_realism.get("learned_visual_no_value_improves_raw"),
+                "num_families": safe_realism.get("num_families"),
+            },
+            sort_keys=True,
+        ),
+    )
+    _check(
+        rows,
+        "safe_realism",
+        "no_value_positive_lower_bounds",
+        safe_realism.get("learned_visual_positive_no_value_lower") is True,
+        json.dumps(
+            {
+                "learned_visual_positive_no_value_lower": safe_realism.get("learned_visual_positive_no_value_lower"),
+                "safe_realism_guard_passed": safe_realism.get("safe_realism_guard_passed"),
+            },
+            sort_keys=True,
+        ),
+    )
+    _check(
+        rows,
+        "pilot_robustness",
+        "budget_rows_present",
+        (int(pilot_robustness.get("num_rows", 0)) > 0 if is_smoke else pilot_robustness.get("pilot_robustness_guard_passed") is True),
+        json.dumps(
+            {
+                "learned_budget_states": pilot_robustness.get("learned_budget_states"),
+                "visual_budget_states": pilot_robustness.get("visual_budget_states"),
+                "guard": pilot_robustness.get("pilot_robustness_guard_passed"),
+                "smoke": is_smoke,
+            },
+            sort_keys=True,
+        ),
+    )
+    _check(
+        rows,
+        "nonlinear_visual",
+        "nonlinear_visual_guard",
+        nonlinear_visual.get("nonlinear_visual_guard_passed") is True,
+        json.dumps(
+            {
+                "nonlinear_visual_guard_passed": nonlinear_visual.get("nonlinear_visual_guard_passed"),
+                "artifact_present": nonlinear_visual.get("artifact_present"),
+            },
+            sort_keys=True,
+        ),
+    )
+    if benchmark_required:
+        _check(
+            rows,
+            "gymnasium_benchmark",
+            "classic_control_guard",
+            gymnasium_benchmark.get("benchmark_guard_passed") is True
+            and int(gymnasium_benchmark.get("num_envs_passing_guard", 0)) >= 2,
+            json.dumps(
+                {
+                    "benchmark_guard_passed": gymnasium_benchmark.get("benchmark_guard_passed"),
+                    "num_envs_passing_guard": gymnasium_benchmark.get("num_envs_passing_guard"),
+                    "dependency_available": gymnasium_benchmark.get("dependency_available"),
+                },
+                sort_keys=True,
+            ),
+        )
+    if acceptance_present:
+        _check(
+            rows,
+            "acceptance_criteria",
+            "paper_strengthening_acceptance_guard",
+            acceptance.get("overall_status") == "PASS"
+            and int(acceptance.get("num_fail", 1)) == 0
+            and int(acceptance.get("num_criteria", 0)) >= 15,
+            json.dumps(
+                {
+                    "overall_status": acceptance.get("overall_status"),
+                    "num_criteria": acceptance.get("num_criteria"),
+                    "num_fail": acceptance.get("num_fail"),
+                },
+                sort_keys=True,
+            ),
+        )
+
+    _check(
+        rows,
         "observability",
         "hidden_blind_failure",
         float(observability.get("hidden_blind_score_gain", 0.0)) > 1.0
@@ -600,6 +859,23 @@ def main() -> None:
         "visual_jepa_artifact",
         visual_checklist.get("visual_observations") is True,
         json.dumps({"visual_observations": visual_checklist.get("visual_observations")}),
+    )
+    visual_nonlinear_checklist = visual_nonlinear.get("jepa_validity_checklist", {})
+    _check(
+        rows,
+        "jepa_validity",
+        "visual_nonlinear_jepa_artifact",
+        visual_nonlinear_checklist.get("visual_observations") is True
+        and visual_nonlinear_checklist.get("nonlinear_encoder") is True
+        and visual_nonlinear_checklist.get("raw_reconstruction_main_objective") is False,
+        json.dumps(
+            {
+                "visual_observations": visual_nonlinear_checklist.get("visual_observations"),
+                "nonlinear_encoder": visual_nonlinear_checklist.get("nonlinear_encoder"),
+                "raw_reconstruction_main_objective": visual_nonlinear_checklist.get("raw_reconstruction_main_objective"),
+            },
+            sort_keys=True,
+        ),
     )
 
     support_docs = [

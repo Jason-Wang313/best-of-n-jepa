@@ -1,9 +1,9 @@
 {
   "boundary_claims": [
     {
-      "category": "optional_benchmark_claims",
-      "claim": "Gymnasium, Fetch, Meta-World, or robotics benchmark validation.",
-      "evidence": "No guarded benchmark artifact is implemented in v1/v2 core.",
+      "category": "unsupported_future_benchmark_claims",
+      "claim": "Fetch, Meta-World, robotics benchmark validation, or broad benchmark generalization.",
+      "evidence": "Only guarded Gymnasium classic-control artifacts are audited; heavier robotics-style benchmark claims remain non-claims.",
       "status": "UNSUPPORTED"
     },
     {
@@ -51,137 +51,188 @@
     {
       "category": "learned_jepa_style_toy",
       "claim": "Learned JEPA-style experiment shows latent false positives, high-N degradation, exact-law agreement, and strong repair.",
-      "evidence": "{\"calibrated_minus_learned_high_n\": 1.4748326904145086, \"calibrated_repair_seed_count\": 3, \"learned_exact_vs_mc_mae\": 0.0028828111703194576, \"learned_high_n_regret\": 1.8263682643278918, \"learned_real_change\": -0.82680547178998, \"learned_score_gain\": 2.8207357711029672, \"learned_tail_rank\": -0.15297042857841062, \"loss_decreased_seed_count\": 3, \"max_val_loss_ratio\": 0.41226005454324627, \"random_minus_learned_high_n\": 0.8277237941830521, \"tail_budget_max_minus_ordinary_high_n\": 0.028159287686714496, \"tail_calibrated_minus_calibrated_high_n\": 0.028159287686714496, \"tail_calibrated_minus_learned_high_n\": 1.502991978101223, \"tail_calibrated_repair_seed_count\": 3, \"value_minus_learned_high_n\": 1.826347589861523}",
+      "evidence": "{\"calibrated_minus_learned_high_n\": 1.4633516932297728, \"calibrated_repair_seed_count\": 3, \"learned_exact_vs_mc_mae\": 0.0028828111703194576, \"learned_high_n_regret\": 1.8263682643278918, \"learned_real_change\": -0.82680547178998, \"learned_score_gain\": 2.8207357711029672, \"learned_tail_rank\": -0.15297042857841062, \"loss_decreased_seed_count\": 3, \"max_val_loss_ratio\": 0.41226005454324627, \"random_minus_learned_high_n\": 0.8277237941830521, \"safe_gap_closed\": 0.9968042809885118, \"safe_tail_calibrated_minus_learned_high_n\": 1.8205317045436007, \"safe_tail_calibrated_minus_tail_high_n\": 0.31293330468918257, \"tail_budget_max_minus_ordinary_high_n\": 0.04424670662464525, \"tail_calibrated_minus_calibrated_high_n\": 0.04424670662464525, \"tail_calibrated_minus_learned_high_n\": 1.507598399854418, \"tail_calibrated_repair_seed_count\": 3, \"value_minus_learned_high_n\": 1.826347589861523}",
       "id": 5,
       "status": "SUPPORTED"
     },
     {
       "category": "visual_jepa_style_toy",
       "claim": "Visual-observation JEPA-style toy reproduces latent tail hallucination and selected-tail repair.",
-      "evidence": "{\"calibrated_minus_visual_high_n\": 1.3915779559285268, \"calibrated_repair_seed_count\": 3, \"loss_decreased_seed_count\": 3, \"max_val_loss_ratio\": 0.33732485827682995, \"tail_calibrated_minus_visual_high_n\": 1.383486132674201, \"tail_calibrated_repair_seed_count\": 3, \"value_minus_visual_high_n\": 1.7345970268742263, \"visual_high_n_regret\": 1.73462745732577, \"visual_observations\": true, \"visual_real_change\": -0.7377067472583555, \"visual_score_gain\": 2.12549295564338, \"visual_tail_rank\": -0.09350807886682326}",
+      "evidence": "{\"calibrated_minus_visual_high_n\": 1.3878450788544323, \"calibrated_repair_seed_count\": 3, \"loss_decreased_seed_count\": 3, \"max_val_loss_ratio\": 0.33732485827682995, \"safe_gap_closed\": 0.9900597672604823, \"safe_tail_calibrated_minus_tail_high_n\": 0.2910607955843362, \"safe_tail_calibrated_minus_visual_high_n\": 1.7173848566835943, \"tail_calibrated_minus_visual_high_n\": 1.426324061099258, \"tail_calibrated_repair_seed_count\": 3, \"value_minus_visual_high_n\": 1.7345970268742263, \"visual_high_n_regret\": 1.73462745732577, \"visual_observations\": true, \"visual_real_change\": -0.7377067472583555, \"visual_score_gain\": 2.12549295564338, \"visual_tail_rank\": -0.09350807886682326}",
       "id": 6,
+      "status": "SUPPORTED"
+    },
+    {
+      "category": "nonlinear_visual_jepa_style_toy",
+      "claim": "A nonlinear visual JEPA-style toy artifact with a one-hidden-layer learned encoder reproduces score-up/utility-down failure and selected-tail repair.",
+      "evidence": "{\"artifact_present\": true, \"figure\": \"results\\\\figures\\\\fig31_nonlinear_visual_scorecard.png\", \"no_raw_reconstruction_objective\": true, \"nonlinear_encoder\": true, \"nonlinear_visual_guard_passed\": true, \"num_rows\": 1, \"summary_present\": true, \"table\": \"results\\\\tables\\\\nonlinear_visual_scorecard.csv\"}",
+      "id": 7,
+      "status": "SUPPORTED"
+    },
+    {
+      "category": "safe_tail_repair",
+      "claim": "Risk-sensitive selected-tail calibration nearly closes the learned/visual oracle gap and reduces selected-tail false positives in controlled toy settings.",
+      "evidence": "{\"fix_num_families\": 5, \"fix_num_safe_gate_improvements\": 5, \"fix_num_safe_improves_raw\": 5, \"learned_jepa_conservative_safe_gap_closed_lower\": 0.9445355165341394, \"learned_jepa_safe_beats_tail\": true, \"learned_jepa_safe_gap_closed\": 0.9968042809885118, \"learned_jepa_safe_repair_lower\": 1.7250696919285051, \"learned_visual_positive_conservative_lower\": true, \"num_core_bottom_quartile_reduction_50\": 3, \"visual_jepa_conservative_safe_gap_closed_lower\": 0.9264325419275142, \"visual_jepa_safe_beats_tail\": true, \"visual_jepa_safe_gap_closed\": 0.9900597672604823, \"visual_jepa_safe_repair_lower\": 1.607015324587574}",
+      "id": 8,
+      "status": "SUPPORTED"
+    },
+    {
+      "category": "safe_tail_repair",
+      "claim": "The no-value safe scorer improves raw high-N utility in learned and visual artifacts without using eval utilities or the value-shaped feature channel.",
+      "evidence": "{\"figure\": \"results\\\\figures\\\\fig32_safe_realism_scorecard.png\", \"learned_visual_no_value_improves_raw\": true, \"learned_visual_positive_no_value_lower\": true, \"num_families\": 2, \"safe_realism_guard_passed\": true, \"table\": \"results\\\\tables\\\\safe_realism_scorecard.csv\"}",
+      "id": 9,
+      "status": "SUPPORTED"
+    },
+    {
+      "category": "pilot_budget_robustness",
+      "claim": "Learned and visual JEPA-style pilot-budget artifacts cover ordinary, tail-aware, no-value safe, and value-channel safe repairs, including the canonical learned budget grid.",
+      "evidence": "{\"figure\": \"results\\\\figures\\\\fig33_pilot_robustness_scorecard.png\", \"learned_budget_states\": [1, 2, 4, 6, 8, 12], \"learned_canonical_budgets_present\": true, \"pilot_robustness_guard_passed\": true, \"table\": \"results\\\\tables\\\\pilot_robustness_scorecard.csv\", \"visual_budget_rows_present\": true, \"visual_budget_states\": [1, 2, 4, 6, 8, 12]}",
+      "id": 10,
       "status": "SUPPORTED"
     },
     {
       "category": "multimodal_latent_futures",
       "claim": "Multimodal latent futures expose high-N risk from collapsed or optimistic latent modes.",
       "evidence": "{\"all_seed_risk_records\": true, \"collapsed_high_n_drop_from_peak\": 0.03978915877038969, \"collapsed_score_gain\": 2.7492991786293404, \"collapsed_tail_rank\": -0.2038728167250352, \"mode_preserving_gap_high_n\": 0.49011115183404474}",
-      "id": 7,
+      "id": 11,
       "status": "SUPPORTED"
     },
     {
       "category": "controlled_observability_ablation",
       "claim": "Controlled hidden-mode observability ablation shows latent-tail failure weakens when the score can use task-relevant mode information.",
       "evidence": "{\"hidden_blind_high_n_regret\": 1.6605573905510018, \"hidden_blind_real_change\": -0.6609945980130898, \"hidden_blind_score_gain\": 1.4697762438428301, \"mode_aware_high_n_regret\": 2.0674466368886257e-05, \"mode_aware_minus_hidden_blind_real\": 1.660536716084633, \"regret_reduction\": 1.660536716084633, \"supports_observability_mechanism\": true, \"tail_gap_improvement\": 1.3683980892501166}",
-      "id": 8,
+      "id": 12,
       "status": "SUPPORTED"
     },
     {
       "category": "repair_and_calibration",
       "claim": "Representation-space comparison separates random, oracle, baseline, latent, calibrated, and value-shaped scorers.",
-      "evidence": "{\"calibrated_minus_random_high_n\": 0.5491306090939323, \"jepa_high_n_regret\": 0.38515125902832376, \"oracle_minus_random_high_n\": 0.9007978304423611, \"value_high_n_regret\": 2.0674466368886257e-05, \"value_minus_jepa_high_n\": 0.3851305845619549}",
-      "id": 9,
+      "evidence": "{\"calibrated_minus_random_high_n\": 0.5168296313836864, \"jepa_high_n_regret\": 0.333144843357132, \"oracle_minus_random_high_n\": 0.8183698770328551, \"value_high_n_regret\": 1.7281776900635037e-06, \"value_minus_jepa_high_n\": 0.33314311517944195}",
+      "id": 13,
       "status": "SUPPORTED"
     },
     {
       "category": "repair_and_calibration",
-      "claim": "Repair/deployment summary shows raw high-N risk gates can be improved by value-shaped or calibrated scoring.",
-      "evidence": "num_gate_repairs_value_shaped=5; table=results\\tables\\repair_deployment_summary.csv",
-      "id": 10,
+      "claim": "Repair/deployment summary shows raw high-N risk gates can be improved by safe or value-shaped scoring.",
+      "evidence": "num_gate_repairs_safe_scorer=5; num_gate_repairs_value_shaped=5; table=results\\tables\\repair_deployment_summary.csv",
+      "id": 14,
       "status": "SUPPORTED"
     },
     {
       "category": "paper_scorecard",
       "claim": "Cross-family scorecard summarizes core latent-tail failure and repair effect sizes.",
       "evidence": "{\"figure\": \"results\\\\figures\\\\fig10_paper_scorecard.png\", \"num_calibrated_repairs_tail\": 5, \"num_families\": 5, \"num_large_high_n_regret\": 5, \"num_score_up_utility_down\": 3, \"num_value_repairs_tail\": 5, \"num_weak_or_negative_tail_rank\": 5, \"table\": \"results\\\\tables\\\\paper_scorecard.csv\"}",
-      "id": 11,
+      "id": 15,
       "status": "SUPPORTED"
     },
     {
       "category": "exact_law_validation",
       "claim": "Exact finite-pool Best-of-N curves agree with Monte Carlo checks across experiment families.",
-      "evidence": "{\"figure\": \"results\\\\figures\\\\fig11_exact_law_scorecard.png\", \"max_exact_vs_mc_real_mae\": 0.0066088047575072, \"max_exact_vs_mc_score_mae\": 0.0083879752205087, \"num_families\": 6, \"table\": \"results\\\\tables\\\\exact_law_scorecard.csv\", \"total_rows\": 245}",
-      "id": 12,
+      "evidence": "{\"figure\": \"results\\\\figures\\\\fig11_exact_law_scorecard.png\", \"max_exact_vs_mc_real_mae\": 0.0121658967191526, \"max_exact_vs_mc_score_mae\": 0.0231669561580086, \"num_families\": 6, \"table\": \"results\\\\tables\\\\exact_law_scorecard.csv\", \"total_rows\": 392}",
+      "id": 16,
+      "status": "SUPPORTED"
+    },
+    {
+      "category": "external_classic_control_benchmark",
+      "claim": "Guarded Gymnasium classic-control benchmarks show high-N lossy-proxy risk and selected-tail repair under actual environment rollout returns.",
+      "evidence": "{\"benchmark_guard_passed\": true, \"claim_boundary\": \"Classic-control Gymnasium only; no robotics, Fetch, Meta-World, or real-robot validation.\", \"classic_control_only\": true, \"dependency_available\": true, \"figure\": \"results\\\\figures\\\\fig30_gymnasium_benchmark_scorecard.png\", \"num_envs\": 2, \"num_envs_passing_guard\": 2, \"table\": \"results\\\\tables\\\\gymnasium_benchmark_scorecard.csv\"}",
+      "id": 17,
       "status": "SUPPORTED"
     },
     {
       "category": "interval_robustness",
       "claim": "Core failure and repair directions survive conservative confidence-interval checks.",
-      "evidence": "{\"figure\": \"results\\\\figures\\\\fig12_interval_scorecard.png\", \"num_families\": 5, \"num_interval_calibrated_repair\": 4, \"num_interval_large_regret\": 5, \"num_interval_score_up_utility_down\": 3, \"num_interval_value_repair\": 5, \"num_interval_weak_tail_rank\": 5, \"table\": \"results\\\\tables\\\\interval_scorecard.csv\"}",
-      "id": 13,
+      "evidence": "{\"figure\": \"results\\\\figures\\\\fig12_interval_scorecard.png\", \"num_families\": 6, \"num_interval_calibrated_repair\": 6, \"num_interval_large_regret\": 5, \"num_interval_score_up_utility_down\": 4, \"num_interval_value_repair\": 6, \"num_interval_weak_tail_rank\": 5, \"table\": \"results\\\\tables\\\\interval_scorecard.csv\"}",
+      "id": 18,
       "status": "SUPPORTED"
     },
     {
       "category": "deployment_gates",
       "claim": "Deployment-gate scorecard flags raw high-N latent planners and shows repair-induced gate improvements.",
-      "evidence": "{\"figure\": \"results\\\\figures\\\\fig13_deployment_gate_scorecard.png\", \"mean_value_minus_raw_high_n_real\": 1.2193446138432762, \"num_calibrated_gate_improvements\": 4, \"num_families\": 5, \"num_raw_block_or_collect\": 5, \"num_value_allow_or_stop\": 5, \"num_value_gate_improvements\": 5, \"table\": \"results\\\\tables\\\\deployment_gate_scorecard.csv\"}",
-      "id": 14,
+      "evidence": "{\"figure\": \"results\\\\figures\\\\fig13_deployment_gate_scorecard.png\", \"mean_value_minus_raw_high_n_real\": 1.2089471199667736, \"num_calibrated_gate_improvements\": 5, \"num_families\": 5, \"num_raw_block_or_collect\": 5, \"num_value_allow_or_stop\": 5, \"num_value_gate_improvements\": 5, \"table\": \"results\\\\tables\\\\deployment_gate_scorecard.csv\"}",
+      "id": 19,
       "status": "SUPPORTED"
     },
     {
       "category": "tail_false_positive_scorecard",
       "claim": "Selected-tail false-positive scorecard shows high latent-score tails contain bottom-quartile real-utility candidates in the strongest failure families and repairs reduce that tail mass.",
       "evidence": "{\"figure\": \"results\\\\figures\\\\fig16_tail_false_positive_scorecard.png\", \"num_calibrated_or_mode_reduces_bottom_quartile\": 4, \"num_families\": 6, \"num_raw_bottom_quartile_enriched\": 4, \"num_raw_tail_quantile_below_half\": 4, \"num_value_or_mode_reduces_bottom_quartile\": 4, \"table\": \"results\\\\tables\\\\tail_false_positive_scorecard.csv\"}",
-      "id": 15,
+      "id": 20,
       "status": "SUPPORTED"
     },
     {
       "category": "rank_preservation_scorecard",
       "claim": "Rank-preservation scorecard shows raw high-N latent planners violate selected-tail rank/quality diagnostics and repaired scorers reduce selected-tail risk in the toy artifacts.",
-      "evidence": "{\"figure\": \"results\\\\figures\\\\fig17_rank_preservation_scorecard.png\", \"num_calibrated_or_mode_tail_repairs\": 5, \"num_families\": 6, \"num_raw_rank_preservation_violations\": 6, \"num_raw_tail_quality_bad\": 4, \"num_value_or_mode_tail_repairs\": 6, \"num_value_or_mode_tail_safe\": 6, \"table\": \"results\\\\tables\\\\rank_preservation_scorecard.csv\"}",
-      "id": 16,
+      "evidence": "{\"figure\": \"results\\\\figures\\\\fig17_rank_preservation_scorecard.png\", \"num_calibrated_or_mode_tail_repairs\": 6, \"num_families\": 6, \"num_raw_rank_preservation_violations\": 6, \"num_raw_tail_quality_bad\": 4, \"num_value_or_mode_tail_repairs\": 6, \"num_value_or_mode_tail_safe\": 6, \"table\": \"results\\\\tables\\\\rank_preservation_scorecard.csv\"}",
+      "id": 21,
       "status": "SUPPORTED"
     },
     {
       "category": "inference_scaling_scorecard",
       "claim": "Inference-scaling scorecard shows raw latent scores keep improving with more candidates after real-utility marginal value becomes negative or stop rules trigger in the toy artifacts.",
       "evidence": "{\"figure\": \"results\\\\figures\\\\fig18_inference_scaling_scorecard.png\", \"num_families\": 6, \"num_raw_any_negative_real_marginal\": 6, \"num_raw_positive_score_gain\": 6, \"num_raw_score_improves_all_steps\": 6, \"num_raw_score_up_utility_down\": 4, \"num_raw_stop_before_high_n\": 6, \"num_value_or_mode_high_n_repairs\": 6, \"table\": \"results\\\\tables\\\\inference_scaling_scorecard.csv\"}",
-      "id": 17,
+      "id": 22,
       "status": "SUPPORTED"
     },
     {
       "category": "overselection_scorecard",
       "claim": "Over-selection scorecard shows real utility often peaks before high N while latent score continues improving, exposing a concrete stopping target in the toy artifacts.",
-      "evidence": "{\"figure\": \"results\\\\figures\\\\fig19_overselection_scorecard.png\", \"num_families\": 6, \"num_raw_overselection_loss_gt_0_03\": 5, \"num_raw_real_peak_before_high_n\": 5, \"num_raw_score_keeps_improving_after_peak\": 5, \"num_raw_severe_overselection_loss\": 4, \"num_raw_stop_before_high_n\": 6, \"num_value_or_mode_high_n_repairs\": 6, \"table\": \"results\\\\tables\\\\overselection_scorecard.csv\"}",
-      "id": 18,
+      "evidence": "{\"figure\": \"results\\\\figures\\\\fig19_overselection_scorecard.png\", \"num_families\": 6, \"num_raw_overselection_loss_gt_0_03\": 5, \"num_raw_real_peak_before_high_n\": 6, \"num_raw_score_keeps_improving_after_peak\": 6, \"num_raw_severe_overselection_loss\": 4, \"num_raw_stop_before_high_n\": 6, \"num_value_or_mode_high_n_repairs\": 6, \"table\": \"results\\\\tables\\\\overselection_scorecard.csv\"}",
+      "id": 23,
       "status": "SUPPORTED"
     },
     {
       "category": "central_claim_scorecard",
       "claim": "Central claim scorecard ties the one-sentence paper claim to learned JEPA failure, selected-tail distortion, exact-law checks, and repair evidence.",
-      "evidence": "{\"central_claim_supported\": true, \"figure\": \"results\\\\figures\\\\fig20_central_claim_scorecard.png\", \"learned_calibrated_repair\": 1.4748326904145086, \"learned_high_n_regret\": 1.826368264327892, \"learned_raw_real_change\": -0.82680547178998, \"learned_raw_score_gain\": 2.8207357711029672, \"learned_tail_rank_correlation\": -0.1529704285784106, \"learned_value_repair\": 1.8263475898615233, \"num_components\": 9, \"num_supported\": 9, \"num_unsupported\": 0, \"table\": \"results\\\\tables\\\\central_claim_scorecard.csv\"}",
-      "id": 19,
+      "evidence": "{\"central_claim_supported\": true, \"figure\": \"results\\\\figures\\\\fig20_central_claim_scorecard.png\", \"learned_calibrated_repair\": 1.4633516932297728, \"learned_high_n_regret\": 1.826368264327892, \"learned_raw_real_change\": -0.82680547178998, \"learned_raw_score_gain\": 2.8207357711029672, \"learned_safe_tail_calibrated_repair\": 1.8205317045436007, \"learned_tail_rank_correlation\": -0.1529704285784106, \"learned_value_repair\": 1.8263475898615233, \"num_components\": 9, \"num_supported\": 9, \"num_unsupported\": 0, \"table\": \"results\\\\tables\\\\central_claim_scorecard.csv\"}",
+      "id": 24,
       "status": "SUPPORTED"
     },
     {
       "category": "claim_margin_scorecard",
       "claim": "Conservative claim-margin scorecard gives interval lower bounds for learned JEPA failure and repair effects.",
-      "evidence": "{\"figure\": \"results\\\\figures\\\\fig21_claim_margin_scorecard.png\", \"learned_jepa_calibrated_repair_lower\": 1.3326902673506291, \"learned_jepa_robust_hallucination_margin\": true, \"learned_jepa_value_repair_lower\": 1.7305588574562623, \"num_families\": 6, \"num_robust_calibrated_or_mode_repair\": 5, \"num_robust_hallucination_margin\": 3, \"num_robust_real_drop\": 4, \"num_robust_score_gain\": 6, \"num_robust_value_or_mode_repair\": 6, \"table\": \"results\\\\tables\\\\claim_margin_scorecard.csv\", \"visual_jepa_robust_hallucination_margin\": true}",
-      "id": 20,
+      "evidence": "{\"figure\": \"results\\\\figures\\\\fig21_claim_margin_scorecard.png\", \"learned_jepa_calibrated_repair_lower\": 1.7250696919285051, \"learned_jepa_robust_hallucination_margin\": true, \"learned_jepa_safe_repair_lower\": 1.7250696919285051, \"learned_jepa_value_repair_lower\": 1.7305588574562623, \"num_families\": 6, \"num_robust_calibrated_or_mode_repair\": 6, \"num_robust_hallucination_margin\": 3, \"num_robust_real_drop\": 4, \"num_robust_score_gain\": 6, \"num_robust_value_or_mode_repair\": 6, \"table\": \"results\\\\tables\\\\claim_margin_scorecard.csv\", \"visual_jepa_robust_hallucination_margin\": true, \"visual_jepa_safe_repair_lower\": 1.607015324587574}",
+      "id": 25,
+      "status": "SUPPORTED"
+    },
+    {
+      "category": "acceptance_criteria_scorecard",
+      "claim": "Paper-strengthening acceptance-criteria scorecard directly verifies the plan gates against canonical artifacts.",
+      "evidence": "{\"figure\": \"results\\\\figures\\\\fig34_acceptance_criteria_scorecard.png\", \"num_criteria\": 15, \"num_fail\": 0, \"num_pass\": 15, \"overall_status\": \"PASS\", \"table\": \"results\\\\tables\\\\acceptance_criteria_scorecard.csv\"}",
+      "id": 26,
       "status": "SUPPORTED"
     },
     {
       "category": "artifact_integrity",
-      "claim": "Generated artifact-integrity report checks file presence, schemas, central effect sizes, exact-law agreement, intervals, deployment gates, selected-tail diagnostics, rank preservation, inference scaling, over-selection, the central claim bundle, conservative claim margins, and JEPA validity metadata.",
-      "evidence": "{\"figure\": \"results\\\\figures\\\\fig14_artifact_integrity.png\", \"num_checks\": 120, \"num_fail\": 0, \"overall_status\": \"PASS\", \"table\": \"results\\\\tables\\\\artifact_integrity_checks.csv\"}",
-      "id": 21,
+      "claim": "Generated artifact-integrity report checks file presence, schemas, central effect sizes, exact-law agreement, intervals, deployment gates, selected-tail diagnostics, rank preservation, inference scaling, over-selection, the central claim bundle, conservative claim margins, safe-scorer realism, pilot robustness, nonlinear visual JEPA validity, optional acceptance criteria, and optional classic-control benchmark artifacts.",
+      "evidence": "{\"figure\": \"results\\\\figures\\\\fig14_artifact_integrity.png\", \"num_checks\": 173, \"num_fail\": 0, \"overall_status\": \"PASS\", \"table\": \"results\\\\tables\\\\artifact_integrity_checks.csv\"}",
+      "id": 27,
       "status": "SUPPORTED"
     },
     {
       "category": "not_wam_clone",
       "claim": "Repository centers latent encoders, learned JEPA-style prediction, rank distortion, repair, and explicit not-WAM-clone checks.",
-      "evidence": "{\"artifact_integrity_exists\": true, \"central_claim_scorecard_exists\": true, \"claim_margin_scorecard_exists\": true, \"deployment_gate_scorecard_exists\": true, \"differentiation_doc_exists\": true, \"exact_law_scorecard_exists\": true, \"forbidden_hits\": [], \"inference_scaling_scorecard_exists\": true, \"interval_scorecard_exists\": true, \"jepa_checklist_exists\": true, \"latent_score_not_real_utility_only\": true, \"latent_scorer_comparison_artifact_exists\": true, \"learned_encoder_and_predictor_exist\": true, \"learned_jepa_artifact_exists\": true, \"observability_ablation_exists\": true, \"overselection_scorecard_exists\": true, \"paper_scorecard_exists\": true, \"rank_preservation_scorecard_exists\": true, \"repair_artifact_exists\": true, \"tail_false_positive_scorecard_exists\": true, \"tail_rank_artifact_exists\": true, \"target_future_embedding_exists\": true, \"visual_jepa_artifact_exists\": true}",
-      "id": 22,
+      "evidence": "{\"artifact_integrity_exists\": true, \"central_claim_scorecard_exists\": true, \"claim_margin_scorecard_exists\": true, \"deployment_gate_scorecard_exists\": true, \"differentiation_doc_exists\": true, \"exact_law_scorecard_exists\": true, \"fix_effectiveness_scorecard_exists\": true, \"forbidden_hits\": [], \"gymnasium_classic_control_scorecard_exists\": true, \"inference_scaling_scorecard_exists\": true, \"interval_scorecard_exists\": true, \"jepa_checklist_exists\": true, \"latent_score_not_real_utility_only\": true, \"latent_scorer_comparison_artifact_exists\": true, \"learned_encoder_and_predictor_exist\": true, \"learned_jepa_artifact_exists\": true, \"observability_ablation_exists\": true, \"oracle_gap_closure_scorecard_exists\": true, \"overselection_scorecard_exists\": true, \"paper_scorecard_exists\": true, \"pilot_robustness_scorecard_exists\": true, \"rank_preservation_scorecard_exists\": true, \"repair_ablation_scorecard_exists\": true, \"repair_artifact_exists\": true, \"safe_realism_scorecard_exists\": true, \"tail_false_positive_scorecard_exists\": true, \"tail_rank_artifact_exists\": true, \"target_future_embedding_exists\": true, \"visual_jepa_artifact_exists\": true, \"visual_nonlinear_jepa_artifact_exists\": true}",
+      "id": 28,
       "status": "SUPPORTED"
     }
   ],
   "claims_by_category": {
+    "acceptance_criteria_scorecard": [
+      {
+        "category": "acceptance_criteria_scorecard",
+        "claim": "Paper-strengthening acceptance-criteria scorecard directly verifies the plan gates against canonical artifacts.",
+        "evidence": "{\"figure\": \"results\\\\figures\\\\fig34_acceptance_criteria_scorecard.png\", \"num_criteria\": 15, \"num_fail\": 0, \"num_pass\": 15, \"overall_status\": \"PASS\", \"table\": \"results\\\\tables\\\\acceptance_criteria_scorecard.csv\"}",
+        "id": 26,
+        "status": "SUPPORTED"
+      }
+    ],
     "artifact_integrity": [
       {
         "category": "artifact_integrity",
-        "claim": "Generated artifact-integrity report checks file presence, schemas, central effect sizes, exact-law agreement, intervals, deployment gates, selected-tail diagnostics, rank preservation, inference scaling, over-selection, the central claim bundle, conservative claim margins, and JEPA validity metadata.",
-        "evidence": "{\"figure\": \"results\\\\figures\\\\fig14_artifact_integrity.png\", \"num_checks\": 120, \"num_fail\": 0, \"overall_status\": \"PASS\", \"table\": \"results\\\\tables\\\\artifact_integrity_checks.csv\"}",
-        "id": 21,
+        "claim": "Generated artifact-integrity report checks file presence, schemas, central effect sizes, exact-law agreement, intervals, deployment gates, selected-tail diagnostics, rank preservation, inference scaling, over-selection, the central claim bundle, conservative claim margins, safe-scorer realism, pilot robustness, nonlinear visual JEPA validity, optional acceptance criteria, and optional classic-control benchmark artifacts.",
+        "evidence": "{\"figure\": \"results\\\\figures\\\\fig14_artifact_integrity.png\", \"num_checks\": 173, \"num_fail\": 0, \"overall_status\": \"PASS\", \"table\": \"results\\\\tables\\\\artifact_integrity_checks.csv\"}",
+        "id": 27,
         "status": "SUPPORTED"
       }
     ],
@@ -189,8 +240,8 @@
       {
         "category": "central_claim_scorecard",
         "claim": "Central claim scorecard ties the one-sentence paper claim to learned JEPA failure, selected-tail distortion, exact-law checks, and repair evidence.",
-        "evidence": "{\"central_claim_supported\": true, \"figure\": \"results\\\\figures\\\\fig20_central_claim_scorecard.png\", \"learned_calibrated_repair\": 1.4748326904145086, \"learned_high_n_regret\": 1.826368264327892, \"learned_raw_real_change\": -0.82680547178998, \"learned_raw_score_gain\": 2.8207357711029672, \"learned_tail_rank_correlation\": -0.1529704285784106, \"learned_value_repair\": 1.8263475898615233, \"num_components\": 9, \"num_supported\": 9, \"num_unsupported\": 0, \"table\": \"results\\\\tables\\\\central_claim_scorecard.csv\"}",
-        "id": 19,
+        "evidence": "{\"central_claim_supported\": true, \"figure\": \"results\\\\figures\\\\fig20_central_claim_scorecard.png\", \"learned_calibrated_repair\": 1.4633516932297728, \"learned_high_n_regret\": 1.826368264327892, \"learned_raw_real_change\": -0.82680547178998, \"learned_raw_score_gain\": 2.8207357711029672, \"learned_safe_tail_calibrated_repair\": 1.8205317045436007, \"learned_tail_rank_correlation\": -0.1529704285784106, \"learned_value_repair\": 1.8263475898615233, \"num_components\": 9, \"num_supported\": 9, \"num_unsupported\": 0, \"table\": \"results\\\\tables\\\\central_claim_scorecard.csv\"}",
+        "id": 24,
         "status": "SUPPORTED"
       }
     ],
@@ -198,8 +249,8 @@
       {
         "category": "claim_margin_scorecard",
         "claim": "Conservative claim-margin scorecard gives interval lower bounds for learned JEPA failure and repair effects.",
-        "evidence": "{\"figure\": \"results\\\\figures\\\\fig21_claim_margin_scorecard.png\", \"learned_jepa_calibrated_repair_lower\": 1.3326902673506291, \"learned_jepa_robust_hallucination_margin\": true, \"learned_jepa_value_repair_lower\": 1.7305588574562623, \"num_families\": 6, \"num_robust_calibrated_or_mode_repair\": 5, \"num_robust_hallucination_margin\": 3, \"num_robust_real_drop\": 4, \"num_robust_score_gain\": 6, \"num_robust_value_or_mode_repair\": 6, \"table\": \"results\\\\tables\\\\claim_margin_scorecard.csv\", \"visual_jepa_robust_hallucination_margin\": true}",
-        "id": 20,
+        "evidence": "{\"figure\": \"results\\\\figures\\\\fig21_claim_margin_scorecard.png\", \"learned_jepa_calibrated_repair_lower\": 1.7250696919285051, \"learned_jepa_robust_hallucination_margin\": true, \"learned_jepa_safe_repair_lower\": 1.7250696919285051, \"learned_jepa_value_repair_lower\": 1.7305588574562623, \"num_families\": 6, \"num_robust_calibrated_or_mode_repair\": 6, \"num_robust_hallucination_margin\": 3, \"num_robust_real_drop\": 4, \"num_robust_score_gain\": 6, \"num_robust_value_or_mode_repair\": 6, \"table\": \"results\\\\tables\\\\claim_margin_scorecard.csv\", \"visual_jepa_robust_hallucination_margin\": true, \"visual_jepa_safe_repair_lower\": 1.607015324587574}",
+        "id": 25,
         "status": "SUPPORTED"
       }
     ],
@@ -217,7 +268,7 @@
         "category": "controlled_observability_ablation",
         "claim": "Controlled hidden-mode observability ablation shows latent-tail failure weakens when the score can use task-relevant mode information.",
         "evidence": "{\"hidden_blind_high_n_regret\": 1.6605573905510018, \"hidden_blind_real_change\": -0.6609945980130898, \"hidden_blind_score_gain\": 1.4697762438428301, \"mode_aware_high_n_regret\": 2.0674466368886257e-05, \"mode_aware_minus_hidden_blind_real\": 1.660536716084633, \"regret_reduction\": 1.660536716084633, \"supports_observability_mechanism\": true, \"tail_gap_improvement\": 1.3683980892501166}",
-        "id": 8,
+        "id": 12,
         "status": "SUPPORTED"
       }
     ],
@@ -225,8 +276,8 @@
       {
         "category": "deployment_gates",
         "claim": "Deployment-gate scorecard flags raw high-N latent planners and shows repair-induced gate improvements.",
-        "evidence": "{\"figure\": \"results\\\\figures\\\\fig13_deployment_gate_scorecard.png\", \"mean_value_minus_raw_high_n_real\": 1.2193446138432762, \"num_calibrated_gate_improvements\": 4, \"num_families\": 5, \"num_raw_block_or_collect\": 5, \"num_value_allow_or_stop\": 5, \"num_value_gate_improvements\": 5, \"table\": \"results\\\\tables\\\\deployment_gate_scorecard.csv\"}",
-        "id": 14,
+        "evidence": "{\"figure\": \"results\\\\figures\\\\fig13_deployment_gate_scorecard.png\", \"mean_value_minus_raw_high_n_real\": 1.2089471199667736, \"num_calibrated_gate_improvements\": 5, \"num_families\": 5, \"num_raw_block_or_collect\": 5, \"num_value_allow_or_stop\": 5, \"num_value_gate_improvements\": 5, \"table\": \"results\\\\tables\\\\deployment_gate_scorecard.csv\"}",
+        "id": 19,
         "status": "SUPPORTED"
       }
     ],
@@ -234,8 +285,17 @@
       {
         "category": "exact_law_validation",
         "claim": "Exact finite-pool Best-of-N curves agree with Monte Carlo checks across experiment families.",
-        "evidence": "{\"figure\": \"results\\\\figures\\\\fig11_exact_law_scorecard.png\", \"max_exact_vs_mc_real_mae\": 0.0066088047575072, \"max_exact_vs_mc_score_mae\": 0.0083879752205087, \"num_families\": 6, \"table\": \"results\\\\tables\\\\exact_law_scorecard.csv\", \"total_rows\": 245}",
-        "id": 12,
+        "evidence": "{\"figure\": \"results\\\\figures\\\\fig11_exact_law_scorecard.png\", \"max_exact_vs_mc_real_mae\": 0.0121658967191526, \"max_exact_vs_mc_score_mae\": 0.0231669561580086, \"num_families\": 6, \"table\": \"results\\\\tables\\\\exact_law_scorecard.csv\", \"total_rows\": 392}",
+        "id": 16,
+        "status": "SUPPORTED"
+      }
+    ],
+    "external_classic_control_benchmark": [
+      {
+        "category": "external_classic_control_benchmark",
+        "claim": "Guarded Gymnasium classic-control benchmarks show high-N lossy-proxy risk and selected-tail repair under actual environment rollout returns.",
+        "evidence": "{\"benchmark_guard_passed\": true, \"claim_boundary\": \"Classic-control Gymnasium only; no robotics, Fetch, Meta-World, or real-robot validation.\", \"classic_control_only\": true, \"dependency_available\": true, \"figure\": \"results\\\\figures\\\\fig30_gymnasium_benchmark_scorecard.png\", \"num_envs\": 2, \"num_envs_passing_guard\": 2, \"table\": \"results\\\\tables\\\\gymnasium_benchmark_scorecard.csv\"}",
+        "id": 17,
         "status": "SUPPORTED"
       }
     ],
@@ -252,7 +312,7 @@
         "category": "inference_scaling_scorecard",
         "claim": "Inference-scaling scorecard shows raw latent scores keep improving with more candidates after real-utility marginal value becomes negative or stop rules trigger in the toy artifacts.",
         "evidence": "{\"figure\": \"results\\\\figures\\\\fig18_inference_scaling_scorecard.png\", \"num_families\": 6, \"num_raw_any_negative_real_marginal\": 6, \"num_raw_positive_score_gain\": 6, \"num_raw_score_improves_all_steps\": 6, \"num_raw_score_up_utility_down\": 4, \"num_raw_stop_before_high_n\": 6, \"num_value_or_mode_high_n_repairs\": 6, \"table\": \"results\\\\tables\\\\inference_scaling_scorecard.csv\"}",
-        "id": 17,
+        "id": 22,
         "status": "SUPPORTED"
       }
     ],
@@ -260,8 +320,8 @@
       {
         "category": "interval_robustness",
         "claim": "Core failure and repair directions survive conservative confidence-interval checks.",
-        "evidence": "{\"figure\": \"results\\\\figures\\\\fig12_interval_scorecard.png\", \"num_families\": 5, \"num_interval_calibrated_repair\": 4, \"num_interval_large_regret\": 5, \"num_interval_score_up_utility_down\": 3, \"num_interval_value_repair\": 5, \"num_interval_weak_tail_rank\": 5, \"table\": \"results\\\\tables\\\\interval_scorecard.csv\"}",
-        "id": 13,
+        "evidence": "{\"figure\": \"results\\\\figures\\\\fig12_interval_scorecard.png\", \"num_families\": 6, \"num_interval_calibrated_repair\": 6, \"num_interval_large_regret\": 5, \"num_interval_score_up_utility_down\": 4, \"num_interval_value_repair\": 6, \"num_interval_weak_tail_rank\": 5, \"table\": \"results\\\\tables\\\\interval_scorecard.csv\"}",
+        "id": 18,
         "status": "SUPPORTED"
       }
     ],
@@ -276,7 +336,7 @@
       {
         "category": "learned_jepa_style_toy",
         "claim": "Learned JEPA-style experiment shows latent false positives, high-N degradation, exact-law agreement, and strong repair.",
-        "evidence": "{\"calibrated_minus_learned_high_n\": 1.4748326904145086, \"calibrated_repair_seed_count\": 3, \"learned_exact_vs_mc_mae\": 0.0028828111703194576, \"learned_high_n_regret\": 1.8263682643278918, \"learned_real_change\": -0.82680547178998, \"learned_score_gain\": 2.8207357711029672, \"learned_tail_rank\": -0.15297042857841062, \"loss_decreased_seed_count\": 3, \"max_val_loss_ratio\": 0.41226005454324627, \"random_minus_learned_high_n\": 0.8277237941830521, \"tail_budget_max_minus_ordinary_high_n\": 0.028159287686714496, \"tail_calibrated_minus_calibrated_high_n\": 0.028159287686714496, \"tail_calibrated_minus_learned_high_n\": 1.502991978101223, \"tail_calibrated_repair_seed_count\": 3, \"value_minus_learned_high_n\": 1.826347589861523}",
+        "evidence": "{\"calibrated_minus_learned_high_n\": 1.4633516932297728, \"calibrated_repair_seed_count\": 3, \"learned_exact_vs_mc_mae\": 0.0028828111703194576, \"learned_high_n_regret\": 1.8263682643278918, \"learned_real_change\": -0.82680547178998, \"learned_score_gain\": 2.8207357711029672, \"learned_tail_rank\": -0.15297042857841062, \"loss_decreased_seed_count\": 3, \"max_val_loss_ratio\": 0.41226005454324627, \"random_minus_learned_high_n\": 0.8277237941830521, \"safe_gap_closed\": 0.9968042809885118, \"safe_tail_calibrated_minus_learned_high_n\": 1.8205317045436007, \"safe_tail_calibrated_minus_tail_high_n\": 0.31293330468918257, \"tail_budget_max_minus_ordinary_high_n\": 0.04424670662464525, \"tail_calibrated_minus_calibrated_high_n\": 0.04424670662464525, \"tail_calibrated_minus_learned_high_n\": 1.507598399854418, \"tail_calibrated_repair_seed_count\": 3, \"value_minus_learned_high_n\": 1.826347589861523}",
         "id": 5,
         "status": "SUPPORTED"
       }
@@ -286,6 +346,15 @@
         "category": "multimodal_latent_futures",
         "claim": "Multimodal latent futures expose high-N risk from collapsed or optimistic latent modes.",
         "evidence": "{\"all_seed_risk_records\": true, \"collapsed_high_n_drop_from_peak\": 0.03978915877038969, \"collapsed_score_gain\": 2.7492991786293404, \"collapsed_tail_rank\": -0.2038728167250352, \"mode_preserving_gap_high_n\": 0.49011115183404474}",
+        "id": 11,
+        "status": "SUPPORTED"
+      }
+    ],
+    "nonlinear_visual_jepa_style_toy": [
+      {
+        "category": "nonlinear_visual_jepa_style_toy",
+        "claim": "A nonlinear visual JEPA-style toy artifact with a one-hidden-layer learned encoder reproduces score-up/utility-down failure and selected-tail repair.",
+        "evidence": "{\"artifact_present\": true, \"figure\": \"results\\\\figures\\\\fig31_nonlinear_visual_scorecard.png\", \"no_raw_reconstruction_objective\": true, \"nonlinear_encoder\": true, \"nonlinear_visual_guard_passed\": true, \"num_rows\": 1, \"summary_present\": true, \"table\": \"results\\\\tables\\\\nonlinear_visual_scorecard.csv\"}",
         "id": 7,
         "status": "SUPPORTED"
       }
@@ -294,25 +363,17 @@
       {
         "category": "not_wam_clone",
         "claim": "Repository centers latent encoders, learned JEPA-style prediction, rank distortion, repair, and explicit not-WAM-clone checks.",
-        "evidence": "{\"artifact_integrity_exists\": true, \"central_claim_scorecard_exists\": true, \"claim_margin_scorecard_exists\": true, \"deployment_gate_scorecard_exists\": true, \"differentiation_doc_exists\": true, \"exact_law_scorecard_exists\": true, \"forbidden_hits\": [], \"inference_scaling_scorecard_exists\": true, \"interval_scorecard_exists\": true, \"jepa_checklist_exists\": true, \"latent_score_not_real_utility_only\": true, \"latent_scorer_comparison_artifact_exists\": true, \"learned_encoder_and_predictor_exist\": true, \"learned_jepa_artifact_exists\": true, \"observability_ablation_exists\": true, \"overselection_scorecard_exists\": true, \"paper_scorecard_exists\": true, \"rank_preservation_scorecard_exists\": true, \"repair_artifact_exists\": true, \"tail_false_positive_scorecard_exists\": true, \"tail_rank_artifact_exists\": true, \"target_future_embedding_exists\": true, \"visual_jepa_artifact_exists\": true}",
-        "id": 22,
+        "evidence": "{\"artifact_integrity_exists\": true, \"central_claim_scorecard_exists\": true, \"claim_margin_scorecard_exists\": true, \"deployment_gate_scorecard_exists\": true, \"differentiation_doc_exists\": true, \"exact_law_scorecard_exists\": true, \"fix_effectiveness_scorecard_exists\": true, \"forbidden_hits\": [], \"gymnasium_classic_control_scorecard_exists\": true, \"inference_scaling_scorecard_exists\": true, \"interval_scorecard_exists\": true, \"jepa_checklist_exists\": true, \"latent_score_not_real_utility_only\": true, \"latent_scorer_comparison_artifact_exists\": true, \"learned_encoder_and_predictor_exist\": true, \"learned_jepa_artifact_exists\": true, \"observability_ablation_exists\": true, \"oracle_gap_closure_scorecard_exists\": true, \"overselection_scorecard_exists\": true, \"paper_scorecard_exists\": true, \"pilot_robustness_scorecard_exists\": true, \"rank_preservation_scorecard_exists\": true, \"repair_ablation_scorecard_exists\": true, \"repair_artifact_exists\": true, \"safe_realism_scorecard_exists\": true, \"tail_false_positive_scorecard_exists\": true, \"tail_rank_artifact_exists\": true, \"target_future_embedding_exists\": true, \"visual_jepa_artifact_exists\": true, \"visual_nonlinear_jepa_artifact_exists\": true}",
+        "id": 28,
         "status": "SUPPORTED"
-      }
-    ],
-    "optional_benchmark_claims": [
-      {
-        "category": "optional_benchmark_claims",
-        "claim": "Gymnasium, Fetch, Meta-World, or robotics benchmark validation.",
-        "evidence": "No guarded benchmark artifact is implemented in v1/v2 core.",
-        "status": "UNSUPPORTED"
       }
     ],
     "overselection_scorecard": [
       {
         "category": "overselection_scorecard",
         "claim": "Over-selection scorecard shows real utility often peaks before high N while latent score continues improving, exposing a concrete stopping target in the toy artifacts.",
-        "evidence": "{\"figure\": \"results\\\\figures\\\\fig19_overselection_scorecard.png\", \"num_families\": 6, \"num_raw_overselection_loss_gt_0_03\": 5, \"num_raw_real_peak_before_high_n\": 5, \"num_raw_score_keeps_improving_after_peak\": 5, \"num_raw_severe_overselection_loss\": 4, \"num_raw_stop_before_high_n\": 6, \"num_value_or_mode_high_n_repairs\": 6, \"table\": \"results\\\\tables\\\\overselection_scorecard.csv\"}",
-        "id": 18,
+        "evidence": "{\"figure\": \"results\\\\figures\\\\fig19_overselection_scorecard.png\", \"num_families\": 6, \"num_raw_overselection_loss_gt_0_03\": 5, \"num_raw_real_peak_before_high_n\": 6, \"num_raw_score_keeps_improving_after_peak\": 6, \"num_raw_severe_overselection_loss\": 4, \"num_raw_stop_before_high_n\": 6, \"num_value_or_mode_high_n_repairs\": 6, \"table\": \"results\\\\tables\\\\overselection_scorecard.csv\"}",
+        "id": 23,
         "status": "SUPPORTED"
       }
     ],
@@ -321,7 +382,16 @@
         "category": "paper_scorecard",
         "claim": "Cross-family scorecard summarizes core latent-tail failure and repair effect sizes.",
         "evidence": "{\"figure\": \"results\\\\figures\\\\fig10_paper_scorecard.png\", \"num_calibrated_repairs_tail\": 5, \"num_families\": 5, \"num_large_high_n_regret\": 5, \"num_score_up_utility_down\": 3, \"num_value_repairs_tail\": 5, \"num_weak_or_negative_tail_rank\": 5, \"table\": \"results\\\\tables\\\\paper_scorecard.csv\"}",
-        "id": 11,
+        "id": 15,
+        "status": "SUPPORTED"
+      }
+    ],
+    "pilot_budget_robustness": [
+      {
+        "category": "pilot_budget_robustness",
+        "claim": "Learned and visual JEPA-style pilot-budget artifacts cover ordinary, tail-aware, no-value safe, and value-channel safe repairs, including the canonical learned budget grid.",
+        "evidence": "{\"figure\": \"results\\\\figures\\\\fig33_pilot_robustness_scorecard.png\", \"learned_budget_states\": [1, 2, 4, 6, 8, 12], \"learned_canonical_budgets_present\": true, \"pilot_robustness_guard_passed\": true, \"table\": \"results\\\\tables\\\\pilot_robustness_scorecard.csv\", \"visual_budget_rows_present\": true, \"visual_budget_states\": [1, 2, 4, 6, 8, 12]}",
+        "id": 10,
         "status": "SUPPORTED"
       }
     ],
@@ -329,8 +399,8 @@
       {
         "category": "rank_preservation_scorecard",
         "claim": "Rank-preservation scorecard shows raw high-N latent planners violate selected-tail rank/quality diagnostics and repaired scorers reduce selected-tail risk in the toy artifacts.",
-        "evidence": "{\"figure\": \"results\\\\figures\\\\fig17_rank_preservation_scorecard.png\", \"num_calibrated_or_mode_tail_repairs\": 5, \"num_families\": 6, \"num_raw_rank_preservation_violations\": 6, \"num_raw_tail_quality_bad\": 4, \"num_value_or_mode_tail_repairs\": 6, \"num_value_or_mode_tail_safe\": 6, \"table\": \"results\\\\tables\\\\rank_preservation_scorecard.csv\"}",
-        "id": 16,
+        "evidence": "{\"figure\": \"results\\\\figures\\\\fig17_rank_preservation_scorecard.png\", \"num_calibrated_or_mode_tail_repairs\": 6, \"num_families\": 6, \"num_raw_rank_preservation_violations\": 6, \"num_raw_tail_quality_bad\": 4, \"num_value_or_mode_tail_repairs\": 6, \"num_value_or_mode_tail_safe\": 6, \"table\": \"results\\\\tables\\\\rank_preservation_scorecard.csv\"}",
+        "id": 21,
         "status": "SUPPORTED"
       }
     ],
@@ -338,15 +408,31 @@
       {
         "category": "repair_and_calibration",
         "claim": "Representation-space comparison separates random, oracle, baseline, latent, calibrated, and value-shaped scorers.",
-        "evidence": "{\"calibrated_minus_random_high_n\": 0.5491306090939323, \"jepa_high_n_regret\": 0.38515125902832376, \"oracle_minus_random_high_n\": 0.9007978304423611, \"value_high_n_regret\": 2.0674466368886257e-05, \"value_minus_jepa_high_n\": 0.3851305845619549}",
-        "id": 9,
+        "evidence": "{\"calibrated_minus_random_high_n\": 0.5168296313836864, \"jepa_high_n_regret\": 0.333144843357132, \"oracle_minus_random_high_n\": 0.8183698770328551, \"value_high_n_regret\": 1.7281776900635037e-06, \"value_minus_jepa_high_n\": 0.33314311517944195}",
+        "id": 13,
         "status": "SUPPORTED"
       },
       {
         "category": "repair_and_calibration",
-        "claim": "Repair/deployment summary shows raw high-N risk gates can be improved by value-shaped or calibrated scoring.",
-        "evidence": "num_gate_repairs_value_shaped=5; table=results\\tables\\repair_deployment_summary.csv",
-        "id": 10,
+        "claim": "Repair/deployment summary shows raw high-N risk gates can be improved by safe or value-shaped scoring.",
+        "evidence": "num_gate_repairs_safe_scorer=5; num_gate_repairs_value_shaped=5; table=results\\tables\\repair_deployment_summary.csv",
+        "id": 14,
+        "status": "SUPPORTED"
+      }
+    ],
+    "safe_tail_repair": [
+      {
+        "category": "safe_tail_repair",
+        "claim": "Risk-sensitive selected-tail calibration nearly closes the learned/visual oracle gap and reduces selected-tail false positives in controlled toy settings.",
+        "evidence": "{\"fix_num_families\": 5, \"fix_num_safe_gate_improvements\": 5, \"fix_num_safe_improves_raw\": 5, \"learned_jepa_conservative_safe_gap_closed_lower\": 0.9445355165341394, \"learned_jepa_safe_beats_tail\": true, \"learned_jepa_safe_gap_closed\": 0.9968042809885118, \"learned_jepa_safe_repair_lower\": 1.7250696919285051, \"learned_visual_positive_conservative_lower\": true, \"num_core_bottom_quartile_reduction_50\": 3, \"visual_jepa_conservative_safe_gap_closed_lower\": 0.9264325419275142, \"visual_jepa_safe_beats_tail\": true, \"visual_jepa_safe_gap_closed\": 0.9900597672604823, \"visual_jepa_safe_repair_lower\": 1.607015324587574}",
+        "id": 8,
+        "status": "SUPPORTED"
+      },
+      {
+        "category": "safe_tail_repair",
+        "claim": "The no-value safe scorer improves raw high-N utility in learned and visual artifacts without using eval utilities or the value-shaped feature channel.",
+        "evidence": "{\"figure\": \"results\\\\figures\\\\fig32_safe_realism_scorecard.png\", \"learned_visual_no_value_improves_raw\": true, \"learned_visual_positive_no_value_lower\": true, \"num_families\": 2, \"safe_realism_guard_passed\": true, \"table\": \"results\\\\tables\\\\safe_realism_scorecard.csv\"}",
+        "id": 9,
         "status": "SUPPORTED"
       }
     ],
@@ -355,7 +441,7 @@
         "category": "tail_false_positive_scorecard",
         "claim": "Selected-tail false-positive scorecard shows high latent-score tails contain bottom-quartile real-utility candidates in the strongest failure families and repairs reduce that tail mass.",
         "evidence": "{\"figure\": \"results\\\\figures\\\\fig16_tail_false_positive_scorecard.png\", \"num_calibrated_or_mode_reduces_bottom_quartile\": 4, \"num_families\": 6, \"num_raw_bottom_quartile_enriched\": 4, \"num_raw_tail_quantile_below_half\": 4, \"num_value_or_mode_reduces_bottom_quartile\": 4, \"table\": \"results\\\\tables\\\\tail_false_positive_scorecard.csv\"}",
-        "id": 15,
+        "id": 20,
         "status": "SUPPORTED"
       }
     ],
@@ -375,6 +461,14 @@
         "status": "SUPPORTED"
       }
     ],
+    "unsupported_future_benchmark_claims": [
+      {
+        "category": "unsupported_future_benchmark_claims",
+        "claim": "Fetch, Meta-World, robotics benchmark validation, or broad benchmark generalization.",
+        "evidence": "Only guarded Gymnasium classic-control artifacts are audited; heavier robotics-style benchmark claims remain non-claims.",
+        "status": "UNSUPPORTED"
+      }
+    ],
     "unsupported_future_robotics_claims": [
       {
         "category": "unsupported_future_robotics_claims",
@@ -387,7 +481,7 @@
       {
         "category": "visual_jepa_style_toy",
         "claim": "Visual-observation JEPA-style toy reproduces latent tail hallucination and selected-tail repair.",
-        "evidence": "{\"calibrated_minus_visual_high_n\": 1.3915779559285268, \"calibrated_repair_seed_count\": 3, \"loss_decreased_seed_count\": 3, \"max_val_loss_ratio\": 0.33732485827682995, \"tail_calibrated_minus_visual_high_n\": 1.383486132674201, \"tail_calibrated_repair_seed_count\": 3, \"value_minus_visual_high_n\": 1.7345970268742263, \"visual_high_n_regret\": 1.73462745732577, \"visual_observations\": true, \"visual_real_change\": -0.7377067472583555, \"visual_score_gain\": 2.12549295564338, \"visual_tail_rank\": -0.09350807886682326}",
+        "evidence": "{\"calibrated_minus_visual_high_n\": 1.3878450788544323, \"calibrated_repair_seed_count\": 3, \"loss_decreased_seed_count\": 3, \"max_val_loss_ratio\": 0.33732485827682995, \"safe_gap_closed\": 0.9900597672604823, \"safe_tail_calibrated_minus_tail_high_n\": 0.2910607955843362, \"safe_tail_calibrated_minus_visual_high_n\": 1.7173848566835943, \"tail_calibrated_minus_visual_high_n\": 1.426324061099258, \"tail_calibrated_repair_seed_count\": 3, \"value_minus_visual_high_n\": 1.7345970268742263, \"visual_high_n_regret\": 1.73462745732577, \"visual_observations\": true, \"visual_real_change\": -0.7377067472583555, \"visual_score_gain\": 2.12549295564338, \"visual_tail_rank\": -0.09350807886682326}",
         "id": 6,
         "status": "SUPPORTED"
       }
@@ -400,7 +494,9 @@
     "deployment_gate_scorecard_exists": true,
     "differentiation_doc_exists": true,
     "exact_law_scorecard_exists": true,
+    "fix_effectiveness_scorecard_exists": true,
     "forbidden_hits": [],
+    "gymnasium_classic_control_scorecard_exists": true,
     "inference_scaling_scorecard_exists": true,
     "interval_scorecard_exists": true,
     "jepa_checklist_exists": true,
@@ -409,17 +505,22 @@
     "learned_encoder_and_predictor_exist": true,
     "learned_jepa_artifact_exists": true,
     "observability_ablation_exists": true,
+    "oracle_gap_closure_scorecard_exists": true,
     "overselection_scorecard_exists": true,
     "paper_scorecard_exists": true,
+    "pilot_robustness_scorecard_exists": true,
     "rank_preservation_scorecard_exists": true,
+    "repair_ablation_scorecard_exists": true,
     "repair_artifact_exists": true,
+    "safe_realism_scorecard_exists": true,
     "tail_false_positive_scorecard_exists": true,
     "tail_rank_artifact_exists": true,
     "target_future_embedding_exists": true,
-    "visual_jepa_artifact_exists": true
+    "visual_jepa_artifact_exists": true,
+    "visual_nonlinear_jepa_artifact_exists": true
   },
   "num_boundary_unsupported": 2,
   "num_partial": 0,
-  "num_supported": 22,
+  "num_supported": 28,
   "num_unsupported": 0
 }
