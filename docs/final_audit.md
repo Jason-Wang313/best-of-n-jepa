@@ -1,6 +1,6 @@
 # Final Audit
 
-Project: "When More Latent Imagination Hurts: Best-of-N Inference Laws for JEPA-Style World-Model Planning"
+Project: "Representation Shadows in JEPA-Style Latent Planning: When More Latent Imagination Hurts"
 
 Date: 2026-06-09
 
@@ -29,7 +29,7 @@ The new benchmark claim is narrow: Gymnasium classic-control only. Fetch, Meta-W
 | `python experiments/acceptance_criteria_scorecard.py` | PASS | 29.3 s final checked standalone run | Paper-strengthening acceptance criteria report 15 checks, 15 passes, and 0 failures. |
 | `python experiments/artifact_integrity.py` | PASS | 34.1 s final checked standalone run | Artifact integrity reports 173 checks, 173 passes, and 0 failures, including the optional acceptance scorecard artifacts. |
 | `python scripts/claim_audit.py --fail-on-error` | PASS | 10.9 s final checked standalone run | Strict claim audit reports 28 supported promotable claims, 0 partial, 0 unsupported, and forbidden overclaim hits `[]`. |
-| `python scripts/build_paper.py` | PASS | 114.5 s final checked run | LaTeX compiled with resolved citations/references, embedded the selected paper figures, wrote build intermediates under `build/paper/`, and exported only `best-of-n-jepa.pdf` to `C:\Users\wangz\Downloads`. |
+| `python scripts/build_paper.py` | PASS | 114.5 s final checked run | LaTeX compiled with resolved citations/references, embedded the selected paper figures, wrote build intermediates under `build/paper/`, and exported the anonymous submission PDF to `C:\Users\wangz\Downloads`. |
 
 The `bash scripts/run_all.sh` wrapper is pytest plus `scripts/run_all_profile.py`. For the final canonical verification, the two underlying steps were run directly and passed; a later duplicate wrapper run was intentionally stopped after pytest to avoid repeating the already-passed 37.5-minute profile.
 
@@ -227,7 +227,7 @@ Key audit numbers:
 - Exact-law prediction error mean absolute value: 0.0029.
 - Deployment gate for raw learned latent scorer: `block_high_n`.
 
-Interpretation: the raw learned latent score gets better under Best-of-N, but selected real utility gets worse. This supports the central toy-level claim that high-N latent selection can amplify latent-real rank distortion.
+Interpretation: the raw learned latent score gets better as the candidate budget grows, but selected real utility gets worse. This supports the central toy-level claim that high-N latent selection can amplify latent-real rank distortion.
 
 ## Strongest Repair Artifact
 
@@ -462,7 +462,7 @@ Artifacts:
 - `results/tables/exact_law_scorecard.csv`
 - Figure: `results/figures/fig11_exact_law_scorecard.png`
 
-The exact-law scorecard is generated from aggregate CSV artifacts and checks Monte Carlo estimates against the exact finite-pool Best-of-N law.
+The exact-law scorecard is generated from aggregate CSV artifacts and checks Monte Carlo estimates against the exact finite-pool top-score law.
 
 Exact-law summary:
 
@@ -690,7 +690,7 @@ The learned component is still small and toy-level, but it satisfies the reposit
 
 Reused math:
 
-- The exact finite tie-aware Best-of-N selection law is reused as a general mathematical law for fixed score-utility candidate pools.
+- The exact finite tie-aware top-score selection law is support machinery for fixed score-utility candidate pools.
 
 New scientific object:
 

@@ -6,9 +6,9 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from latent_best_of_n.diagnostics import top_tail_mask
-from latent_best_of_n.encoders import CONTROLLED_ENCODERS
-from latent_best_of_n.envs import LatentPointEnv, ToyState
+from latent_jepa_shadow_audit.diagnostics import top_tail_mask
+from latent_jepa_shadow_audit.encoders import CONTROLLED_ENCODERS
+from latent_jepa_shadow_audit.envs import LatentPointEnv, ToyState
 
 
 def _state_mode(state: ToyState | np.ndarray) -> int:

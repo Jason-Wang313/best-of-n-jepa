@@ -4,7 +4,7 @@ Date: 2026-06-07
 
 ## 1. Command Results
 
-All required v0 commands passed from `C:/Users/wangz/latent-best-of-n-jepa`.
+All required v0 commands passed from the repository root.
 
 | Command | Status | Runtime | Notes |
 | --- | --- | ---: | --- |
@@ -47,7 +47,7 @@ Smoke artifacts are also present under `results/smoke/` with the same artifact f
 
 | ID | Status | Claim |
 | ---: | --- | --- |
-| 1 | SUPPORTED | Exact finite tie-aware Best-of-N law is implemented and documented for latent scores. |
+| 1 | SUPPORTED | Exact finite tie-aware top-score law is implemented and documented for latent scores. |
 | 2 | SUPPORTED | Controlled latent-planning toy shows latent score can improve while real utility saturates or worsens. |
 | 3 | SUPPORTED | Value-shaped or calibrated latent scoring repairs high-N selection in at least one artifact. |
 | 4 | SUPPORTED | At least one experiment satisfies the JEPA-style validity checklist. |
@@ -112,11 +112,11 @@ Source: `docs/differentiation_from_wam.md` and `results/claims_status.md`.
 
 | Check | v0 status |
 | --- | --- |
-| What theorem is reused? | The general finite tie-aware Best-of-N selection law over fixed `(S, R)` candidate pools. |
+| What theorem is reused? | The general finite tie-aware top-score selection law over fixed `(S, R)` candidate pools. |
 | What scientific object is new? | Learned or controlled latent representations, action-conditioned latent predictors, latent energy/compatibility scores, and latent-real rank distortion in the selected upper tail. |
 | Learned JEPA-style artifact exists? | YES. `learned_jepa_summary.json` reports learned encoder, action-conditioned predictor, future target embedding, latent scoring, and no raw reconstruction objective. |
 | Explicit not-WAM-clone audit exists? | YES. `results/claims_status.md` has a `Not WAM Clone` section with all checks true and no forbidden hits. |
-| What experiment is unnatural in the old WAM framing? | The learned JEPA-style shortcut task embedding experiment: the failure is not imagined-vs-real rollout dynamics mismatch, but latent representation/goal-embedding rank distortion where latent compatibility improves under Best-of-N while true utility worsens. |
+| What experiment is unnatural in the old WAM framing? | The learned JEPA-style shortcut task embedding experiment: the failure is not imagined-vs-real rollout dynamics mismatch, but latent representation/goal-embedding rank distortion where latent compatibility improves under top-score while true utility worsens. |
 
 Verdict: v0 is structurally not just WAM with renamed variables. It has at least one learned JEPA-style experiment and several controlled latent-planning toy experiments. The project is still scientifically early because all evidence is CPU toy evidence.
 

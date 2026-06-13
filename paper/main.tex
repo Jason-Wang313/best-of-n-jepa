@@ -14,7 +14,7 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\R}{\mathbb{R}}
 
-\title{When More Latent Imagination Hurts:\\ Best-of-$N$ Inference Laws for JEPA-Style World-Model Planning}
+\title{Representation Shadows in JEPA-Style Latent Planning:\\ When More Latent Imagination Hurts}
 
 % Kept anonymous for initial double-blind review. Do not uncomment \iclrfinalcopy.
 \author{Anonymous authors\\Paper under double-blind review}
@@ -23,28 +23,28 @@
 \maketitle
 
 \begin{abstract}
-JEPA-style world models make planning cheaper by predicting and scoring in latent representation space rather than reconstructing pixels or full states. This efficiency creates a selection problem: test-time Best-of-$N$ planning chooses the candidate that looks best under a latent compatibility, energy, distance, or value score, while deployment utility is measured in the real environment. For a fixed latent candidate generator and scorer, we show that the expected real utility of Best-of-$N$ selection is exactly determined by the finite joint distribution of latent score and real utility. High $N$ concentrates selection pressure in the upper latent-score tail, where average predictive loss or global score correlation can miss severe rank distortion. We define latent tail hallucination as the regime where selected latent compatibility improves with $N$ while selected real utility saturates or drops. Controlled, low-dimensional learned, flattened-visual, nonlinear-visual, and guarded Gymnasium classic-control experiments show this failure. Pilot-label selected-tail calibration with bootstrap uncertainty and false-positive penalties improves the learned and visual artifacts even without a value-shaped channel; adding controlled value-shaped task information nearly closes the toy oracle gaps. We do not claim real-robot validation, Fetch or Meta-World validation, or a universal JEPA training recipe.
+JEPA-style world models make planning cheaper by predicting and scoring in latent representation space rather than reconstructing pixels or full states. This efficiency creates a representation-shadow problem: a test-time planner can select the candidate with the highest latent compatibility, energy-derived score, distance score, or value proxy while deployment utility is measured in the real environment. For any fixed latent candidate generator and scorer, we compute the expected real utility of top-score selection exactly from the finite joint distribution of latent score and real utility. Larger candidate budgets concentrate selection pressure in the upper latent-score tail, where average predictive loss or global score correlation can miss severe rank distortion. We define latent tail hallucination as the regime where selected latent compatibility improves with the candidate budget while selected real utility saturates or drops. Controlled, low-dimensional learned, flattened-visual, nonlinear-visual, and guarded Gymnasium classic-control experiments show this failure. Pilot-label selected-tail calibration with bootstrap uncertainty and false-positive penalties improves the learned and visual artifacts even without a value-shaped channel; adding controlled value-shaped task information nearly closes the toy oracle gaps. We do not claim real-robot validation, Fetch or Meta-World validation, or a universal JEPA training recipe.
 \end{abstract}
 
 \section{Introduction}
 
 Latent world models promise cheap planning by predicting future representations rather than reconstructing pixels or full physical states. JEPA-style objectives are especially attractive in this regime: an encoder maps observations to latent states, a predictor maps latent state and candidate actions to future embeddings, and a planner scores candidate futures by latent compatibility with a goal or task embedding \citep{lecun2022path,assran2023self}. This paper studies a narrow but important failure mode in that pipeline: planning is not only prediction, it is selection.
 
-If a planner samples many candidate futures and executes the one with maximum latent score, test-time compute changes the selected distribution. High $N$ concentrates decisions in the upper latent-score tail. If that tail does not preserve real-utility ranking, more latent imagination can make the selected future look better in representation space while becoming worse in the task. This is not a theorem about JEPA training failure. It is a finite-pool selection law applied to a fixed latent planning stack, together with diagnostics and artifact-backed examples showing when the selected tail breaks.
+If a planner samples many candidate futures and executes the one with maximum latent score, test-time compute changes the selected distribution. Large candidate budgets concentrate decisions in the upper latent-score tail. If that tail does not preserve real-utility ranking, more latent imagination can chase a representation shadow: the selected future looks better in latent space while becoming worse in the task. This is not a theorem about JEPA training failure. It is a finite-pool selection law applied to a fixed latent planning stack, together with diagnostics and artifact-backed examples showing when the selected tail breaks.
 
 The central claim is intentionally scoped:
 
 \begin{quote}
-Best-of-$N$ latent planning can amplify representation-space rank errors: as $N$ grows, the best-looking JEPA latent future can become worse or no better in real utility, while risk-sensitive selected-tail calibration and value-shaped scoring can repair the selected tail in the controlled toy settings audited here.
+JEPA-style latent planners can chase representation shadows: as the candidate budget $N$ grows, the top-scored latent future can become worse or no better in real utility, while risk-sensitive selected-tail calibration and value-shaped scoring can repair the selected tail in the controlled toy settings audited here.
 \end{quote}
 
 The evidence is correspondingly conservative. The repository contains CPU toy systems, learned JEPA-style toys, flattened and nonlinear synthetic visual observations, and a guarded Gymnasium classic-control benchmark using actual rollout returns. It does not contain robot deployment evidence, Fetch or Meta-World validation, or a general representation-learning recipe. The contribution is a mechanism paper: it identifies the exact selection pressure, supplies diagnostics for the high-score tail, and shows that repairs must change the ordering of candidates that high $N$ is likely to select.
 
-\section{Exact Selection Law}
+\section{Latent Candidate Selection Law}
 
-Each experiment fixes an observation distribution, candidate generator, encoder $\phi$, target future embedding map $\phi_{\mathrm{target}}$, action-conditioned predictor $P$, latent score $S$, and true utility $R$. Best-of-$N$ samples $N$ candidates and selects one with maximum score. Energy-based planning is included by the convention $S=-E$.
+Each experiment fixes an observation distribution, candidate generator, encoder $\phi$, target future embedding map $\phi_{\mathrm{target}}$, action-conditioned predictor $P$, latent score $S$, and true utility $R$. The planner samples $N$ candidates and selects one with maximum score. Energy-based planning is included by the convention $S=-E$.
 
-\begin{proposition}[Finite tie-aware Best-of-$N$ law]
+\begin{proposition}[Finite tie-aware top-score law]
 Fix a finite candidate pool of size $m$ with score-utility pairs $(S_i,R_i)$. Sample candidates independently with replacement and select the candidate with maximum score; if the maximum score is tied, break ties uniformly among the tied top-score samples. Sort candidates by ascending score and group exact score ties. For tie group $g$, let $\bar R_g$ be its mean utility and let $a_g,b_g$ be the first and last one-indexed score ranks in the group. Then
 \begin{equation}
 \E[R_{\mathrm{sel}}(N)]
@@ -61,7 +61,7 @@ Fix a finite candidate pool of size $m$ with score-utility pairs $(S_i,R_i)$. Sa
 Group $g$ wins exactly when all $N$ samples have score rank at most $b_g$ and at least one sample has score rank at least $a_g$. The probability of that event is the bracketed mass in Equation~\ref{eq:law}. Conditional on a tied winning group, uniform tie breaking gives mean utility $\bar R_g$. Summing over disjoint score groups gives the result.
 \end{proof}
 
-The same formula covers binary success and real-valued utility. It also makes the tail-pressure corollary explicit. For any upper score tail containing fraction $q$ of the finite pool, the probability that Best-of-$N$ samples at least one tail candidate is $1-(1-q)^N$. Thus high $N$ asks a sharper question than ``is the latent predictor good on average?'' It asks whether real utility is correctly ranked in the part of latent space that selection will over-sample.
+The same formula covers binary success and real-valued utility. It also makes the tail-pressure corollary explicit. For any upper score tail containing fraction $q$ of the finite pool, the probability that a size-$N$ candidate set contains at least one tail candidate is $1-(1-q)^N$. Thus high $N$ asks a sharper question than ``is the latent predictor good on average?'' It asks whether real utility is correctly ranked in the part of latent space that selection will over-sample.
 
 \section{Diagnostics}
 
@@ -106,7 +106,7 @@ Table~\ref{tab:core} summarizes the main pattern. The learned JEPA-style artifac
 \centering
 \includegraphics[width=\linewidth]{results/figures/fig2_learned_jepa_repair_comparison.png}
 \end{minipage}
-\caption{Learned JEPA-style toy. Left: Best-of-$N$ improves raw latent compatibility while reducing selected real utility. Right: pilot calibration, risk-sensitive selected-tail scoring, value-shaped scoring, and oracle scoring separate the raw failure from repair and diagnostic upper bounds.}
+\caption{Learned JEPA-style toy. Left: increasing the candidate budget improves raw latent compatibility while reducing selected real utility. Right: pilot calibration, risk-sensitive selected-tail scoring, value-shaped scoring, and oracle scoring separate the raw failure from repair and diagnostic upper bounds.}
 \label{fig:learned}
 \end{figure}
 
@@ -188,13 +188,13 @@ The repair scorecards support that interpretation. The full safe scorer improves
 
 \section{Related Work}
 
-JEPA and related self-supervised representation methods motivate latent predictive planning by avoiding pixel reconstruction as the central objective \citep{lecun2022path,assran2023self}. Latent world models and model-based reinforcement learning have long used compact dynamics models for planning or policy learning \citep{ha2018world,chua2018pets,hafner2019planet,hafner2020dream,sutton2018reinforcement}. This paper does not introduce a new world-model architecture. It audits what Best-of-$N$ selection does to a fixed latent score.
+JEPA and related self-supervised representation methods motivate latent predictive planning by avoiding pixel reconstruction as the central objective \citep{lecun2022path,assran2023self}. Latent world models and model-based reinforcement learning have long used compact dynamics models for planning or policy learning \citep{ha2018world,chua2018pets,hafner2019planet,hafner2020dream,sutton2018reinforcement}. This paper does not introduce a new world-model architecture. It audits what candidate-budget scaling does to a fixed latent score.
 
-Best-of-$N$ and verifier-style reranking are useful when the scorer is aligned with task utility \citep{stiennon2020learning,cobbe2021training,nakano2021webgpt}. The selection law here is a finite-pool version of that intuition: increasing $N$ amplifies whatever ordering the score induces in its upper tail. Calibration and uncertainty estimation are relevant because high-$N$ selection can exploit score errors and epistemic holes \citep{guo2017calibration,lakshminarayanan2017simple,efron1994introduction}. The experiments show that average calibration is not enough by itself; selected-tail ranking is the operative object.
+Verifier-style reranking and inference-time candidate selection are useful when the scorer is aligned with task utility \citep{stiennon2020learning,cobbe2021training,nakano2021webgpt}. The selection law here is a finite-pool version of that intuition: increasing $N$ amplifies whatever ordering the score induces in its upper tail. Calibration and uncertainty estimation are relevant because high-$N$ selection can exploit score errors and epistemic holes \citep{guo2017calibration,lakshminarayanan2017simple,efron1994introduction}. The experiments show that average calibration is not enough by itself; selected-tail ranking is the operative object.
 
 \section{Limitations}
 
-The theorem audits a fixed candidate generator, representation, predictor, and scorer. It does not show that any JEPA objective learns a good representation by default, and it does not prove that more candidates usually hurt. If the upper score tail is aligned with real utility, Best-of-$N$ can help.
+The theorem audits a fixed candidate generator, representation, predictor, and scorer. It does not show that any JEPA objective learns a good representation by default, and it does not prove that more candidates usually hurt. If the upper score tail is aligned with real utility, candidate-budget scaling can help.
 
 Most experiments are CPU toy systems designed to isolate representation-space rank distortion. The guarded external benchmark is limited to Gymnasium classic control. These artifacts are not real-robot evidence, Fetch or Meta-World evidence, broad robot generalization evidence, or a universal training recipe.
 
@@ -204,7 +204,7 @@ Calibration uses pilot real-utility labels. The no-value safe scorer removes the
 
 \section{Conclusion}
 
-Best-of-$N$ latent planning is a selection procedure. Its real utility is controlled by the joint distribution of latent score and true utility in the selected tail, not only by prediction loss or average score correlation. The finite tie-aware law makes that dependence exact for fixed candidate pools. Across controlled toys, learned JEPA-style artifacts, nonlinear visual observations, and guarded classic control, the generated artifacts show that more latent candidates can improve the selected latent score while harming or failing to improve real utility. The same artifacts also show a sober repair path: selected-tail pilot calibration, uncertainty penalties, false-positive penalties, and task-aware representation signals help only when they change the ordering of candidates that high $N$ will actually select.
+JEPA-style latent planning is a selection procedure. Its real utility is controlled by the joint distribution of latent score and true utility in the selected tail, not only by prediction loss or average score correlation. The finite tie-aware law makes that dependence exact for fixed candidate pools. Across controlled toys, learned JEPA-style artifacts, nonlinear visual observations, and guarded classic control, the generated artifacts show that more latent candidates can improve the selected latent score while harming or failing to improve real utility. The same artifacts also show a sober repair path: selected-tail pilot calibration, uncertainty penalties, false-positive penalties, and task-aware representation signals help only when they change the ordering of candidates that high $N$ will actually select.
 
 \section*{Ethics Statement}
 

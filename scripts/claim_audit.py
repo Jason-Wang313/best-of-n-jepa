@@ -9,7 +9,7 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = Path(os.environ.get("LATENT_BON_RESULTS_DIR", ROOT / "results")).expanduser()
+RESULTS = Path(os.environ.get("LATENT_JEPA_SHADOW_RESULTS_DIR", ROOT / "results")).expanduser()
 if not RESULTS.is_absolute():
     RESULTS = ROOT / RESULTS
 
@@ -162,15 +162,15 @@ def main() -> None:
     add(
         claims,
         "theorem",
-        "Exact finite tie-aware Best-of-N law is implemented and documented for latent scores.",
+        "Exact finite tie-aware top-score law is implemented and documented for latent scores.",
         status(
-            (ROOT / "src" / "latent_best_of_n" / "theorem.py").exists()
+            (ROOT / "src" / "latent_jepa_shadow_audit" / "theorem.py").exists()
             and "tie" in theory.lower()
-            and "best" in theory.lower()
+            and "top-score" in theory.lower()
             and "s=-e" in theory.lower().replace(" ", "")
             and "upper-tail selection pressure" in theory.lower()
         ),
-        "src/latent_best_of_n/theorem.py; docs/theory.md",
+        "src/latent_jepa_shadow_audit/theorem.py; docs/theory.md",
     )
 
     curve_columns = {
@@ -643,7 +643,7 @@ def main() -> None:
     add(
         claims,
         "exact_law_validation",
-        "Exact finite-pool Best-of-N curves agree with Monte Carlo checks across experiment families.",
+        "Exact finite-pool top-score curves agree with Monte Carlo checks across experiment families.",
         status(exact_law_scorecard_ok, bool(exact_law_scorecard)),
         json.dumps(exact_law_scorecard_evidence, sort_keys=True),
     )
@@ -947,7 +947,7 @@ def main() -> None:
         "We solve robot planning",
         "We validate on real robots",
         "universal JEPA training recipe",
-        "Best-of-N always helps",
+        "More candidates always help",
         "Calibration always fixes latent planning",
         "universal fix",
         "JEPA solved",

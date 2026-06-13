@@ -1,6 +1,6 @@
 {
   "central_claim_supported": true,
-  "claim_sentence": "Best-of-N latent planning can amplify representation-space rank errors: as N grows, the best-looking JEPA latent future can become worse or no better in real utility, while risk-sensitive selected-tail calibration and value-shaped scoring can repair the selected tail in the controlled toy settings audited here.",
+  "claim_sentence": "JEPA-style latent planners can chase representation shadows: as the candidate budget N grows, the top-scored latent future can become worse or no better in real utility, while risk-sensitive selected-tail calibration and value-shaped scoring can repair the selected tail in the controlled toy settings audited here.",
   "components": [
     {
       "component": "learned_jepa_validity",

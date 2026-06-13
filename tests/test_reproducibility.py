@@ -25,9 +25,9 @@ def test_latent_distortion_tiny_run_is_byte_stable(tmp_path: Path):
         "--mc-trials",
         "40",
     ]
-    env["LATENT_BON_RESULTS_DIR"] = str(out1)
+    env["LATENT_JEPA_SHADOW_RESULTS_DIR"] = str(out1)
     subprocess.run(cmd, cwd=root, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    env["LATENT_BON_RESULTS_DIR"] = str(out2)
+    env["LATENT_JEPA_SHADOW_RESULTS_DIR"] = str(out2)
     subprocess.run(cmd, cwd=root, env=env, check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     csv1 = (out1 / "tables" / "latent_distortion_curves.csv").read_bytes()
     csv2 = (out2 / "tables" / "latent_distortion_curves.csv").read_bytes()

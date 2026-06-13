@@ -1,8 +1,8 @@
-# Differentiation From WAM
+# Differentiation From Rollout-Mismatch Papers
 
 ## What Is Reused Mathematically
 
-The finite Best-of-N law is reused from the general selection theorem. Given a fixed candidate pool distribution, a fixed scalar score `S`, and real utility `R`, the expected utility of selecting the maximum-score candidate among `N` samples is determined by the finite joint distribution of `(S, R)` with random tie handling.
+The finite top-score law is support machinery from the general selection theorem. Given a fixed candidate pool distribution, a fixed scalar score `S`, and real utility `R`, the expected utility of selecting the maximum-score candidate among `N` samples is determined by the finite joint distribution of `(S, R)` with random tie handling.
 
 This repository uses the same mathematical selection object, but instantiates `S` as a latent compatibility, latent value, or negative latent energy score.
 

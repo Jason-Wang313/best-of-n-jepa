@@ -49,7 +49,7 @@ Promotable claims must be `SUPPORTED` for `scripts/run_claim_audit.sh --fail-on-
 
 The repository should support this paper sentence:
 
-> Best-of-N latent planning can amplify representation-space rank errors: as `N` grows, the best-looking JEPA latent future can become worse or no better in real utility, while risk-sensitive selected-tail calibration and value-shaped scoring can repair the selected tail in the controlled toy settings audited here.
+> JEPA-style latent planners can chase representation shadows: as the candidate budget `N` grows, the top-scored latent future can become worse or no better in real utility, while risk-sensitive selected-tail calibration and value-shaped scoring can repair the selected tail in the controlled toy settings audited here.
 
 The stronger repair target is scoped more narrowly:
 
@@ -115,7 +115,7 @@ Core CSV artifacts must include:
 - Monte Carlo selected utility estimate;
 - exact-law prediction error;
 - latent-real tail gap;
-- top-score-tail real utility;
+- upper-score-tail real utility;
 - rank correlation;
 - tail rank correlation;
 - high-N regret;
@@ -149,7 +149,7 @@ Do not claim:
 - “We solve robot planning.”
 - “We validate on real robots.”
 - “This is a universal JEPA training recipe.”
-- “Best-of-N always helps.”
+- “More candidates always help.”
 - “Calibration always fixes latent planning.”
 - “A universal fix for latent planning.”
 - “JEPA solved.”

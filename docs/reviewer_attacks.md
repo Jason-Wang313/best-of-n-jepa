@@ -8,13 +8,13 @@ The learned experiments are JEPA-style, not full modern JEPAs. They have learned
 
 Correct. The repository makes toy, controlled, and narrow Gymnasium classic-control claims. The value is mechanism isolation: high-N selection stresses the latent-score tail and can amplify rank distortion. Real robotics validation is not claimed.
 
-## 3. “The theorem is reused from the WAM/Best-of-N paper.”
+## 3. “The theorem is reused from earlier selection-law work.”
 
 The finite selection law is reused as general math. The new scientific object is latent representation-space planning: encoder, target embedding, latent predictor, latent energy/compatibility, and latent-real rank distortion.
 
 ## 4. “The failure is constructed.”
 
-The strongest learned failure uses a shortcut task embedding by design. That is intentional for a controlled counterexample: it shows that a learned predictive latent model can score candidates in a way that looks better under Best-of-N while real utility worsens.
+The strongest learned failure uses a shortcut task embedding by design. That is intentional for a controlled counterexample: it shows that a learned predictive latent model can score candidates in a way that looks better as the candidate budget grows while real utility worsens.
 
 ## 5. “Why should latent score preserve real utility?”
 
@@ -54,7 +54,7 @@ No. With oracle, good, or value-shaped scores, increasing `N` helps or saturates
 
 ## 14. “What is new scientifically?”
 
-The project reframes Best-of-N inference scaling for JEPA-style latent planners as a tail rank-preservation problem. It provides exact law, diagnostics, toy learned evidence, and repair gates around latent-real rank distortion.
+The project reframes candidate-budget scaling for JEPA-style latent planners as a tail rank-preservation problem. It provides exact law, diagnostics, toy learned evidence, and repair gates around latent-real rank distortion.
 
 ## 15. “What would make this publishable?”
 

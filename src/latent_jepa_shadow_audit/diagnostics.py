@@ -1,4 +1,4 @@
-"""Diagnostics for latent-real rank distortion under Best-of-N selection."""
+"""Diagnostics for latent-real rank distortion under top-score selection."""
 
 from __future__ import annotations
 
@@ -113,7 +113,7 @@ def tail_false_positive_diagnostics(scores, utilities, tail_fraction: float = 0.
     A latent false positive is a high latent-score candidate whose real utility
     is mediocre or bad relative to the candidate pool. The median and bottom
     quartile thresholds are pool-relative on purpose: the diagnostic asks
-    whether Best-of-N selection is concentrating on the wrong real-utility
+    whether top-score selection is concentrating on the wrong real-utility
     ranks, not whether an absolute reward threshold has been crossed.
     """
 

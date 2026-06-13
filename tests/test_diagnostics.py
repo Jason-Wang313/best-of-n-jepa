@@ -2,16 +2,16 @@ from __future__ import annotations
 
 import numpy as np
 
-from latent_best_of_n.diagnostics import (
+from latent_jepa_shadow_audit.diagnostics import (
     deployment_gate,
     latent_tail_hallucination,
     rank_correlation,
     tail_false_positive_diagnostics,
     tail_rank_correlation,
 )
-from latent_best_of_n.envs import LatentPointEnv
-from latent_best_of_n.latent_models import LinearJEPAModel, NonlinearMLPJEPAModel, action_features
-from latent_best_of_n.scorers import (
+from latent_jepa_shadow_audit.envs import LatentPointEnv
+from latent_jepa_shadow_audit.latent_models import LinearJEPAModel, NonlinearMLPJEPAModel, action_features
+from latent_jepa_shadow_audit.scorers import (
     safe_calibration_features,
     safe_calibration_features_no_value,
     fit_weighted_calibrated_linear_score,

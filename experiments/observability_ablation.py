@@ -16,9 +16,9 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 from experiments._common import evaluate_scorer_family, parse_seeds, results_dir, write_csv, write_json
-from latent_best_of_n.envs import LatentPointEnv
-from latent_best_of_n.scorers import controlled_latent_scores
-from latent_best_of_n.selection import N_VALUES, aggregate_seed_rows
+from latent_jepa_shadow_audit.envs import LatentPointEnv
+from latent_jepa_shadow_audit.scorers import controlled_latent_scores
+from latent_jepa_shadow_audit.selection import N_VALUES, aggregate_seed_rows
 
 
 ALPHAS = (0.0, 0.25, 0.5, 0.75, 1.0)

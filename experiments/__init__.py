@@ -1,1 +1,1 @@
-"""Experiment entrypoints for latent-best-of-n-jepa."""
+"""Experiment entrypoints for the JEPA representation-shadow audit."""

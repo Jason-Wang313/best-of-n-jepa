@@ -22,8 +22,8 @@
   "claims": [
     {
       "category": "theorem",
-      "claim": "Exact finite tie-aware Best-of-N law is implemented and documented for latent scores.",
-      "evidence": "src/latent_best_of_n/theorem.py; docs/theory.md",
+      "claim": "Exact finite tie-aware top-score law is implemented and documented for latent scores.",
+      "evidence": "src/latent_jepa_shadow_audit/theorem.py; docs/theory.md",
       "id": 1,
       "status": "SUPPORTED"
     },
@@ -127,7 +127,7 @@
     },
     {
       "category": "exact_law_validation",
-      "claim": "Exact finite-pool Best-of-N curves agree with Monte Carlo checks across experiment families.",
+      "claim": "Exact finite-pool top-score curves agree with Monte Carlo checks across experiment families.",
       "evidence": "{\"figure\": \"results\\\\figures\\\\fig11_exact_law_scorecard.png\", \"max_exact_vs_mc_real_mae\": 0.0121658967191526, \"max_exact_vs_mc_score_mae\": 0.0231669561580086, \"num_families\": 6, \"table\": \"results\\\\tables\\\\exact_law_scorecard.csv\", \"total_rows\": 392}",
       "id": 16,
       "status": "SUPPORTED"
@@ -284,7 +284,7 @@
     "exact_law_validation": [
       {
         "category": "exact_law_validation",
-        "claim": "Exact finite-pool Best-of-N curves agree with Monte Carlo checks across experiment families.",
+        "claim": "Exact finite-pool top-score curves agree with Monte Carlo checks across experiment families.",
         "evidence": "{\"figure\": \"results\\\\figures\\\\fig11_exact_law_scorecard.png\", \"max_exact_vs_mc_real_mae\": 0.0121658967191526, \"max_exact_vs_mc_score_mae\": 0.0231669561580086, \"num_families\": 6, \"table\": \"results\\\\tables\\\\exact_law_scorecard.csv\", \"total_rows\": 392}",
         "id": 16,
         "status": "SUPPORTED"
@@ -448,8 +448,8 @@
     "theorem": [
       {
         "category": "theorem",
-        "claim": "Exact finite tie-aware Best-of-N law is implemented and documented for latent scores.",
-        "evidence": "src/latent_best_of_n/theorem.py; docs/theory.md",
+        "claim": "Exact finite tie-aware top-score law is implemented and documented for latent scores.",
+        "evidence": "src/latent_jepa_shadow_audit/theorem.py; docs/theory.md",
         "id": 1,
         "status": "SUPPORTED"
       },

@@ -5,7 +5,7 @@ Date: 2026-06-07
 ## 1. What Already Works
 
 - The repository has a verified v0: `bash scripts/run_smoke.sh`, `bash scripts/run_all.sh`, `bash scripts/run_claim_audit.sh`, and `pytest` passed before this v1 work began.
-- The exact finite tie-aware Best-of-N law is implemented for real-valued and binary utilities.
+- The exact finite tie-aware top-score law is implemented for real-valued and binary utilities.
 - Core artifacts exist for controlled latent bottleneck distortion, learned JEPA-style latent planning, multimodal latent futures, and representation-space scorer comparison.
 - Existing CSVs report exact selected real utility, exact selected latent score, Monte Carlo estimates, rank/tail-rank diagnostics, oracle gaps, high-N regret, marginal value, stop rules, and deployment gates.
 - The project already has an explicit WAM differentiation document and a claim audit with a not-WAM-clone section.

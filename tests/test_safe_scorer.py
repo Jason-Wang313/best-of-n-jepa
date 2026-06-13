@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from latent_best_of_n.scorers import (
+from latent_jepa_shadow_audit.scorers import (
     BootstrapCalibratedEnsemble,
     FalsePositiveRiskModel,
     RiskSensitiveTailScorer,

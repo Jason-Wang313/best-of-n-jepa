@@ -1,25 +1,25 @@
-# When More Latent Imagination Hurts
+# Representation Shadows in JEPA-Style Latent Planning
 
-Best-of-N inference laws for JEPA-style world-model planning.
+When more latent imagination hurts.
 
 This repository studies representation-space planning. A learned or controlled encoder maps observations to latent states, an action-conditioned latent predictor proposes future embeddings, and a latent score selects the best candidate from a test-time pool. The central question is when increasing `N` improves true task utility, and when it only improves latent compatibility.
 
 ## Thesis
 
-For any fixed latent candidate generator and scorer, Best-of-N selected real utility is exactly determined by the finite joint distribution of latent score `S` and real utility `R`. More candidates help only when the upper latent-score tail preserves real-utility ranking. If the latent tail contains false positives, high-N selection amplifies them.
+For any fixed latent candidate generator and scorer, top-score selected real utility is exactly determined by the finite joint distribution of latent score `S` and real utility `R`. More candidates help only when the upper latent-score tail preserves real-utility ranking. If the latent tail contains false positives, high-N selection chases representation shadows.
 
 The main supported v1/v2 claim is:
 
-> Best-of-N latent planning can amplify representation-space rank errors: as `N` grows, the best-looking JEPA latent future can become worse or no better in real utility, while risk-sensitive selected-tail calibration and value-shaped scoring can repair the selected tail in the controlled toy settings audited here.
+> JEPA-style latent planners can chase representation shadows: as the candidate budget `N` grows, the top-scored latent future can become worse or no better in real utility, while risk-sensitive selected-tail calibration and value-shaped scoring can repair the selected tail in the controlled toy settings audited here.
 
 ## Difference From WAM
 
-This project reuses the finite tie-aware Best-of-N law only as a mathematical selection law. It does not study explicit imagined-vs-real rollout dynamics mismatch as the main object.
+This project reuses the finite tie-aware top-score law only as a mathematical selection law. It does not study explicit imagined-vs-real rollout dynamics mismatch as the main object.
 
 - WAM object: explicit imagined rollouts and imagined-vs-real dynamics mismatch.
 - This project object: learned latent encoder `phi(o)`, target future embedding, action-conditioned latent predictor, latent score/energy/compatibility, and separately measured real utility.
 - WAM failure mode: model-error amplification.
-- This project failure mode: representation-space rank distortion and latent tail hallucination under Best-of-N selection.
+- This project failure mode: representation-space rank distortion and latent tail hallucination under top-score selection.
 
 See `docs/differentiation_from_wam.md` and the `Not WAM Clone` section of `results/claims_status.md`.
 
@@ -53,7 +53,7 @@ For the anonymous ICLR-style submission package:
 python scripts/build_paper.py --target iclr-submission
 ```
 
-This writes `build/paper/best-of-n-jepa-iclr-submission.pdf`, `build/supplement/best-of-n-jepa-anonymous-supplement.zip`, and exports those two artifacts to Downloads. Use `--check-only` to run the submission-readiness checks without exporting.
+This writes `build/paper/jepa-representation-shadows-iclr-submission.pdf`, `build/supplement/jepa-representation-shadows-anonymous-supplement.zip`, and exports those two artifacts to Downloads. Use `--check-only` to run the submission-readiness checks without exporting.
 
 ## Key Results
 

@@ -1,6 +1,6 @@
 # Paper Checklist
 
-- [x] Exact finite tie-aware Best-of-N law implemented.
+- [x] Exact finite tie-aware top-score law implemented.
 - [x] Latent planning variables defined.
 - [x] Energy convention `S=-E` stated.
 - [x] Learned JEPA-style toy experiment exists.

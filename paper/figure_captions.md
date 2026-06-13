@@ -6,7 +6,7 @@ These captions are draft paper captions tied to regenerated artifacts. They shou
 
 `results/figures/fig1_learned_jepa_tail_hallucination.png`
 
-Best-of-N selection in the learned JEPA-style toy improves the selected latent compatibility score while reducing selected real utility. The raw learned latent scorer has weak negative selected-tail rank correlation, so increasing `N` concentrates selection on latent false positives.
+Increasing the candidate budget in the learned JEPA-style toy improves the selected latent compatibility score while reducing selected real utility. The raw learned latent scorer has weak negative selected-tail rank correlation, so increasing `N` concentrates selection on latent false positives.
 
 ## Figure 2
 
@@ -24,7 +24,7 @@ Selected-tail diagnostics for the learned JEPA-style toy. Tail rank correlation 
 
 `results/figures/fig4_learned_jepa_exact_law_validation.png`
 
-Exact finite-pool Best-of-N predictions versus seeded Monte Carlo estimates. Agreement validates the implementation of the selection law for the generated score/utility pools.
+Exact finite-pool top-score predictions versus seeded Monte Carlo estimates. Agreement validates the implementation of the selection law for the generated score/utility pools.
 
 ## Figure 5
 

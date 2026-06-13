@@ -18,10 +18,10 @@ BUILD_ROOT = ROOT / "build"
 PAPER_BUILD_DIR = BUILD_ROOT / "paper"
 SUPPLEMENT_BUILD_DIR = BUILD_ROOT / "supplement"
 
-SUBMISSION_JOB = "best-of-n-jepa-iclr-submission"
+SUBMISSION_JOB = "jepa-representation-shadows-iclr-submission"
 SUBMISSION_PDF_NAME = f"{SUBMISSION_JOB}.pdf"
-SUPPLEMENT_ZIP_NAME = "best-of-n-jepa-anonymous-supplement.zip"
-DRAFT_JOB = "best-of-n-jepa-draft"
+SUPPLEMENT_ZIP_NAME = "jepa-representation-shadows-anonymous-supplement.zip"
+DRAFT_JOB = "jepa-representation-shadows-draft"
 
 TEXT_SUFFIXES = {
     ".bib",
@@ -161,6 +161,7 @@ def build_pdf(job_name: str) -> Path:
     run(["bibtex", bib_target])
     run(pdflatex)
     run(pdflatex)
+    run(pdflatex)
     check_latex_log(job_name)
 
     pdf = PAPER_BUILD_DIR / f"{job_name}.pdf"
@@ -201,6 +202,7 @@ def check_pdf_text(pdf: Path) -> None:
     lower_text = text.lower()
     compact_text = re.sub(r"[^a-z0-9]+", "", lower_text)
     required = [
+        "representationshadowproblem",
         "whenmorelatentimaginationhurts",
         "abstract",
         "limitations",

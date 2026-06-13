@@ -13,7 +13,7 @@ The mathematical selection law is general, but this repository instantiates it f
 - latent score `S`;
 - real utility `R` measured in the true environment after executing the selected action sequence or first MPC action.
 
-Best-of-N latent planning samples `N` candidate action sequences or latent futures and selects:
+Candidate-budget latent planning samples `N` candidate action sequences or latent futures and selects:
 
 ```text
 argmax_i S_i.
@@ -27,7 +27,7 @@ S = -E.
 
 Thus minimum-energy, minimum-distance, maximum-compatibility, and maximum-value selection are all represented as maximum-score selection.
 
-## 2. Exact Finite Tie-Aware Best-of-N Law
+## 2. Exact Finite Tie-Aware Top-Score Law
 
 Fix a finite candidate pool of size `m` with latent scores `S_i` and real utilities `R_i`. Sample candidates i.i.d. with replacement and select the maximum-score candidate among `N` samples. If the maximum score is tied, break ties uniformly among the tied top-score samples.
 
@@ -43,7 +43,7 @@ E[R_selected(N)] =
   sum_g mean_R_g * [(r_max_g / m)^N - ((r_min_g - 1) / m)^N].
 ```
 
-This is the finite tie-aware Best-of-N selection law for the fixed latent planning stack. Binary success is the special case `R in {0, 1}`. Real-valued utility uses the same formula without modification.
+This is the finite tie-aware top-score support law for the fixed latent planning stack. Binary success is the special case `R in {0, 1}`. Real-valued utility uses the same formula without modification.
 
 ### Edge Cases
 
@@ -55,7 +55,7 @@ This is the finite tie-aware Best-of-N selection law for the fixed latent planni
 
 ## 3. Upper-Tail Selection Pressure
 
-Best-of-N changes which part of the score distribution matters. For any upper score tail containing fraction `q` of the finite pool, the probability that at least one of `N` samples lies in that tail is:
+Candidate-budget selection changes which part of the score distribution matters. For any upper score tail containing fraction `q` of the finite pool, the probability that at least one of `N` samples lies in that tail is:
 
 ```text
 1 - (1 - q)^N.
@@ -71,7 +71,7 @@ As `N` grows, selection increasingly concentrates on the upper latent-score tail
 
 **Latent tail uplift** is the mean real utility in the upper latent-score tail minus the population mean real utility.
 
-**Latent-real tail gap** is the mismatch between high latent compatibility and high real utility in the selected tail. Operationally, this repository reports top-score-tail real utility, population real utility, and their difference.
+**Latent-real tail gap** is the mismatch between high latent compatibility and high real utility in the selected tail. Operationally, this repository reports upper-score-tail real utility, population real utility, and their difference.
 
 **Latent tail hallucination** occurs when the upper latent-score tail has high latent score but weak, zero, or negative real-utility uplift. The strongest failure case is when exact selected latent score improves with `N` while exact selected real utility worsens.
 

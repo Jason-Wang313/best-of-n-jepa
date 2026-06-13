@@ -1,4 +1,4 @@
-"""Finite Best-of-N laws for latent-world-model planning.
+"""Finite top-score laws for latent-world-model planning.
 
 The theorem is intentionally representation-agnostic. In this repository the
 score ``S`` is a latent compatibility score, latent value score, or ``S=-E``
@@ -70,12 +70,12 @@ def energy_to_score(energy: Iterable[float] | np.ndarray) -> np.ndarray:
     return -_as_1d_float(energy, "energy")
 
 
-def utility_best_of_n_finite(
+def utility_top_score_finite(
     scores: Iterable[float],
     utilities: Iterable[float],
     n_values: Iterable[int],
 ) -> dict[int, float]:
-    """Expected selected utility under finite-pool Best-of-N selection.
+    """Expected selected utility under finite-pool top-score selection.
 
     Candidates are sampled i.i.d. with replacement from the finite pool. The
     candidate with maximum score is selected; if the maximum score is tied, the
@@ -104,7 +104,7 @@ def utility_best_of_n_finite(
     return out
 
 
-def binary_best_of_n_finite(
+def binary_top_score_finite(
     scores: Iterable[float],
     success: Iterable[bool | int | float],
     n_values: Iterable[int],
@@ -114,27 +114,27 @@ def binary_best_of_n_finite(
     success_arr = _as_1d_float(success, "success")
     if not np.all((success_arr == 0.0) | (success_arr == 1.0)):
         raise ValueError("success must be binary")
-    return utility_best_of_n_finite(scores, success_arr, n_values)
+    return utility_top_score_finite(scores, success_arr, n_values)
 
 
-def selected_score_best_of_n_finite(
+def selected_score_top_score_finite(
     scores: Iterable[float],
     n_values: Iterable[int],
 ) -> dict[int, float]:
     """Exact expected selected latent score."""
 
     scores_arr = _as_1d_float(scores, "scores")
-    return utility_best_of_n_finite(scores_arr, scores_arr, n_values)
+    return utility_top_score_finite(scores_arr, scores_arr, n_values)
 
 
-def simulate_best_of_n(
+def simulate_top_score_selection(
     scores: Iterable[float],
     values: Iterable[float],
     N: int,
     n_trials: int = 10_000,
     seed: int | None = None,
 ) -> np.ndarray:
-    """Monte Carlo selected values for Best-of-N with random tie handling."""
+    """Monte Carlo selected values for top-score with random tie handling."""
 
     scores_arr = _as_1d_float(scores, "scores")
     values_arr = _as_1d_float(values, "values")
@@ -190,7 +190,7 @@ def upper_tail_selection_probability(
     n_values: Iterable[int],
     tail_fraction: float = 0.2,
 ) -> dict[int, float]:
-    """Probability that Best-of-N selects from the upper score tail.
+    """Probability that top-score selects from the upper score tail.
 
     This diagnostic makes the selection-pressure corollary concrete. For a
     finite pool with ``m`` candidates and an upper tail containing ``k``

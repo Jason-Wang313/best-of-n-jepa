@@ -1,4 +1,4 @@
-"""Best-of-N pool evaluation utilities."""
+"""top-score pool evaluation utilities."""
 
 from __future__ import annotations
 
@@ -6,10 +6,10 @@ from typing import Iterable
 
 import numpy as np
 
-from latent_best_of_n.theorem import (
-    selected_score_best_of_n_finite,
-    simulate_best_of_n,
-    utility_best_of_n_finite,
+from latent_jepa_shadow_audit.theorem import (
+    selected_score_top_score_finite,
+    simulate_top_score_selection,
+    utility_top_score_finite,
 )
 
 
@@ -38,12 +38,12 @@ def evaluate_pool(
 
     scores_arr = np.asarray(scores, dtype=float)
     utilities_arr = np.asarray(utilities, dtype=float)
-    exact_real = utility_best_of_n_finite(scores_arr, utilities_arr, n_values)
-    exact_score = selected_score_best_of_n_finite(scores_arr, n_values)
+    exact_real = utility_top_score_finite(scores_arr, utilities_arr, n_values)
+    exact_score = selected_score_top_score_finite(scores_arr, n_values)
     out: dict[int, dict[str, float]] = {}
     for n in n_values:
-        real_samples = simulate_best_of_n(scores_arr, utilities_arr, int(n), mc_trials, seed + 1009 * int(n))
-        score_samples = simulate_best_of_n(scores_arr, scores_arr, int(n), mc_trials, seed + 2003 * int(n))
+        real_samples = simulate_top_score_selection(scores_arr, utilities_arr, int(n), mc_trials, seed + 1009 * int(n))
+        score_samples = simulate_top_score_selection(scores_arr, scores_arr, int(n), mc_trials, seed + 2003 * int(n))
         real_mean, real_lo, real_hi = mean_ci(real_samples)
         score_mean, score_lo, score_hi = mean_ci(score_samples)
         out[int(n)] = {

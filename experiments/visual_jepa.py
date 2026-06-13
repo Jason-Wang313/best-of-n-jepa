@@ -14,11 +14,11 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from latent_best_of_n.envs import LatentPointEnv
-from latent_best_of_n.envs import ToyState
-from latent_best_of_n.latent_models import LinearJEPAModel, action_features
-from latent_best_of_n.plotting import plot_curves, plot_hallucination, plot_repair_comparison, plot_tail_diagnostics
-from latent_best_of_n.scorers import (
+from latent_jepa_shadow_audit.envs import LatentPointEnv
+from latent_jepa_shadow_audit.envs import ToyState
+from latent_jepa_shadow_audit.latent_models import LinearJEPAModel, action_features
+from latent_jepa_shadow_audit.plotting import plot_curves, plot_hallucination, plot_repair_comparison, plot_tail_diagnostics
+from latent_jepa_shadow_audit.scorers import (
     apply_calibrated_linear_score,
     apply_risk_sensitive_tail_score,
     calibration_features,
@@ -35,9 +35,9 @@ from latent_best_of_n.scorers import (
     tail_aware_calibration_features,
     tail_aware_sample_weights,
 )
-from latent_best_of_n.diagnostics import deployment_gate, high_n_regret, latent_tail_hallucination, rank_correlation, tail_rank_correlation
-from latent_best_of_n.selection import N_VALUES, aggregate_seed_rows, mean_ci
-from latent_best_of_n.theorem import selected_score_best_of_n_finite, utility_best_of_n_finite
+from latent_jepa_shadow_audit.diagnostics import deployment_gate, high_n_regret, latent_tail_hallucination, rank_correlation, tail_rank_correlation
+from latent_jepa_shadow_audit.selection import N_VALUES, aggregate_seed_rows, mean_ci
+from latent_jepa_shadow_audit.theorem import selected_score_top_score_finite, utility_top_score_finite
 
 from experiments._common import evaluate_scorer_family, parse_seeds, results_dir, write_csv, write_json
 
@@ -226,9 +226,9 @@ def evaluate_exact_budget_scorer(
         actions = env.sample_action_sequences(state, candidates, seed + 1000 + state_idx)
         utils = real_utilities(env, state, actions)
         scores = scorer_fn(env, state, actions, state_idx)
-        exact_real = utility_best_of_n_finite(scores, utils, N_VALUES)
-        exact_score = selected_score_best_of_n_finite(scores, N_VALUES)
-        oracle_real = utility_best_of_n_finite(utils, utils, N_VALUES)
+        exact_real = utility_top_score_finite(scores, utils, N_VALUES)
+        exact_score = selected_score_top_score_finite(scores, N_VALUES)
+        oracle_real = utility_top_score_finite(utils, utils, N_VALUES)
         all_scores.append(scores)
         all_utils.append(utils)
         for n in N_VALUES:

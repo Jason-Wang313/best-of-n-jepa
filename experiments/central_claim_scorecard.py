@@ -19,8 +19,8 @@ from experiments._common import results_dir, write_csv, write_json
 
 
 CLAIM_SENTENCE = (
-    "Best-of-N latent planning can amplify representation-space rank errors: as N grows, "
-    "the best-looking JEPA latent future can become worse or no better in real utility, while "
+    "JEPA-style latent planners can chase representation shadows: as the candidate budget N grows, "
+    "the top-scored latent future can become worse or no better in real utility, while "
     "risk-sensitive selected-tail calibration and value-shaped scoring can repair the selected "
     "tail in the controlled toy settings audited here."
 )

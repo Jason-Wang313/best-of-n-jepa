@@ -71,7 +71,7 @@ Smoke artifacts use the same layout under `results/smoke/`.
 - The full profile uses the canonical CPU-scale defaults in `scripts/run_all.sh`.
 - Exact finite-pool expectations are deterministic from the generated score/utility pools.
 - Monte Carlo columns are seeded checks of the exact law and are reported with errors/intervals rather than used for monotonic selected-score claims.
-- Paper build intermediates are written under `build/paper/`, and the anonymous supplement is written under `build/supplement/`; both directories are ignored. The exported submission artifacts are exactly `best-of-n-jepa-iclr-submission.pdf` and `best-of-n-jepa-anonymous-supplement.zip` in the user's Downloads directory.
+- Paper build intermediates are written under `build/paper/`, and the anonymous supplement is written under `build/supplement/`; both directories are ignored. The exported submission artifacts are exactly `jepa-representation-shadows-iclr-submission.pdf` and `jepa-representation-shadows-anonymous-supplement.zip` in the user's Downloads directory.
 
 ## Environment Boundary
 

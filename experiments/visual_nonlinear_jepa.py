@@ -13,10 +13,10 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from latent_best_of_n.envs import LatentPointEnv
-from latent_best_of_n.latent_models import NonlinearMLPJEPAModel, action_features
-from latent_best_of_n.plotting import plot_curves, plot_hallucination, plot_repair_comparison, plot_tail_diagnostics
-from latent_best_of_n.scorers import (
+from latent_jepa_shadow_audit.envs import LatentPointEnv
+from latent_jepa_shadow_audit.latent_models import NonlinearMLPJEPAModel, action_features
+from latent_jepa_shadow_audit.plotting import plot_curves, plot_hallucination, plot_repair_comparison, plot_tail_diagnostics
+from latent_jepa_shadow_audit.scorers import (
     apply_calibrated_linear_score,
     apply_risk_sensitive_tail_score,
     calibration_features,
@@ -27,7 +27,7 @@ from latent_best_of_n.scorers import (
     safe_calibration_features_no_value,
     tail_aware_calibration_features,
 )
-from latent_best_of_n.selection import N_VALUES, aggregate_seed_rows
+from latent_jepa_shadow_audit.selection import N_VALUES, aggregate_seed_rows
 
 from experiments._common import evaluate_scorer_family, parse_seeds, results_dir, write_csv, write_json
 from experiments.visual_jepa import (

@@ -64,7 +64,7 @@ def write_markdown(path: Path, rows: list[dict], summary: dict) -> None:
     lines = [
         "# Exact-Law Validation Scorecard",
         "",
-        "This file is generated from aggregate CSV artifacts. It checks whether Monte Carlo selected-utility estimates agree with the exact finite-pool Best-of-N law.",
+        "This file is generated from aggregate CSV artifacts. It checks whether Monte Carlo selected-utility estimates agree with the exact finite-pool top-score law.",
         "",
         "## Summary",
         "",

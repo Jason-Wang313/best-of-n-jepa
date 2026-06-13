@@ -2,7 +2,7 @@
 
 ## Fixed Latent Planning Stack
 
-Each experiment fixes an observation distribution, candidate action generator, encoder `phi`, target future embedding map `phi_target`, action-conditioned predictor `P`, latent score `S`, and true utility `R`. Best-of-N selects the maximum latent score among sampled candidates.
+Each experiment fixes an observation distribution, candidate action generator, encoder `phi`, target future embedding map `phi_target`, action-conditioned predictor `P`, latent score `S`, and true utility `R`. The planner samples a candidate budget `N` and selects the maximum latent score among those candidates.
 
 For the visual toy, `o_t` is a flattened three-channel image observation. The online encoder is learned from these visual inputs, and the target encoder is a fixed linear future-image embedding used only for joint-embedding prediction and latent scoring. The nonlinear visual variant uses a one-hidden-layer tanh encoder with the same no-reconstruction joint-embedding objective.
 
@@ -14,7 +14,7 @@ For each finite candidate pool, the exact selected real utility curve is compute
 
 ## Diagnostics
 
-The audit reports selected latent score, selected real utility, latent-real tail gap, top-score-tail real utility, rank correlation, tail rank correlation, high-N regret, oracle gap, marginal value per candidate, exact-vs-MC error, and deployment gates.
+The audit reports selected latent score, selected real utility, latent-real tail gap, upper-score-tail real utility, rank correlation, tail rank correlation, high-N regret, oracle gap, marginal value per candidate, exact-vs-MC error, and deployment gates.
 
 ## Repair
 
@@ -32,7 +32,7 @@ The false-positive risk term is fitted from high-raw-score pilot candidates whos
 
 ## Repair Mechanism
 
-Average JEPA prediction loss is insufficient because Best-of-N does not select an average candidate; it concentrates probability mass in the upper score tail. A globally reasonable latent score can therefore fail if the selected tail is populated by shortcut-compatible but low-utility futures.
+Average JEPA prediction loss is insufficient because candidate-budget selection does not select an average candidate; it concentrates probability mass in the upper score tail. A globally reasonable latent score can therefore fail if the selected tail is populated by shortcut-compatible but low-utility futures.
 
 High `N` needs selected-tail calibration. Ordinary calibration fits real utility over the pilot pool, while tail-aware calibration and the safe scorer focus capacity on candidates that raw latent planning would actually select.
 

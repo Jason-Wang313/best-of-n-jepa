@@ -12,9 +12,9 @@ Latent planners often score candidate futures by energy, embedding distance, com
 
 Sampling candidate action sequences and selecting the best one is common in model-based control. Our contribution is to audit selection in latent representation space rather than explicit state rollout mismatch.
 
-## Best-of-N And Inference-Time Scaling
+## Inference-Time Candidate Selection
 
-Best-of-N inference can improve outcomes when the score ranks real utility correctly. It can also amplify scorer errors in the upper tail.
+Inference-time candidate selection can improve outcomes when the score ranks real utility correctly. It can also amplify scorer errors in the upper tail.
 
 ## Calibration And Rank Preservation
 
@@ -22,4 +22,4 @@ Calibration helps latent planning only when it repairs selected-tail ranking. Th
 
 ## Robot World Models And WAMs
 
-The WAM Best-of-N project studies explicit imagined rollouts and imagined-vs-real dynamics mismatch. This project reuses the general finite selection law but studies latent encoders, latent predictors, latent compatibility, and representation-space rank distortion.
+Earlier selection-law work studies explicit imagined rollouts and imagined-vs-real dynamics mismatch. This project uses the same finite-pool support machinery but studies latent encoders, latent predictors, latent compatibility, and representation-space rank distortion.

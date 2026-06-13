@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "latent-best-of-n-jepa"
+name = "latent-jepa-shadow-audit"
 version = "0.1.0"
-description = "Best-of-N inference laws for JEPA-style latent world-model planning."
+description = "Representation-shadow audits for JEPA-style latent world-model planning."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

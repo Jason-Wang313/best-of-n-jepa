@@ -153,7 +153,7 @@ def main() -> None:
     src = ROOT / "src"
     if str(src) not in sys.path:
         sys.path.insert(0, str(src))
-    results = Path(os.environ.get("LATENT_BON_RESULTS_DIR", ROOT / "results" / "smoke")).expanduser()
+    results = Path(os.environ.get("LATENT_JEPA_SHADOW_RESULTS_DIR", ROOT / "results" / "smoke")).expanduser()
     if not results.is_absolute():
         results = ROOT / results
     for stale_claim_file in ["claims_status.json", "claims_status.md"]:

@@ -16,7 +16,7 @@ SRC = ROOT / "src"
 if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
-from latent_best_of_n.diagnostics import (
+from latent_jepa_shadow_audit.diagnostics import (
     deployment_gate,
     high_n_regret,
     latent_tail_hallucination,
@@ -26,7 +26,7 @@ from latent_best_of_n.diagnostics import (
     tail_false_positive_diagnostics,
     tail_rank_correlation,
 )
-from latent_best_of_n.scorers import (
+from latent_jepa_shadow_audit.scorers import (
     apply_calibrated_linear_score,
     apply_risk_sensitive_tail_score,
     fit_calibrated_linear_score,
@@ -34,8 +34,8 @@ from latent_best_of_n.scorers import (
     fit_weighted_calibrated_linear_score,
     tail_aware_sample_weights,
 )
-from latent_best_of_n.selection import N_VALUES, aggregate_seed_rows, evaluate_pool, mean_ci
-from latent_best_of_n.theorem import exact_law_prediction_error, selected_score_best_of_n_finite, utility_best_of_n_finite
+from latent_jepa_shadow_audit.selection import N_VALUES, aggregate_seed_rows, evaluate_pool, mean_ci
+from latent_jepa_shadow_audit.theorem import exact_law_prediction_error, selected_score_top_score_finite, utility_top_score_finite
 
 from experiments._common import parse_seeds, results_dir, write_csv, write_json
 
@@ -332,7 +332,7 @@ def _evaluate_benchmark(
     for state_idx, state in enumerate(states):
         actions = _sample_action_sequences(spec, state, candidates, seed + 1000 + state_idx)
         utils = _utilities(spec, state, actions, seed + 2000 + state_idx)
-        oracle_exact_by_state.append(utility_best_of_n_finite(utils, utils, N_VALUES))
+        oracle_exact_by_state.append(utility_top_score_finite(utils, utils, N_VALUES))
     oracle_curve = {n: float(np.mean([curve[n] for curve in oracle_exact_by_state])) for n in N_VALUES}
 
     rows = []

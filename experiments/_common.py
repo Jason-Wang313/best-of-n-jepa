@@ -8,7 +8,7 @@ from typing import Callable
 
 import numpy as np
 
-from latent_best_of_n.diagnostics import (
+from latent_jepa_shadow_audit.diagnostics import (
     deployment_gate,
     high_n_regret,
     latent_tail_hallucination,
@@ -18,17 +18,17 @@ from latent_best_of_n.diagnostics import (
     tail_false_positive_diagnostics,
     tail_rank_correlation,
 )
-from latent_best_of_n.envs import LatentPointEnv
-from latent_best_of_n.scorers import oracle_scores, real_utilities
-from latent_best_of_n.selection import N_VALUES, evaluate_pool, mean_ci
-from latent_best_of_n.theorem import exact_law_prediction_error, utility_best_of_n_finite
+from latent_jepa_shadow_audit.envs import LatentPointEnv
+from latent_jepa_shadow_audit.scorers import oracle_scores, real_utilities
+from latent_jepa_shadow_audit.selection import N_VALUES, evaluate_pool, mean_ci
+from latent_jepa_shadow_audit.theorem import exact_law_prediction_error, utility_top_score_finite
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 def results_dir() -> Path:
-    raw = os.environ.get("LATENT_BON_RESULTS_DIR")
+    raw = os.environ.get("LATENT_JEPA_SHADOW_RESULTS_DIR")
     out = Path(raw).expanduser() if raw else ROOT / "results"
     if not out.is_absolute():
         out = ROOT / out
@@ -84,8 +84,8 @@ def evaluate_scorer_family(
         actions = env.sample_action_sequences(state, candidates, seed + 1000 + state_idx)
         utils = real_utilities(env, state, actions)
         oscores = oracle_scores(env, state, actions)
-        oracle_exact_by_state.append(utility_best_of_n_finite(oscores, utils, n_values))
-        oracle_score_exact_by_state.append(utility_best_of_n_finite(oscores, oscores, n_values))
+        oracle_exact_by_state.append(utility_top_score_finite(oscores, utils, n_values))
+        oracle_score_exact_by_state.append(utility_top_score_finite(oscores, oscores, n_values))
     oracle_curve = {
         n: float(np.mean([curve[n] for curve in oracle_exact_by_state]))
         for n in n_values

@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from latent_best_of_n.envs import LatentPointEnv, ToyState
+from latent_jepa_shadow_audit.envs import LatentPointEnv, ToyState
 
 
 @dataclass(frozen=True)

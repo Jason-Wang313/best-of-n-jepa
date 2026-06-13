@@ -33,7 +33,7 @@
 - forbidden_hits: `[]`
 
 ## Theorem
-- Claim 1: **SUPPORTED** - Exact finite tie-aware Best-of-N law is implemented and documented for latent scores. Evidence: src/latent_best_of_n/theorem.py; docs/theory.md
+- Claim 1: **SUPPORTED** - Exact finite tie-aware top-score law is implemented and documented for latent scores. Evidence: src/latent_jepa_shadow_audit/theorem.py; docs/theory.md
 - Claim 2: **SUPPORTED** - Core experiments report exact finite-pool curves, Monte Carlo estimates, and exact-law error diagnostics. Evidence: required curve columns checked in results/tables/*.csv
 
 ## Controlled Latent Planning Toy
@@ -70,7 +70,7 @@
 - Claim 15: **SUPPORTED** - Cross-family scorecard summarizes core latent-tail failure and repair effect sizes. Evidence: {"figure": "results\\figures\\fig10_paper_scorecard.png", "num_calibrated_repairs_tail": 5, "num_families": 5, "num_large_high_n_regret": 5, "num_score_up_utility_down": 3, "num_value_repairs_tail": 5, "num_weak_or_negative_tail_rank": 5, "table": "results\\tables\\paper_scorecard.csv"}
 
 ## Exact Law Validation
-- Claim 16: **SUPPORTED** - Exact finite-pool Best-of-N curves agree with Monte Carlo checks across experiment families. Evidence: {"figure": "results\\figures\\fig11_exact_law_scorecard.png", "max_exact_vs_mc_real_mae": 0.0121658967191526, "max_exact_vs_mc_score_mae": 0.0231669561580086, "num_families": 6, "table": "results\\tables\\exact_law_scorecard.csv", "total_rows": 392}
+- Claim 16: **SUPPORTED** - Exact finite-pool top-score curves agree with Monte Carlo checks across experiment families. Evidence: {"figure": "results\\figures\\fig11_exact_law_scorecard.png", "max_exact_vs_mc_real_mae": 0.0121658967191526, "max_exact_vs_mc_score_mae": 0.0231669561580086, "num_families": 6, "table": "results\\tables\\exact_law_scorecard.csv", "total_rows": 392}
 
 ## External Classic Control Benchmark
 - Claim 17: **SUPPORTED** - Guarded Gymnasium classic-control benchmarks show high-N lossy-proxy risk and selected-tail repair under actual environment rollout returns. Evidence: {"benchmark_guard_passed": true, "claim_boundary": "Classic-control Gymnasium only; no robotics, Fetch, Meta-World, or real-robot validation.", "classic_control_only": true, "dependency_available": true, "figure": "results\\figures\\fig30_gymnasium_benchmark_scorecard.png", "num_envs": 2, "num_envs_passing_guard": 2, "table": "results\\tables\\gymnasium_benchmark_scorecard.csv"}
