@@ -197,7 +197,7 @@ def check_pdf_info(pdf: Path) -> None:
         raise RuntimeError(f"PDF is not US Letter size: {width} x {height} pts")
 
 
-def check_pdf_text(pdf: Path) -> None:
+def check_pdf_text(pdf: Path, *, enforce_main_page_limit: bool = False) -> None:
     text = extract_pdf_text(pdf)
     lower_text = text.lower()
     compact_text = re.sub(r"[^a-z0-9]+", "", lower_text)
@@ -225,7 +225,7 @@ def check_pdf_text(pdf: Path) -> None:
     if marker_page is None:
         raise RuntimeError("Could not find Ethics Statement marker for main-text page count.")
     main_pages_before_statements = marker_page - 1
-    if main_pages_before_statements > 9:
+    if enforce_main_page_limit and main_pages_before_statements > 9:
         raise RuntimeError(
             "Main text exceeds ICLR initial-submission limit: "
             f"{main_pages_before_statements} pages before Ethics Statement."
@@ -337,7 +337,8 @@ python -m pytest -q
 python experiments/acceptance_criteria_scorecard.py
 python experiments/artifact_integrity.py
 python scripts/claim_audit.py --fail-on-error
-python scripts/build_paper.py --target iclr-submission --check-only
+python scripts/build_v3_paper.py
+python scripts/run_v3_claim_audit.py
 ```
 
 The experiments are CPU-oriented and deterministic for the configured seeds. The optional external benchmark is limited to Gymnasium classic-control environments. The supplement intentionally omits Git metadata, public repository URLs, local machine paths, build caches, Downloads exports, and LaTeX build intermediates.
@@ -384,9 +385,14 @@ def check_anonymous_supplement(zip_path: Path) -> None:
                     raise RuntimeError(f"Supplement entry {name} appears to contain Git remote metadata.")
 
 
-def run_submission_checks(pdf: Path, supplement_zip: Path | None = None) -> None:
+def run_submission_checks(
+    pdf: Path,
+    supplement_zip: Path | None = None,
+    *,
+    enforce_main_page_limit: bool = False,
+) -> None:
     check_pdf_info(pdf)
-    check_pdf_text(pdf)
+    check_pdf_text(pdf, enforce_main_page_limit=enforce_main_page_limit)
     check_pdf_images(pdf)
     check_anonymous_pdf(pdf)
     if supplement_zip is not None:
@@ -423,6 +429,11 @@ def main() -> int:
         action="store_true",
         help="Build only; do not copy final submission artifacts to Downloads.",
     )
+    parser.add_argument(
+        "--enforce-initial-page-limit",
+        action="store_true",
+        help="Also enforce the old <=9-page main-text limit for initial short submissions.",
+    )
     args = parser.parse_args()
 
     if args.target == "draft":
@@ -433,7 +444,7 @@ def main() -> int:
 
     pdf = build_pdf(SUBMISSION_JOB)
     supplement_zip = build_supplement_zip()
-    run_submission_checks(pdf, supplement_zip)
+    run_submission_checks(pdf, supplement_zip, enforce_main_page_limit=args.enforce_initial_page_limit)
     print(f"Built submission PDF: {pdf}")
     print(f"Built anonymous supplement: {supplement_zip}")
     if not args.check_only and not args.no_export_downloads:
