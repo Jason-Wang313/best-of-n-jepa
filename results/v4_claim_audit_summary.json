@@ -1,0 +1,10 @@
+{
+  "desktop_sha256": "6b10ba3e8a804b2933238ecf618bcab137ae0fc93d1374ee56a581125a962769",
+  "failed_checks": [],
+  "num_checks": 28,
+  "num_fail": 0,
+  "num_pass": 28,
+  "overall_status": "PASS",
+  "pages": 28,
+  "repo_sha256": "6b10ba3e8a804b2933238ecf618bcab137ae0fc93d1374ee56a581125a962769"
+}

@@ -1,0 +1,61 @@
+attack_family,evidence,reviewer_attack,round,status,v4_response
+Scope,"generated artifacts, v4 manuscript text, strict claim audit",The title might imply real robot evidence.,1,PASS,Limit every external claim to controlled toys plus Gymnasium classic control.
+Scope,"generated artifacts, v4 manuscript text, strict claim audit",The result might be read as a universal JEPA theorem.,2,PASS,State that the theorem audits fixed finite pools and not JEPA training.
+Scope,"generated artifacts, v4 manuscript text, strict claim audit",The full safe scorer could look deployable.,3,PASS,Frame value-shaped scoring as a controlled diagnostic upper bound.
+Scope,"generated artifacts, v4 manuscript text, strict claim audit",Calibration could be oversold as a cure.,4,PASS,"Separate ordinary, tail-aware, no-value safe, value-channel safe, and oracle rows."
+Scope,"generated artifacts, v4 manuscript text, strict claim audit",Gymnasium might be overclaimed.,5,PASS,Name MountainCarContinuous-v0 and Pendulum-v1 only.
+Theory,"generated artifacts, v4 manuscript text, strict claim audit",Tie handling could hide a top-score ambiguity.,6,PASS,Use the finite tie-aware law and exact score-tie groups.
+Theory,"generated artifacts, v4 manuscript text, strict claim audit",Average prediction loss may be mistaken for the object of study.,7,PASS,Center selected-tail ranking and high-N selected utility.
+Theory,"generated artifacts, v4 manuscript text, strict claim audit",Monte Carlo could be confused with the theorem.,8,PASS,Cite exact finite-pool curves and report MC agreement only as validation.
+Theory,"generated artifacts, v4 manuscript text, strict claim audit",The law might not cover energy scores.,9,PASS,Use S=-E convention and keep score monotonicity explicit.
+Theory,"generated artifacts, v4 manuscript text, strict claim audit",The theorem could be duplicated from other best-of-N wrappers.,10,PASS,Bind the mechanism to representation shadows and latent-real rank distortion.
+Learned JEPA,"generated artifacts, v4 manuscript text, strict claim audit",A reviewer may say the learned artifact is not JEPA-style.,11,PASS,"Audit learned encoder, target embedding, action-conditioned predictor, latent loss, and no reconstruction objective."
+Learned JEPA,"generated artifacts, v4 manuscript text, strict claim audit",The learned result might be only a score artifact.,12,PASS,"Report real utility drop, regret, tail rank, and false-positive enrichment."
+Learned JEPA,"generated artifacts, v4 manuscript text, strict claim audit",Seed count is small.,13,PASS,"Report seed intervals, pilot robustness, and keep the claim toy-level."
+Learned JEPA,"generated artifacts, v4 manuscript text, strict claim audit",The shortcut data-generating process is constructed.,14,PASS,Admit construction and use it as a mechanism isolator.
+Learned JEPA,"generated artifacts, v4 manuscript text, strict claim audit",The value-shaped score may be too oracle-like.,15,PASS,"Call it a task-information diagnostic, not a deployment recipe."
+Visual,"generated artifacts, v4 manuscript text, strict claim audit",Flattened visual features may be too weak.,16,PASS,Include nonlinear visual encoder evidence as a separate gate.
+Visual,"generated artifacts, v4 manuscript text, strict claim audit",Synthetic images are still toy evidence.,17,PASS,State no high-capacity visual world model claim.
+Visual,"generated artifacts, v4 manuscript text, strict claim audit",The visual failure might not share the learned mechanism.,18,PASS,"Report JEPA-style checklist, training loss, raw failure, and safe repair."
+Visual,"generated artifacts, v4 manuscript text, strict claim audit",The nonlinear visual result could be under-documented.,19,PASS,"Include hidden dimension, no reconstruction objective, and validation-loss decrease."
+Visual,"generated artifacts, v4 manuscript text, strict claim audit",The figures could be cherry-picked.,20,PASS,Use generated scorecards and table-level artifact references.
+Benchmark,"generated artifacts, v4 manuscript text, strict claim audit",Classic-control evidence may be mistaken for robotics.,21,PASS,"Keep robotics, Fetch, Meta-World, and real robots as non-claims."
+Benchmark,"generated artifacts, v4 manuscript text, strict claim audit",Actual rollout returns must be explicit.,22,PASS,Use Gymnasium scorecard rows with actual environment returns.
+Benchmark,"generated artifacts, v4 manuscript text, strict claim audit",The optional dependency might destabilize reproduction.,23,PASS,Keep guarded benchmark artifacts and dependency status in the audit.
+Benchmark,"generated artifacts, v4 manuscript text, strict claim audit",Pendulum magnitudes differ from toy utilities.,24,PASS,Discuss environment-specific scales rather than averaging them naively.
+Benchmark,"generated artifacts, v4 manuscript text, strict claim audit",Lossy proxy may be too simple.,25,PASS,"Present it as an external stress test for proxy selection, not JEPA validation."
+Repair,"generated artifacts, v4 manuscript text, strict claim audit",Ordinary calibration might be enough.,26,PASS,Show tail-aware and safe scorer increments over ordinary calibration.
+Repair,"generated artifacts, v4 manuscript text, strict claim audit",Uncertainty and false-positive penalties need attribution.,27,PASS,Use repair-ablation scorecard rows.
+Repair,"generated artifacts, v4 manuscript text, strict claim audit",No-value realism could be questioned.,28,PASS,Audit no-value safe improvements separately from value-channel results.
+Repair,"generated artifacts, v4 manuscript text, strict claim audit",Oracle gap closure may hide low raw difficulty.,29,PASS,Report raw high-N regret and closure lower bounds.
+Repair,"generated artifacts, v4 manuscript text, strict claim audit",Pilot labels could be too many.,30,PASS,"Report the 1, 2, 4, 6, 8, 12 pilot-state grid."
+Tail,"generated artifacts, v4 manuscript text, strict claim audit",Global correlation could be adequate.,31,PASS,Use tail-rank correlation and selected-tail false-positive rates.
+Tail,"generated artifacts, v4 manuscript text, strict claim audit",Bottom-quartile rates may be arbitrary.,32,PASS,"Report quantile, enrichment, and repair reductions."
+Tail,"generated artifacts, v4 manuscript text, strict claim audit",High-N may only expose rare unlucky samples.,33,PASS,Use exact finite-pool expectation and candidate-budget scaling curves.
+Tail,"generated artifacts, v4 manuscript text, strict claim audit",Stop rules might be post hoc.,34,PASS,Report inference-scaling and over-selection scorecards.
+Tail,"generated artifacts, v4 manuscript text, strict claim audit",Mode observability might be unrelated.,35,PASS,Show hidden-blind to mode-aware repair in the observability ablation.
+Rigor,"generated artifacts, v4 manuscript text, strict claim audit",Artifacts could be stale.,36,PASS,Run artifact integrity and strict claim audit from generated files.
+Rigor,"generated artifacts, v4 manuscript text, strict claim audit",Figures could be disconnected from tables.,37,PASS,Generate figures from CSV/JSON artifacts in deterministic scripts.
+Rigor,"generated artifacts, v4 manuscript text, strict claim audit",The paper may be too short to support the claims.,38,PASS,"Expand v3 with mechanisms, ablations, attacks, limitations, and reproducibility details."
+Rigor,"generated artifacts, v4 manuscript text, strict claim audit",The final PDF might not match Desktop.,39,PASS,Hash-check repo final and Desktop copies.
+Rigor,"generated artifacts, v4 manuscript text, strict claim audit",LaTeX may have unresolved references.,40,PASS,"Build through pdflatex, bibtex, and log checks."
+Duplication,"generated artifacts, v4 manuscript text, strict claim audit",The first theorem resembles other best-of-N papers.,41,PASS,Position it as support machinery and make JEPA representation-shadow the scientific object.
+Duplication,"generated artifacts, v4 manuscript text, strict claim audit",The paper could read like WAM with names swapped.,42,PASS,"Use JEPA validity, target embeddings, latent compatibility, and no WAM dynamics-mismatch language."
+Duplication,"generated artifacts, v4 manuscript text, strict claim audit",Tables could look generic across papers.,43,PASS,"Use JEPA-specific rows: target embedding, visual encoder, no-value safe scorer, Gymnasium proxy."
+Duplication,"generated artifacts, v4 manuscript text, strict claim audit",The contribution could be copied wrapper text.,44,PASS,Add a source-firewall section and reviewer-facing identity matrix.
+Duplication,"generated artifacts, v4 manuscript text, strict claim audit",Side-by-side papers may look similar.,45,PASS,"Make representation shadows, selected-tail false positives, and JEPA validity central."
+Writing,"generated artifacts, v4 manuscript text, strict claim audit",The abstract may overclaim.,46,PASS,Keep non-claims in the abstract and conclusion.
+Writing,"generated artifacts, v4 manuscript text, strict claim audit",The limitation section may be too soft.,47,PASS,"List constructed toys, small encoders, limited seeds, and no robots plainly."
+Writing,"generated artifacts, v4 manuscript text, strict claim audit",The repair section may bury no-value results.,48,PASS,Separate no-value and value-channel repair claims.
+Writing,"generated artifacts, v4 manuscript text, strict claim audit",The experiments may not be scannable.,49,PASS,Add family-by-family and gate-by-gate tables.
+Writing,"generated artifacts, v4 manuscript text, strict claim audit",A reviewer may ask what would falsify the claim.,50,PASS,State the rank-preserving upper-tail condition under which high N helps.
+Benchmark,"v4 protocol-freeze, benchmark, source-map, and claim-gate artifacts",A reviewer may reject toy-only evidence as too narrow.,51,PASS,Promote the Gymnasium rows only as actual-rollout classic-control stress tests and keep robotics claims as non-claims.
+Benchmark,"v4 protocol-freeze, benchmark, source-map, and claim-gate artifacts",The benchmark proxy might be mistaken for a learned JEPA model.,52,PASS,"Label it as lossy-proxy selection under actual returns, not JEPA validation."
+Benchmark,"v4 protocol-freeze, benchmark, source-map, and claim-gate artifacts",Environment returns live on incompatible scales.,53,PASS,"Report environment-level rows, gates, and return units instead of averaging benchmark returns."
+Baselines,"v4 protocol-freeze, benchmark, source-map, and claim-gate artifacts",A reviewer may ask whether calibration alone is enough.,54,PASS,"Keep ordinary, tail-aware, no-value safe, value-channel safe, random, latent, and oracle rows separate."
+Baselines,"v4 protocol-freeze, benchmark, source-map, and claim-gate artifacts",A reviewer may call the value scorer an oracle baseline.,55,PASS,Frame value-shaped scoring as a mechanism upper bound and separately gate no-value safe repair.
+Protocol,"v4 protocol-freeze, benchmark, source-map, and claim-gate artifacts",The method may be tuned after seeing failures.,56,PASS,"Freeze code, seeds, tasks, metrics, baselines, stress conditions, thresholds, and claim gates before final reporting."
+Protocol,"v4 protocol-freeze, benchmark, source-map, and claim-gate artifacts",Stress tests might be chosen after the story was known.,57,PASS,"Use generated adversarial scorecards as development teachers, then make final evidence measurement-only."
+Claims,"v4 protocol-freeze, benchmark, source-map, and claim-gate artifacts",The title might still imply universal anti-search behavior.,58,PASS,State the rank-preserving upper-tail condition under which larger candidate budgets should help.
+Writing,"v4 protocol-freeze, benchmark, source-map, and claim-gate artifacts",The paper may read like a generic best-of-N theorem wrapper.,59,PASS,"Move the theorem into support role and foreground JEPA encoders, target embeddings, latent scores, and representation shadows."
+Reproducibility,"v4 protocol-freeze, benchmark, source-map, and claim-gate artifacts",A fresh agent may not know which artifact is final.,60,PASS,"Build a v4 Desktop PDF, matching repo final PDF, manifest, source-map row, and GitHub commit."

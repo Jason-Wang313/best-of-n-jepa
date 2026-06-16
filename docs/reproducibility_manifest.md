@@ -14,6 +14,9 @@ This repository is designed for CPU-first regeneration. The canonical run is ser
 | `python -m pytest -q` | Unit tests for theorem identities, diagnostics, and reproducibility. | PASS in `docs/final_audit.md` |
 | `python scripts/build_paper.py --target iclr-submission` | Compile the anonymous ICLR manuscript, build the anonymous supplement zip, run submission-readiness checks, and export the two submission artifacts to Downloads. | PASS in local submission-readiness check |
 | `python scripts/build_paper.py --check-only` | Run the ICLR PDF and supplement checks without exporting to Downloads. | PASS in local submission-readiness check |
+| `python experiments/v4_cached_evidence.py` | Regenerate v4 cached evidence, protocol-freeze gates, benchmark bridge, rubric map, and 60-round attack ledger. | PASS in v4 finalization |
+| `python scripts/build_v4_paper.py` | Compile the repository-final v4 PDF, copy it to `paper/final/` and the Desktop, and write the final manifest. | PASS in v4 finalization |
+| `python scripts/run_v4_claim_audit.py` | Verify v4 page count, PDF markers, source-map row, stale Desktop copies, hashes, protocol/rubric/benchmark gates, and claim hygiene. | PASS in v4 finalization |
 
 ## Artifact Contract
 
@@ -63,6 +66,11 @@ Smoke artifacts use the same layout under `results/smoke/`.
 | Pilot-budget robustness | `experiments/pilot_robustness_scorecard.py` | `results/figures/fig33_pilot_robustness_scorecard.png` |
 | Paper-strengthening acceptance criteria | `experiments/acceptance_criteria_scorecard.py` | `results/figures/fig34_acceptance_criteria_scorecard.png` |
 | Artifact integrity | `experiments/artifact_integrity.py` | `results/figures/fig14_artifact_integrity.png` |
+| V4 cached evidence matrix | `experiments/v4_cached_evidence.py` | `results/figures/fig35_v4_jepa_evidence_matrix.png` |
+| V4 benchmark protocol bridge | `experiments/v4_cached_evidence.py` | `results/figures/fig41_v4_benchmark_protocol_bridge.png` |
+| V4 protocol-freeze matrix | `experiments/v4_cached_evidence.py` | `results/figures/fig42_v4_protocol_freeze_matrix.png` |
+| V4 reviewer attack coverage | `experiments/v4_cached_evidence.py` | `results/figures/fig43_v4_reviewer_attack_coverage.png` |
+| V4 ICLR-style rubric map | `experiments/v4_cached_evidence.py` | `results/figures/fig44_v4_iclr_style_rubric_map.png` |
 
 ## Determinism Notes
 

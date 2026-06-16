@@ -4,6 +4,36 @@ Project: "Representation Shadows in JEPA-Style Latent Planning: When More Latent
 
 Date: 2026-06-09
 
+## 2026-06-16 V4 Finalization Update
+
+The repository-final v4 paper is `paper/final/latent-best-of-n-jepa-v4.pdf` and the matching Desktop artifact is `C:\Users\wangz\OneDrive\Desktop\latent-best-of-n-jepa-v4.pdf`.
+
+V4 adds a cached finalization layer on top of the canonical artifacts:
+
+- `experiments/v4_cached_evidence.py`;
+- `scripts/build_v4_paper.py`;
+- `scripts/run_v4_claim_audit.py`;
+- `results/v4_cached_evidence_summary.json`;
+- `results/tables/v4_benchmark_protocol_bridge.csv`;
+- `results/tables/v4_protocol_freeze_gates.csv`;
+- `results/tables/v4_iclr_style_rubric_map.csv`;
+- `results/tables/v4_reviewer_attack_ledger.csv`;
+- Figures 35-38 and 40-44 as v4-named evidence, benchmark, protocol, attack, source-firewall, and rubric figures.
+
+Final v4 gates:
+
+- `python -m compileall src experiments scripts tests -q`: PASS.
+- `python -m pytest -q`: PASS, 30 tests.
+- `python experiments/acceptance_criteria_scorecard.py`: PASS.
+- `python experiments/artifact_integrity.py`: PASS.
+- `python scripts/claim_audit.py --fail-on-error`: PASS.
+- `python scripts/build_v4_paper.py`: PASS, 28 pages.
+- `python scripts/run_v4_claim_audit.py`: PASS, 28/28 checks.
+
+Final v4 PDF SHA-256: `6b10ba3e8a804b2933238ecf618bcab137ae0fc93d1374ee56a581125a962769`.
+
+The Desktop source map now points to `latent-best-of-n-jepa-v4.pdf`. The v4 final audit verifies the source-map row, stale v2/v3 Desktop copies are absent, the repo and Desktop PDFs have matching hashes, all 60 reviewer attacks pass, all 12 protocol-freeze gates pass, all 7 ICLR-style rubric axes pass, both Gymnasium benchmark gates pass, and unsupported robotics/Fetch/Meta-World/broad-benchmark/universal-repair claims remain non-claims.
+
 ## 2026-06-09 Strengthening Update
 
 The artifact set has been extended beyond the earlier v1/v2 audit with:

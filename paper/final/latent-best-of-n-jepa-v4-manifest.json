@@ -1,0 +1,9 @@
+{
+  "desktop_pdf": "C:\\Users\\wangz\\OneDrive\\Desktop\\latent-best-of-n-jepa-v4.pdf",
+  "final_pdf": "paper\\final\\latent-best-of-n-jepa-v4.pdf",
+  "generated_evidence": "results/v4_cached_evidence_summary.json",
+  "job_name": "latent-best-of-n-jepa-v4",
+  "pages": 28,
+  "sha256": "6b10ba3e8a804b2933238ecf618bcab137ae0fc93d1374ee56a581125a962769",
+  "source_tex": "paper\\main.tex"
+}

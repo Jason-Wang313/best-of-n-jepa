@@ -337,8 +337,9 @@ python -m pytest -q
 python experiments/acceptance_criteria_scorecard.py
 python experiments/artifact_integrity.py
 python scripts/claim_audit.py --fail-on-error
-python scripts/build_v3_paper.py
-python scripts/run_v3_claim_audit.py
+python experiments/v4_cached_evidence.py
+python scripts/build_v4_paper.py
+python scripts/run_v4_claim_audit.py
 ```
 
 The experiments are CPU-oriented and deterministic for the configured seeds. The optional external benchmark is limited to Gymnasium classic-control environments. The supplement intentionally omits Git metadata, public repository URLs, local machine paths, build caches, Downloads exports, and LaTeX build intermediates.

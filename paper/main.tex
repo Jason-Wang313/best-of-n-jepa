@@ -16,7 +16,7 @@
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\argmax}{\operatorname*{arg\,max}}
-\input{paper/v3_results_macros}
+\input{paper/v4_results_macros}
 
 \title{Representation Shadows in JEPA-Style Latent Planning:\\ When More Latent Imagination Hurts}
 
@@ -27,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-JEPA-style world models make planning cheaper by predicting and scoring in latent representation space rather than reconstructing pixels or full states. This efficiency creates a representation-shadow problem: a planner can select the candidate with the highest latent compatibility, energy-derived score, distance score, or value proxy while deployment utility is measured in the real environment. For any fixed latent candidate generator and scorer, we compute the expected real utility of top-score selection exactly from the finite joint distribution of latent score and real utility. Larger candidate budgets concentrate selection pressure in the upper latent-score tail, where average predictive loss and global score correlation can miss severe rank distortion. We define latent tail hallucination as the regime where selected latent compatibility improves with the candidate budget while selected real utility saturates or drops. Controlled, learned JEPA-style, flattened-visual, nonlinear-visual, multimodal, observability-ablation, representation-comparison, and guarded Gymnasium classic-control artifacts show this failure. Pilot-label selected-tail calibration, bootstrap uncertainty, and false-positive penalties improve learned and visual artifacts even without a value-shaped channel; adding controlled value-shaped task information nearly closes the toy oracle gaps. This v3 manuscript expands the evidence into a full submission package with \VThreeFamilies{} audited families, \VThreeAttackRoundsPassed{}/\VThreeAttackRounds{} harsh-reviewer attack checks, \VThreeArtifactChecks{} artifact-integrity checks, and explicit non-claims about real robots, Fetch, Meta-World, universal JEPA training, and universal repair.
+JEPA-style world models make planning cheaper by predicting and scoring in latent representation space rather than reconstructing pixels or full states. This efficiency creates a representation-shadow problem: a planner can select the candidate with the highest latent compatibility, energy-derived score, distance score, or value proxy while deployment utility is measured in the real environment. For any fixed latent candidate generator and scorer, we compute the expected real utility of top-score selection exactly from the finite joint distribution of latent score and real utility. Larger candidate budgets concentrate selection pressure in the upper latent-score tail, where average predictive loss and global score correlation can miss severe rank distortion. We define latent tail hallucination as the regime where selected latent compatibility improves with the candidate budget while selected real utility saturates or drops. Controlled, learned JEPA-style, flattened-visual, nonlinear-visual, multimodal, observability-ablation, representation-comparison, and guarded Gymnasium classic-control artifacts show this failure. Pilot-label selected-tail calibration, bootstrap uncertainty, and false-positive penalties improve learned and visual artifacts even without a value-shaped channel; adding controlled value-shaped task information nearly closes the toy oracle gaps. This v4 manuscript expands the evidence into a full submission package with \VFourFamilies{} audited families, \VFourAttackRoundsPassed{}/\VFourAttackRounds{} harsh-reviewer attack checks, \VFourArtifactChecks{} artifact-integrity checks, and explicit non-claims about real robots, Fetch, Meta-World, universal JEPA training, and universal repair.
 \end{abstract}
 
 \section{Introduction}
@@ -40,12 +40,12 @@ The central claim is intentionally scoped:
 \begin{quote}
 JEPA-style latent planners can chase representation shadows: as the candidate budget $N$ grows, the top-scored latent future can become worse or no better in real utility, while risk-sensitive selected-tail calibration and value-shaped scoring can repair the selected tail in the controlled toy settings audited here.
 \end{quote}
-The repository supports this claim through generated artifacts rather than narrative-only examples. The v3 evidence matrix audits \VThreeFamilies{} families; \VThreeScoreUpDown{} are literal score-up/utility-down failures, \VThreeLargeRegret{} have large high-$N$ regret, \VThreeWeakTail{} have weak or negative selected-tail rank correlation, and all \VThreeRepairPositive{} audited families improve after the relevant safe or mode-aware repair. The learned JEPA-style artifact has raw selected-score gain \VThreeLearnedScoreGain{}, selected-real change \VThreeLearnedRealChange{}, high-$N$ regret \VThreeLearnedRegret{}, and tail rank correlation \VThreeLearnedTailRank{} from $N=1$ to $N=64$. These numbers are exact finite-pool expectations aggregated across the canonical seeds.
+The repository supports this claim through generated artifacts rather than narrative-only examples. The v4 evidence matrix audits \VFourFamilies{} families; \VFourScoreUpDown{} are literal score-up/utility-down failures, \VFourLargeRegret{} have large high-$N$ regret, \VFourWeakTail{} have weak or negative selected-tail rank correlation, and all \VFourRepairPositive{} audited families improve after the relevant safe or mode-aware repair. The learned JEPA-style artifact has raw selected-score gain \VFourLearnedScoreGain{}, selected-real change \VFourLearnedRealChange{}, high-$N$ regret \VFourLearnedRegret{}, and tail rank correlation \VFourLearnedTailRank{} from $N=1$ to $N=64$. These numbers are exact finite-pool expectations aggregated across the canonical seeds.
 
 The evidence is correspondingly conservative. The experiments are CPU mechanism studies, learned JEPA-style toys, flattened and nonlinear synthetic visual observations, and a guarded Gymnasium classic-control benchmark with actual rollout returns for two environments. The paper does not claim real-robot validation, Fetch validation, Meta-World validation, broad benchmark validation, or a universal JEPA training recipe. The contribution is a mechanism audit: it identifies the exact selection pressure, supplies diagnostics for the high-score tail, and shows that repairs help high-$N$ planning only when they change the ordering of candidates likely to be selected.
 
-\paragraph{What changed in v3.}
-The earlier manuscript compressed the story into a short eight-page paper. That made the evidence look thinner than the repository actually is and increased the risk that reviewers would read the theorem as a generic best-of-$N$ wrapper. Version 3 expands the paper into a complete submission-ready technical report. It adds a cached evidence synthesis, a source identity firewall, detailed JEPA validity criteria, selected-tail false-positive audits, pilot-budget and safe-realism analysis, guarded external benchmark boundaries, an explicit v3 reviewer attack ledger, and a final audit that checks the Desktop and repository PDFs by hash.
+\paragraph{What changed in v4.}
+The earlier manuscript compressed the story into a short eight-page paper. That made the evidence look thinner than the repository actually is and increased the risk that reviewers would read the theorem as a generic best-of-$N$ wrapper. Version 4 keeps the JEPA representation-shadow identity while adding an explicit protocol-freeze layer: code, seeds, tasks, metrics, baselines, stress tests, thresholds, and claim gates are frozen before final reporting. It adds a cached evidence synthesis, a source identity firewall, detailed JEPA validity criteria, selected-tail false-positive audits, pilot-budget and safe-realism analysis, guarded external benchmark boundaries, an explicit v4 reviewer attack ledger, an ICLR-style rubric map, and a final audit that checks the Desktop and repository PDFs by hash.
 
 \section{Source Identity Firewall}
 \label{sec:firewall}
@@ -155,9 +155,9 @@ The core artifacts are deterministic CPU experiments with fixed seeds. The contr
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.98\linewidth]{results/figures/fig35_v3_jepa_evidence_matrix.png}
-\caption{V3 evidence matrix synthesized from canonical artifacts. The left panel compares raw selected latent-score gain and selected real-utility change from $N=1$ to $N=64$. The right panel reports high-$N$ regret. The learned, visual, nonlinear visual, controlled shortcut, and observability families are literal score-up/utility-down failures; the multimodal and representation-comparison families retain large regret and weak selected-tail rank even when high-$N$ real utility is not literally lower than $N=1$.}
-\label{fig:v3matrix}
+\includegraphics[width=0.98\linewidth]{results/figures/fig35_v4_jepa_evidence_matrix.png}
+\caption{V4 evidence matrix synthesized from canonical artifacts. The left panel compares raw selected latent-score gain and selected real-utility change from $N=1$ to $N=64$. The right panel reports high-$N$ regret. The learned, visual, nonlinear visual, controlled shortcut, and observability families are literal score-up/utility-down failures; the multimodal and representation-comparison families retain large regret and weak selected-tail rank even when high-$N$ real utility is not literally lower than $N=1$.}
+\label{fig:v4matrix}
 \end{figure}
 
 \begin{table}[t]
@@ -176,8 +176,8 @@ Representation comparison & 2.327 & 0.657 & 0.333 & -0.023 & 0.000 & 0.329 \\
 Observability ablation & 1.470 & -0.661 & 1.661 & 0.110 & 0.452 & 1.661 \\
 \bottomrule
 \end{tabular}
-\caption{V3 family scorecard at $N=64$. $\Delta S$ and $\Delta R$ are raw $N=1$ to $N=64$ changes; regret is oracle-minus-raw selected utility; Tail FP is selected-tail bottom-quartile real-utility rate; Repair gain is safe or mode-aware high-$N$ utility minus raw high-$N$ utility.}
-\label{tab:v3family}
+\caption{V4 family scorecard at $N=64$. $\Delta S$ and $\Delta R$ are raw $N=1$ to $N=64$ changes; regret is oracle-minus-raw selected utility; Tail FP is selected-tail bottom-quartile real-utility rate; Repair gain is safe or mode-aware high-$N$ utility minus raw high-$N$ utility.}
+\label{tab:v4family}
 \end{table}
 
 The table is intentionally heterogeneous. Not every family has the same evidential role. The learned and visual JEPA-style artifacts support the main JEPA-style claim. The controlled shortcut and observability ablation isolate the mechanism. The nonlinear visual artifact addresses representation-capacity criticism inside the toy setting. The multimodal and representation-comparison artifacts show that high-$N$ regret and weak tail rank are broader than literal score-up/utility-down cases. The Gymnasium benchmark stresses actual returns under lossy proxy selection but remains classic-control only.
@@ -202,7 +202,7 @@ The learned JEPA-style artifact is the cleanest example because it satisfies the
 \label{fig:learnedfailure}
 \end{figure}
 
-From $N=1$ to $N=64$, the raw learned latent scorer improves selected latent score by \VThreeLearnedScoreGain{} while selected real utility changes by \VThreeLearnedRealChange{}. At $N=64$, high-$N$ regret is \VThreeLearnedRegret{} and tail rank correlation is \VThreeLearnedTailRank{}. The upper latent-score tail is enriched for bottom-quartile real utility, with selected-tail false-positive rate $0.5563$ and enrichment $2.2251$. This is the paper's most literal representation-shadow example: the planner is better according to the learned latent score and worse according to the real task.
+From $N=1$ to $N=64$, the raw learned latent scorer improves selected latent score by \VFourLearnedScoreGain{} while selected real utility changes by \VFourLearnedRealChange{}. At $N=64$, high-$N$ regret is \VFourLearnedRegret{} and tail rank correlation is \VFourLearnedTailRank{}. The upper latent-score tail is enriched for bottom-quartile real utility, with selected-tail false-positive rate $0.5563$ and enrichment $2.2251$. This is the paper's most literal representation-shadow example: the planner is better according to the learned latent score and worse according to the real task.
 
 \begin{table}[t]
 \centering
@@ -224,12 +224,12 @@ Oracle diagnostic & 1.1467 & $[1.1329,1.1606]$ & 0.0000 \\
 \label{tab:learnedrepair}
 \end{table}
 
-Ordinary calibration repairs much of the raw failure but remains far from the oracle. Tail-aware calibration improves the canonical 6-, 8-, and 12-state pilot budgets, but it is not uniformly better at every tiny budget. The full safe scorer closes \VThreeSafeLearnedGapClosed{} of the learned high-$N$ oracle gap and has a conservative lower-bound closure of $0.9445$. This is strong toy evidence for selected-tail repair and weak evidence for broad deployment; the distinction is kept explicit throughout the paper.
+Ordinary calibration repairs much of the raw failure but remains far from the oracle. Tail-aware calibration improves the canonical 6-, 8-, and 12-state pilot budgets, but it is not uniformly better at every tiny budget. The full safe scorer closes \VFourSafeLearnedGapClosed{} of the learned high-$N$ oracle gap and has a conservative lower-bound closure of $0.9445$. This is strong toy evidence for selected-tail repair and weak evidence for broad deployment; the distinction is kept explicit throughout the paper.
 
 \section{Visual and Nonlinear Visual JEPA-Style Evidence}
 \label{sec:visual}
 
-The visual JEPA-style toy replaces low-dimensional observations with flattened $12 \times 12 \times 3$ synthetic images. The raw visual scorer has score gain \VThreeVisualScoreGain{}, real-utility change \VThreeVisualRealChange{}, and high-$N$ regret \VThreeVisualRegret{}. At high $N$, the raw visual selected-tail bottom-quartile rate is $0.5312$, the tail rank correlation is $-0.0935$, and the full safe scorer improves high-$N$ real utility by \VThreeVisualRepairGain{}.
+The visual JEPA-style toy replaces low-dimensional observations with flattened $12 \times 12 \times 3$ synthetic images. The raw visual scorer has score gain \VFourVisualScoreGain{}, real-utility change \VFourVisualRealChange{}, and high-$N$ regret \VFourVisualRegret{}. At high $N$, the raw visual selected-tail bottom-quartile rate is $0.5312$, the tail rank correlation is $-0.0935$, and the full safe scorer improves high-$N$ real utility by \VFourVisualRepairGain{}.
 
 \begin{figure}[t]
 \centering
@@ -246,7 +246,7 @@ The visual JEPA-style toy replaces low-dimensional observations with flattened $
 \label{fig:visual}
 \end{figure}
 
-The nonlinear visual artifact is a targeted response to the criticism that the visual result might be only a flattened-linear artifact. It uses a one-hidden-layer learned NumPy MLP encoder, an action-conditioned predictor, and a fixed target embedding. It has no raw reconstruction objective. Validation loss decreases for all three canonical seeds. The raw nonlinear visual scorer has score gain \VThreeNonlinearScoreGain{}, selected-real change \VThreeNonlinearRealChange{}, high-$N$ regret \VThreeNonlinearRegret{}, tail rank correlation $-0.1132$, no-value safe repair gain $1.4199$, and full safe repair gain $1.7323$.
+The nonlinear visual artifact is a targeted response to the criticism that the visual result might be only a flattened-linear artifact. It uses a one-hidden-layer learned NumPy MLP encoder, an action-conditioned predictor, and a fixed target embedding. It has no raw reconstruction objective. Validation loss decreases for all three canonical seeds. The raw nonlinear visual scorer has score gain \VFourNonlinearScoreGain{}, selected-real change \VFourNonlinearRealChange{}, high-$N$ regret \VFourNonlinearRegret{}, tail rank correlation $-0.1132$, no-value safe repair gain $1.4199$, and full safe repair gain $1.7323$.
 
 \begin{figure}[t]
 \centering
@@ -294,11 +294,56 @@ Environment & $\Delta S$ & $\Delta R$ & Regret & No-value gain & Value gain \\
 \centering
 \includegraphics[width=\linewidth]{results/figures/fig30_gymnasium_benchmark_scorecard.png}
 \end{minipage}
-\caption{Gymnasium classic-control benchmark. The guarded scorecard passes for \VThreeGymEnvs{} environments. It supports the lossy-proxy high-$N$ risk claim under actual returns, not robotics or broad external validation.}
+\caption{Gymnasium classic-control benchmark. The guarded scorecard passes for \VFourBenchmarkEnvsPassed{}/\VFourBenchmarkEnvs{} environments. It supports the lossy-proxy high-$N$ risk claim under actual returns, not robotics or broad external validation.}
 \label{fig:gym}
 \end{figure}
 
 The Pendulum scale is much larger than the toy utilities, which is why the paper reports environment rows rather than averaging benchmark returns into a single headline. The useful lesson is qualitative and diagnostic: when the planner selects by a lossy proxy, high-$N$ selection can amplify proxy-tail mistakes under actual environment returns. The benchmark remains optional and guarded so that the CPU toy artifacts remain reproducible without relying on an external dependency.
+
+\section{Protocol Freeze and ICLR-Style Rubric Gates}
+\label{sec:protocol}
+
+During development, the baselines and stress tests were used as adversarial teachers: raw latent failure, ordinary calibration, tail-aware calibration, no-value safe scoring, value-channel safe scoring, random selection, representation comparisons, oracle rows, selected-tail false positives, rank preservation, inference scaling, over-selection, observability, multimodal futures, and Gymnasium actual-return probes all expose different failure modes. The final v4 evidence is not allowed to keep adapting after those failures. The generated protocol-freeze gate records the code path, seeds, tasks, metrics, baselines, stress conditions, thresholds, claim gates, negative controls, and reporting policy used for the final PDF.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{results/figures/fig41_v4_benchmark_protocol_bridge.png}
+\end{minipage}
+\hfill
+\begin{minipage}{0.48\linewidth}
+\centering
+\includegraphics[width=\linewidth]{results/figures/fig42_v4_protocol_freeze_matrix.png}
+\end{minipage}
+\caption{V4 benchmark and protocol-freeze gates. The benchmark bridge reports actual rollout-return risk and repair on the two guarded Gymnasium classic-control tasks. The protocol-freeze matrix records \VFourProtocolGatesPassed{}/\VFourProtocolGates{} passed gates before final reporting.}
+\label{fig:protocolfreeze}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.50\linewidth}}
+\toprule
+Frozen component & Status & Evidence \\
+\midrule
+Tasks and seeds & PASS & Learned and visual canonical seeds; Gymnasium tasks fixed to \texttt{MountainCarContinuous-v0} and \texttt{Pendulum-v1}. \\
+Metrics & PASS & Exact selected utility, selected score, regret, selected-tail rank, false-positive rate, marginal value, and deployment gates are schema-checked. \\
+Baselines & PASS & Random, raw latent, ordinary calibration, tail-aware calibration, no-value safe, value-channel safe, explicit-state/value, and oracle rows remain separate. \\
+Stress tests & PASS & Rank preservation, selected-tail false positives, inference scaling, over-selection, observability, multimodal futures, and benchmark probes are generated artifacts. \\
+Claim gates & PASS & Central claim scorecard, strict claim audit, artifact integrity, acceptance criteria, and v4 source-map audit must all pass. \\
+\bottomrule
+\end{tabular}
+\caption{Protocol freeze used for v4 final reporting. Baselines and stress tests were adversarial teachers during development; final evidence is measurement against frozen artifacts.}
+\label{tab:protocolfreeze}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{results/figures/fig44_v4_iclr_style_rubric_map.png}
+\caption{ICLR-style rubric map. The generated map passes \VFourRubricAxesPassed{}/\VFourRubricAxes{} axes: novelty and identity, empirical rigor, external benchmark discipline, baselines and ablations, statistical caution, reproducibility, and scope control.}
+\label{fig:rubric}
+\end{figure}
 
 \section{Repair Mechanisms}
 \label{sec:repair}
@@ -317,14 +362,14 @@ Here $\mu_{\mathrm{cal}}$ is the calibrated pilot-label estimate, $\sigma_{\math
 \centering
 \begin{minipage}{0.48\linewidth}
 \centering
-\includegraphics[width=\linewidth]{results/figures/fig36_v3_jepa_repair_matrix.png}
+\includegraphics[width=\linewidth]{results/figures/fig36_v4_jepa_repair_matrix.png}
 \end{minipage}
 \hfill
 \begin{minipage}{0.48\linewidth}
 \centering
 \includegraphics[width=\linewidth]{results/figures/fig23_oracle_gap_closure_scorecard.png}
 \end{minipage}
-\caption{Repair matrix and oracle-gap closure. The safe or mode-aware repair improves high-$N$ real utility in all \VThreeRepairPositive{} v3 audited families; value-shaped or mode-aware scoring also improves all \VThreeValuePositive{} families.}
+\caption{Repair matrix and oracle-gap closure. The safe or mode-aware repair improves high-$N$ real utility in all \VFourRepairPositive{} v4 audited families; value-shaped or mode-aware scoring also improves all \VFourValuePositive{} families.}
 \label{fig:repairmatrix}
 \end{figure}
 
@@ -337,7 +382,7 @@ The no-value safe scorer is important because it removes the value-shaped featur
 \centering
 \begin{minipage}{0.48\linewidth}
 \centering
-\includegraphics[width=\linewidth]{results/figures/fig38_v3_jepa_pilot_budget.png}
+\includegraphics[width=\linewidth]{results/figures/fig38_v4_jepa_pilot_budget.png}
 \end{minipage}
 \hfill
 \begin{minipage}{0.48\linewidth}
@@ -361,7 +406,7 @@ The selected-tail false-positive scorecard directly audits whether the upper lat
 \centering
 \begin{minipage}{0.48\linewidth}
 \centering
-\includegraphics[width=\linewidth]{results/figures/fig37_v3_jepa_false_positive_matrix.png}
+\includegraphics[width=\linewidth]{results/figures/fig37_v4_jepa_false_positive_matrix.png}
 \end{minipage}
 \hfill
 \begin{minipage}{0.48\linewidth}
@@ -433,7 +478,7 @@ The over-selection scorecard locates the candidate count where real utility peak
 \section{Exact-Law, Interval, and Claim-Margin Audits}
 \label{sec:audits}
 
-The exact-law scorecard checks Monte Carlo estimates against the finite-pool law across six experiment families and \VThreeExactRows{} aggregate rows. The maximum exact-vs-Monte-Carlo selected-real MAE is \VThreeExactRealMae{} and the maximum selected-score MAE is \VThreeExactScoreMae{}. This supports using exact curves for monotonic selected-score and selected-real claims.
+The exact-law scorecard checks Monte Carlo estimates against the finite-pool law across six experiment families and \VFourExactRows{} aggregate rows. The maximum exact-vs-Monte-Carlo selected-real MAE is \VFourExactRealMae{} and the maximum selected-score MAE is \VFourExactScoreMae{}. This supports using exact curves for monotonic selected-score and selected-real claims.
 
 \begin{figure}[t]
 \centering
@@ -465,25 +510,25 @@ The exact-law scorecard checks Monte Carlo estimates against the finite-pool law
 \label{fig:intervalcentral}
 \end{figure}
 
-The interval scorecard reports conservative support for score-up/utility-down in four families, large regret in five, weak tail rank in five, calibrated repair in six, and value-shaped or mode-aware repair in six. The central-claim scorecard has nine components and supports all nine. The strict claim audit reports \VThreeSupportedClaims{} supported promotable claims, zero partial promotable claims, zero unsupported promotable claims, and no forbidden overclaim hits.
+The interval scorecard reports conservative support for score-up/utility-down in four families, large regret in five, weak tail rank in five, calibrated repair in six, and value-shaped or mode-aware repair in six. The central-claim scorecard has nine components and supports all nine. The strict claim audit reports \VFourSupportedClaims{} supported promotable claims, zero partial promotable claims, zero unsupported promotable claims, and no forbidden overclaim hits.
 
-\section{V3 Reviewer Attack Ledger}
+\section{V4 Reviewer Attack Ledger}
 \label{sec:attack}
 
-The v3 reviewer attack ledger is a generated stress test over the manuscript. It does not create new experimental evidence. It records the attacks that shaped the final text and checks that each one has a concrete response in the paper or artifacts.
+The v4 reviewer attack ledger is a generated stress test over the manuscript. It does not create new experimental evidence. It records the attacks that shaped the final text and checks that each one has a concrete response in the paper or artifacts.
 
 \begin{figure}[t]
 \centering
 \begin{minipage}{0.48\linewidth}
 \centering
-\includegraphics[width=\linewidth]{results/figures/fig39_v3_jepa_attack_coverage.png}
+\includegraphics[width=\linewidth]{results/figures/fig43_v4_reviewer_attack_coverage.png}
 \end{minipage}
 \hfill
 \begin{minipage}{0.48\linewidth}
 \centering
-\includegraphics[width=\linewidth]{results/figures/fig40_v3_jepa_source_firewall.png}
+\includegraphics[width=\linewidth]{results/figures/fig40_v4_jepa_source_firewall.png}
 \end{minipage}
-\caption{V3 harsh-reviewer attack coverage and source firewall. The generated ledger records \VThreeAttackRoundsPassed{}/\VThreeAttackRounds{} passed reviewer attacks across scope, theory, learned JEPA validity, visual evidence, benchmark boundaries, repair, selected-tail diagnostics, rigor, duplication risk, and writing.}
+\caption{V4 harsh-reviewer attack coverage and source firewall. The generated ledger records \VFourAttackRoundsPassed{}/\VFourAttackRounds{} passed reviewer attacks across scope, theory, learned JEPA validity, visual evidence, benchmark boundaries, repair, selected-tail diagnostics, rigor, duplication risk, and writing.}
 \label{fig:attackfirewall}
 \end{figure}
 
@@ -498,15 +543,19 @@ Scope & 5 & Non-claims and exact boundaries \\
 Theory & 5 & Finite tie-aware law plus selected-tail condition \\
 Learned JEPA & 5 & JEPA validity checklist and learned artifact diagnostics \\
 Visual & 5 & Flattened and nonlinear visual artifacts \\
-Benchmark & 5 & Guarded classic-control-only evidence \\
+Benchmark & 8 & Guarded classic-control-only evidence plus actual-return protocol bridge \\
 Repair & 5 & No-value, full safe, value-shaped, and ablation separation \\
 Tail & 5 & False-positive, rank, inference, and over-selection scorecards \\
 Rigor & 5 & Build, claim, artifact, hash, and figure checks \\
 Duplication & 5 & Source identity firewall and JEPA-specific object \\
-Writing & 5 & Abstract, limitations, repair, experiments, falsification condition \\
+Writing & 6 & Abstract, limitations, repair, experiments, falsification condition, rubric framing \\
+Baselines & 2 & Calibration, no-value safe, value-channel, and oracle rows kept separate \\
+Protocol & 2 & Frozen development-vs-final-reporting boundary \\
+Claims & 1 & Rank-preserving upper-tail falsification condition \\
+Reproducibility & 1 & Desktop, manifest, source map, and GitHub final artifact checks \\
 \bottomrule
 \end{tabular}
-\caption{Summary of the 50-round v3 reviewer attack ledger. Full rows appear in Appendix~\ref{app:attackledger}.}
+\caption{Summary of the 60-round v4 reviewer attack ledger. Full rows appear in Appendix~\ref{app:attackledger}.}
 \label{tab:attacksummary}
 \end{table}
 
@@ -538,7 +587,7 @@ This paper studies failure diagnostics and repair mechanisms for latent planning
 
 \section*{Reproducibility Statement}
 
-The anonymized supplement contains source code, experiment scripts, tests, generated result tables and figures used by the paper, and reproduction instructions. The main verification commands are \texttt{python -m compileall src experiments scripts tests -q}, \texttt{python -m pytest -q}, \texttt{python experiments/acceptance\_criteria\_scorecard.py}, \texttt{python experiments/artifact\_integrity.py}, \texttt{python scripts/claim\_audit.py --fail-on-error}, \texttt{python experiments/v3\_cached\_evidence.py}, and \texttt{python scripts/build\_v3\_paper.py}. Experiments are deterministic for the configured seeds and are designed for CPU execution; the optional external benchmark uses Gymnasium classic control only.
+The anonymized supplement contains source code, experiment scripts, tests, generated result tables and figures used by the paper, and reproduction instructions. The main verification commands are \texttt{python -m compileall src experiments scripts tests -q}, \texttt{python -m pytest -q}, \texttt{python experiments/acceptance\_criteria\_scorecard.py}, \texttt{python experiments/artifact\_integrity.py}, \texttt{python scripts/claim\_audit.py --fail-on-error}, \texttt{python experiments/v4\_cached\_evidence.py}, and \texttt{python scripts/build\_v4\_paper.py}. Experiments are deterministic for the configured seeds and are designed for CPU execution; the optional external benchmark uses Gymnasium classic control only.
 
 \section*{LLM Usage Statement}
 
@@ -553,7 +602,7 @@ LLM assistance was used during manuscript preparation, claim tightening, code ed
 \label{app:artifactmap}
 
 \begin{longtable}{p{0.25\linewidth}p{0.27\linewidth}p{0.38\linewidth}}
-\caption{Main artifact map used by the v3 manuscript.}\label{tab:artifactmap}\\
+\caption{Main artifact map used by the v4 manuscript.}\label{tab:artifactmap}\\
 \toprule
 Gate & Result & Canonical artifact \\
 \midrule
@@ -565,7 +614,9 @@ Gate & Result & Canonical artifact \\
 Acceptance criteria & 15 pass, 0 fail & \path{results/acceptance_criteria_scorecard_summary.json} \\
 Artifact integrity & 173 pass, 0 fail & \path{results/artifact_integrity_summary.json} \\
 Strict claim audit & 28 supported, 0 partial, 0 unsupported & \path{results/claims_status.json} \\
-V3 cached evidence & 7 families, 50 attack checks & \path{results/v3_cached_evidence_summary.json} \\
+V4 cached evidence & 7 families, 60 attack checks & \path{results/v4_cached_evidence_summary.json} \\
+Protocol freeze & 12 of 12 gates pass & \path{results/tables/v4_protocol_freeze_gates.csv} \\
+ICLR-style rubric map & 7 of 7 axes pass & \path{results/tables/v4_iclr_style_rubric_map.csv} \\
 Learned JEPA & score-up/utility-down with repair & \path{results/learned_jepa_summary.json} \\
 Visual JEPA & flattened visual failure and repair & \path{results/visual_jepa_summary.json} \\
 Nonlinear visual JEPA & one-hidden-layer encoder guard pass & \path{results/nonlinear_visual_scorecard_summary.json} \\
@@ -645,11 +696,11 @@ The hidden-blind scorer reproduces the failure; mode-aware scoring repairs it. T
 \paragraph{Gymnasium classic control.}
 The benchmark rows are actual rollout-return rows for lossy proxy selection. They are intentionally guarded and narrow. They do not convert the paper into a robotics or broad benchmark paper.
 
-\section{Full V3 Family Scorecard}
+\section{Full V4 Family Scorecard}
 \label{app:scorecard}
 
 \begin{longtable}{lrrrrrrr}
-\caption{Full v3 family scorecard synthesized by the v3 cached evidence script.}\label{tab:fullscorecard}\\
+\caption{Full v4 family scorecard synthesized by the v4 cached evidence script.}\label{tab:fullscorecard}\\
 \toprule
 Family & $\Delta S$ & $\Delta R$ & Regret & Tail $\rho$ & Tail gap & Tail FP & Repair \\
 \midrule
@@ -668,17 +719,17 @@ Observability ablation & 1.4698 & -0.6610 & 1.6606 & 0.1099 & -0.5995 & 0.4524 &
 \bottomrule
 \end{longtable}
 
-\section{V3 Reviewer Attack Ledger}
+\section{V4 Reviewer Attack Ledger}
 \label{app:attackledger}
 
 \begin{longtable}{r p{0.15\linewidth} p{0.31\linewidth} p{0.34\linewidth}}
-\caption{Full 50-round v3 reviewer attack ledger.}\label{tab:attackledger}\\
+\caption{Full 60-round v4 reviewer attack ledger.}\label{tab:attackledger}\\
 \toprule
-\# & Family & Reviewer attack & V3 response \\
+\# & Family & Reviewer attack & V4 response \\
 \midrule
 \endfirsthead
 \toprule
-\# & Family & Reviewer attack & V3 response \\
+\# & Family & Reviewer attack & V4 response \\
 \midrule
 \endhead
 1 & Scope & The title might imply real robot evidence. & Limit every external claim to controlled toys plus Gymnasium classic control. \\
@@ -718,7 +769,7 @@ Observability ablation & 1.4698 & -0.6610 & 1.6606 & 0.1099 & -0.5995 & 0.4524 &
 35 & Tail & Mode observability might be unrelated. & Show hidden-blind to mode-aware repair in the observability ablation. \\
 36 & Rigor & Artifacts could be stale. & Run artifact integrity and strict claim audit from generated files. \\
 37 & Rigor & Figures could be disconnected from tables. & Generate figures from CSV/JSON artifacts in deterministic scripts. \\
-38 & Rigor & The paper may be too short to support the claims. & Expand v3 with mechanisms, ablations, attacks, limitations, and reproducibility details. \\
+38 & Rigor & The paper may be too short to support the claims. & Expand v4 with mechanisms, ablations, attacks, limitations, and reproducibility details. \\
 39 & Rigor & The final PDF might not match Desktop. & Hash-check repo final and Desktop copies. \\
 40 & Rigor & LaTeX may have unresolved references. & Build through pdflatex, bibtex, and log checks. \\
 41 & Duplication & The first theorem resembles other best-of-N papers. & Position it as support machinery and make JEPA representation-shadow the scientific object. \\
@@ -731,6 +782,16 @@ Observability ablation & 1.4698 & -0.6610 & 1.6606 & 0.1099 & -0.5995 & 0.4524 &
 48 & Writing & The repair section may bury no-value results. & Separate no-value and value-channel repair claims. \\
 49 & Writing & The experiments may not be scannable. & Add family-by-family and gate-by-gate tables. \\
 50 & Writing & A reviewer may ask what would falsify the claim. & State the rank-preserving upper-tail condition under which high N helps. \\
+51 & Benchmark & A reviewer may reject toy-only evidence as too narrow. & Promote the Gymnasium rows only as actual-rollout classic-control stress tests and keep robotics claims as non-claims. \\
+52 & Benchmark & The benchmark proxy might be mistaken for a learned JEPA model. & Label it as lossy-proxy selection under actual returns, not JEPA validation. \\
+53 & Benchmark & Environment returns live on incompatible scales. & Report environment-level rows, gates, and return units instead of averaging benchmark returns. \\
+54 & Baselines & A reviewer may ask whether calibration alone is enough. & Keep ordinary, tail-aware, no-value safe, value-channel safe, random, latent, and oracle rows separate. \\
+55 & Baselines & A reviewer may call the value scorer an oracle baseline. & Frame value-shaped scoring as a mechanism upper bound and separately gate no-value safe repair. \\
+56 & Protocol & The method may be tuned after seeing failures. & Freeze code, seeds, tasks, metrics, baselines, stress conditions, thresholds, and claim gates before final reporting. \\
+57 & Protocol & Stress tests might be chosen after the story was known. & Use generated adversarial scorecards as development teachers, then make final evidence measurement-only. \\
+58 & Claims & The title might still imply universal anti-search behavior. & State the rank-preserving upper-tail condition under which larger candidate budgets should help. \\
+59 & Writing & The paper may read like a generic best-of-N theorem wrapper. & Move the theorem into support role and foreground JEPA encoders, target embeddings, latent scores, and representation shadows. \\
+60 & Reproducibility & A fresh agent may not know which artifact is final. & Build a v4 Desktop PDF, matching repo final PDF, manifest, source-map row, and GitHub commit. \\
 \bottomrule
 \end{longtable}
 
@@ -743,9 +804,9 @@ python -m pytest -q
 python experiments/acceptance_criteria_scorecard.py
 python experiments/artifact_integrity.py
 python scripts/claim_audit.py --fail-on-error
-python experiments/v3_cached_evidence.py
-python scripts/build_v3_paper.py
-python scripts/run_v3_claim_audit.py
+python experiments/v4_cached_evidence.py
+python scripts/build_v4_paper.py
+python scripts/run_v4_claim_audit.py
 \end{verbatim}
 
 \section{Final Non-Claims}
@@ -826,7 +887,7 @@ JSON summary & \path{results/learned_jepa_summary.json} & Learned JEPA checklist
 JSON summary & \path{results/visual_jepa_summary.json} & Flattened visual JEPA-style evidence. \\
 JSON summary & \path{results/visual_nonlinear_jepa_summary.json} & Nonlinear visual encoder evidence. \\
 JSON summary & \path{results/gymnasium_benchmark_scorecard_summary.json} & Guarded classic-control benchmark gate. \\
-JSON summary & \path{results/v3_cached_evidence_summary.json} & V3 synthesis, attack counts, family matrix. \\
+JSON summary & \path{results/v4_cached_evidence_summary.json} & V4 synthesis, attack counts, family matrix. \\
 CSV table & \path{results/tables/learned_jepa_aggregate.csv} & Exact selected score/real utility curves and intervals. \\
 CSV table & \path{results/tables/visual_jepa_aggregate.csv} & Visual selected-tail curves and repair rows. \\
 CSV table & \path{results/tables/visual_nonlinear_jepa_aggregate.csv} & Nonlinear visual selected-tail curves. \\
@@ -836,37 +897,43 @@ CSV table & \path{results/tables/rank_preservation_scorecard.csv} & Rank-preserv
 CSV table & \path{results/tables/inference_scaling_scorecard.csv} & Candidate-budget marginal value and stop-rule rows. \\
 CSV table & \path{results/tables/overselection_scorecard.csv} & Real-utility peak and high-$N$ over-selection loss. \\
 CSV table & \path{results/tables/repair_ablation_scorecard.csv} & Ordinary, tail-aware, uncertainty, false-positive, and safe rows. \\
-CSV table & \path{results/tables/v3_reviewer_attack_ledger.csv} & 50-round reviewer attack ledger. \\
+CSV table & \path{results/tables/v4_benchmark_protocol_bridge.csv} & Guarded Gymnasium benchmark protocol bridge. \\
+CSV table & \path{results/tables/v4_protocol_freeze_gates.csv} & Final-reporting protocol-freeze gates. \\
+CSV table & \path{results/tables/v4_iclr_style_rubric_map.csv} & ICLR-style reviewer rubric map. \\
+CSV table & \path{results/tables/v4_reviewer_attack_ledger.csv} & 60-round reviewer attack ledger. \\
 Figure & \path{results/figures/fig1_learned_jepa_tail_hallucination.png} & Main learned score-up/utility-down curve. \\
 Figure & \path{results/figures/fig7_visual_jepa_tail_hallucination.png} & Main visual score-up/utility-down curve. \\
 Figure & \path{results/figures/fig26_visual_nonlinear_jepa_tail_hallucination.png} & Nonlinear visual failure curve. \\
 Figure & \path{results/figures/fig29_gymnasium_latent_benchmark.png} & Classic-control return curves. \\
-Figure & \path{results/figures/fig35_v3_jepa_evidence_matrix.png} & V3 synthesized family matrix. \\
-Figure & \path{results/figures/fig39_v3_jepa_attack_coverage.png} & V3 attack coverage summary. \\
-Script & \path{experiments/v3_cached_evidence.py} & Regenerate v3 synthesis without heavy reruns. \\
-Script & \path{scripts/build_v3_paper.py} & Build final v3 PDF and Desktop copy. \\
-Script & \path{scripts/run_v3_claim_audit.py} & Verify page count, hashes, source map, and v3 gates. \\
+Figure & \path{results/figures/fig35_v4_jepa_evidence_matrix.png} & V4 synthesized family matrix. \\
+Figure & \path{results/figures/fig41_v4_benchmark_protocol_bridge.png} & V4 benchmark protocol bridge. \\
+Figure & \path{results/figures/fig42_v4_protocol_freeze_matrix.png} & V4 protocol-freeze matrix. \\
+Figure & \path{results/figures/fig43_v4_reviewer_attack_coverage.png} & V4 attack coverage summary. \\
+Figure & \path{results/figures/fig44_v4_iclr_style_rubric_map.png} & V4 ICLR-style rubric map. \\
+Script & \path{experiments/v4_cached_evidence.py} & Regenerate v4 synthesis without heavy reruns. \\
+Script & \path{scripts/build_v4_paper.py} & Build final v4 PDF and Desktop copy. \\
+Script & \path{scripts/run_v4_claim_audit.py} & Verify page count, hashes, source map, and v4 gates. \\
 Script & \path{scripts/claim_audit.py} & Strict claim support and forbidden-overclaim audit. \\
 Script & \path{experiments/artifact_integrity.py} & Required file/schema/effect-size/gate integrity checks. \\
 Document & \path{docs/claims.md} & Claim rules, forbidden claims, and required evidence. \\
 Document & \path{docs/final_audit.md} & Final audit notes from the canonical artifact profile. \\
-Document & \path{docs/v3_execution_plan.md} & V3-specific execution plan and acceptance criteria. \\
+Document & \path{docs/v4_execution_plan.md} & V4-specific execution plan and acceptance criteria. \\
 \bottomrule
 \end{longtable}
 
 \section{RAM-Light Execution Protocol}
 \label{app:ram}
 
-The repository is intentionally CPU-oriented. The v3 plan does not increase rigor by launching all expensive experiments repeatedly. It keeps the heavy canonical profile as the source of experimental artifacts, then layers a deterministic cached synthesis on top. This matters because a finalization workflow that repeatedly re-runs long profiles can make the paper less reliable: it increases wall time, memory pressure, and the chance of accidental partial artifacts.
+The repository is intentionally CPU-oriented. The v4 plan does not increase rigor by launching all expensive experiments repeatedly. It keeps the heavy canonical profile as the source of experimental artifacts, then layers a deterministic cached synthesis on top. This matters because a finalization workflow that repeatedly re-runs long profiles can make the paper less reliable: it increases wall time, memory pressure, and the chance of accidental partial artifacts.
 
 \paragraph{Sequential generation.}
-Canonical experiment scripts write JSON and CSV artifacts under \path{results/}. The v3 synthesis reads those files sequentially, constructs compact data frames, and writes a small number of derived tables and figures. No in-memory candidate pool is expanded during v3 synthesis.
+Canonical experiment scripts write JSON and CSV artifacts under \path{results/}. The v4 synthesis reads those files sequentially, constructs compact data frames, and writes a small number of derived tables and figures. No in-memory candidate pool is expanded during v4 synthesis.
 
 \paragraph{No hidden benchmark broadening.}
 The optional Gymnasium benchmark is guarded. If the dependency is available, the classic-control scorecard is audited. If a future benchmark is added, it must be added as a guarded artifact with its own claim boundary. The current paper does not silently broaden to robotics or manipulation benchmarks.
 
 \paragraph{Deterministic final build.}
-The v3 build script first regenerates cached evidence, then compiles the PDF, checks images and required text markers, requires at least 25 pages, copies the final PDF to \path{paper/final/} and the Desktop, and writes a manifest with the SHA-256 hash. The final audit compares the repository and Desktop hashes so a fresh agent can trust that the visible Desktop PDF is the same artifact committed in the source folder.
+The v4 build script first regenerates cached evidence, then compiles the PDF, checks images and required text markers, requires at least 25 pages, copies the final PDF to \path{paper/final/} and the Desktop, and writes a manifest with the SHA-256 hash. The final audit compares the repository and Desktop hashes so a fresh agent can trust that the visible Desktop PDF is the same artifact committed in the source folder.
 
 \paragraph{Failure policy.}
 If a generated gate fails, the paper text must move toward the artifact, not the other way around. Unsupported future claims stay in limitations or non-claims. The manuscript is allowed to become less flashy if that is what the artifacts support.

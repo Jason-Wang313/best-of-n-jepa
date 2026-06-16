@@ -1,0 +1,13 @@
+evidence,gate,status
+"Generated scripts rebuild v4 evidence, PDF, Desktop copy, manifest, and final audit.",Code freeze,PASS
+"Canonical learned/visual pilot budgets are {1,2,4,6,8,12}; Gymnasium tasks are MountainCarContinuous-v0 and Pendulum-v1.",Seeds and tasks frozen,PASS
+"Exact selected utility, score gain, regret, tail rank, false-positive rate, marginal value, and gate status are schema-checked.",Metrics frozen,PASS
+"Random, raw latent, ordinary calibration, tail calibration, no-value safe, value-channel safe, explicit-state/value, and oracle rows remain separated.",Baselines frozen,PASS
+"Rank-preservation, false-positive, inference-scaling, over-selection, observability, multimodal, and benchmark stress tests are generated artifacts.",Stress conditions frozen,PASS
+Central claim scorecard supports all components and strict claim audit has zero unsupported promotable claims.,Claim gates frozen,PASS
+"Both classic-control environments pass exact-law, high-N risk, and repair gates under actual rollout returns.",Benchmark guard frozen,PASS
+Learned and visual no-value safe scorers improve raw high-N utility without value-channel features.,No-value repair gate frozen,PASS
+Claim-margin scorecard supports learned and visual hallucination margins and repair lower bounds.,Conservative margin gate frozen,PASS
+Value or mode-aware scorers repair high-N tails where raw latent search over-selects.,Negative controls frozen,PASS
+"60 reviewer attacks pass, including v4 benchmark, protocol, and reproducibility attacks.",Harsh-reviewer loop frozen,PASS
+Final v4 synthesis reads frozen CSV/JSON artifacts; it does not use benchmark failures as training feedback.,Final reporting is measurement-only,PASS

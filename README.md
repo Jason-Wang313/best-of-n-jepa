@@ -8,7 +8,7 @@ This repository studies representation-space planning. A learned or controlled e
 
 For any fixed latent candidate generator and scorer, top-score selected real utility is exactly determined by the finite joint distribution of latent score `S` and real utility `R`. More candidates help only when the upper latent-score tail preserves real-utility ranking. If the latent tail contains false positives, high-N selection chases representation shadows.
 
-The main supported v1/v2 claim is:
+The main supported v4 claim is:
 
 > JEPA-style latent planners can chase representation shadows: as the candidate budget `N` grows, the top-scored latent future can become worse or no better in real utility, while risk-sensitive selected-tail calibration and value-shaped scoring can repair the selected tail in the controlled toy settings audited here.
 
@@ -47,6 +47,14 @@ For tests:
 pytest
 ```
 
+For the repository-final v4 Desktop PDF and audit:
+
+```bash
+python experiments/v4_cached_evidence.py
+python scripts/build_v4_paper.py
+python scripts/run_v4_claim_audit.py
+```
+
 For the anonymous ICLR-style submission package:
 
 ```bash
@@ -78,6 +86,7 @@ The strongest learned JEPA-style artifact is `results/tables/learned_jepa_aggreg
 - The interval scorecard shows four score-up/utility-down families survive conservative confidence-interval checks, while five families have interval-supported large regret and weak tail rank, and all six interval-audited families have supported safe-calibrated and value-shaped repair.
 - The deployment-gate scorecard flags all five raw high-N latent planners as `block_high_n` or `collect_pilot_labels`; safe and value-shaped scoring improve all five to `allow_high_n` in the toy artifacts.
 - The acceptance-criteria scorecard audits 15 paper-strengthening gates directly and passes all 15. The artifact-integrity report now checks 173 file, schema, effect-size, exact-law, interval, deployment, repair, nonlinear visual, classic-control, acceptance, and paper-support criteria.
+- The v4 finalization layer adds 60 harsh-reviewer attacks, 12 protocol-freeze gates, 7 ICLR-style rubric axes, 2 guarded Gymnasium benchmark gates, a final Desktop/repo hash audit, and the Desktop source-map row for `latent-best-of-n-jepa-v4.pdf`.
 
 These are CPU toy and Gymnasium classic-control findings. They do not establish physical deployment, broad robotics generalization, Fetch/Meta-World validation, or a general JEPA training recipe.
 
@@ -117,6 +126,15 @@ These are CPU toy and Gymnasium classic-control findings. They do not establish 
 - `results/figures/fig32_safe_realism_scorecard.png`
 - `results/figures/fig33_pilot_robustness_scorecard.png`
 - `results/figures/fig34_acceptance_criteria_scorecard.png`
+- `results/figures/fig35_v4_jepa_evidence_matrix.png`
+- `results/figures/fig36_v4_jepa_repair_matrix.png`
+- `results/figures/fig37_v4_jepa_false_positive_matrix.png`
+- `results/figures/fig38_v4_jepa_pilot_budget.png`
+- `results/figures/fig40_v4_jepa_source_firewall.png`
+- `results/figures/fig41_v4_benchmark_protocol_bridge.png`
+- `results/figures/fig42_v4_protocol_freeze_matrix.png`
+- `results/figures/fig43_v4_reviewer_attack_coverage.png`
+- `results/figures/fig44_v4_iclr_style_rubric_map.png`
 
 ## Core Experiments
 
@@ -148,6 +166,7 @@ These are CPU toy and Gymnasium classic-control findings. They do not establish 
 - `pilot_robustness_scorecard`: learned and visual pilot-budget robustness table.
 - `acceptance_criteria_scorecard`: direct paper-strengthening acceptance gate over canonical artifacts.
 - `artifact_integrity`: compact consistency audit for generated artifacts, table schemas, central thresholds, and paper-support files.
+- `v4_cached_evidence`: final cached synthesis for the v4 manuscript, including protocol-freeze gates, benchmark bridge, rubric map, and 60 attack checks.
 
 ## Artifact Layout
 
@@ -174,6 +193,8 @@ These are CPU toy and Gymnasium classic-control findings. They do not establish 
 - Acceptance criteria scorecard: `results/acceptance_criteria_scorecard.md`
 - Artifact integrity report: `results/artifact_integrity_report.md`
 - Claim audit: `results/claims_status.json` and `results/claims_status.md`
+- V4 cached evidence: `results/v4_cached_evidence_summary.json` and `results/v4_cached_evidence_summary.md`
+- V4 claim audit: `results/v4_claim_audit_summary.json`
 - Final audit: `docs/final_audit.md`
 - Claim traceability matrix: `docs/claim_traceability_matrix.md`
 - Reproducibility manifest: `docs/reproducibility_manifest.md`
