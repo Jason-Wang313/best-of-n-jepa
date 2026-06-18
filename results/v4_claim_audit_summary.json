@@ -1,10 +1,10 @@
 {
-  "desktop_sha256": "6b10ba3e8a804b2933238ecf618bcab137ae0fc93d1374ee56a581125a962769",
+  "desktop_sha256": "4b64c65a63b0ce0042a2f64b17fd2e3699b33ab56f2e09cd81cc8784e6f22991",
   "failed_checks": [],
   "num_checks": 28,
   "num_fail": 0,
   "num_pass": 28,
   "overall_status": "PASS",
   "pages": 28,
-  "repo_sha256": "6b10ba3e8a804b2933238ecf618bcab137ae0fc93d1374ee56a581125a962769"
+  "repo_sha256": "4b64c65a63b0ce0042a2f64b17fd2e3699b33ab56f2e09cd81cc8784e6f22991"
 }

@@ -8,6 +8,7 @@
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{longtable}
+\usepackage{tabularx}
 \usepackage{url}
 \usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
 
@@ -534,8 +535,8 @@ The v4 reviewer attack ledger is a generated stress test over the manuscript. It
 
 \begin{table}[t]
 \centering
-\small
-\begin{tabular}{lrr}
+\footnotesize
+\begin{tabularx}{\linewidth}{l r X}
 \toprule
 Attack family & Passed checks & Main defense \\
 \midrule
@@ -554,7 +555,7 @@ Protocol & 2 & Frozen development-vs-final-reporting boundary \\
 Claims & 1 & Rank-preserving upper-tail falsification condition \\
 Reproducibility & 1 & Desktop, manifest, source map, and GitHub final artifact checks \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \caption{Summary of the 60-round v4 reviewer attack ledger. Full rows appear in Appendix~\ref{app:attackledger}.}
 \label{tab:attacksummary}
 \end{table}
@@ -635,7 +636,7 @@ Deployment gate & risky raw high-N blocked or sent to pilots & \path{results/dep
 \section{JEPA Validity Details}
 \label{app:jepa}
 
-\begin{table}[h]
+\begin{table}[t]
 \centering
 \small
 \begin{tabular}{p{0.34\linewidth}ccc}
@@ -699,6 +700,8 @@ The benchmark rows are actual rollout-return rows for lossy proxy selection. The
 \section{Full V4 Family Scorecard}
 \label{app:scorecard}
 
+{\scriptsize
+\setlength{\tabcolsep}{2.5pt}
 \begin{longtable}{lrrrrrrr}
 \caption{Full v4 family scorecard synthesized by the v4 cached evidence script.}\label{tab:fullscorecard}\\
 \toprule
@@ -718,11 +721,14 @@ Representation comparison & 2.3268 & 0.6571 & 0.3331 & -0.0229 & 0.6835 & 0.0000
 Observability ablation & 1.4698 & -0.6610 & 1.6606 & 0.1099 & -0.5995 & 0.4524 & 1.6605 \\
 \bottomrule
 \end{longtable}
+}
 
 \section{V4 Reviewer Attack Ledger}
 \label{app:attackledger}
 
-\begin{longtable}{r p{0.15\linewidth} p{0.31\linewidth} p{0.34\linewidth}}
+{\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{longtable}{r p{0.18\linewidth} p{0.29\linewidth} p{0.31\linewidth}}
 \caption{Full 60-round v4 reviewer attack ledger.}\label{tab:attackledger}\\
 \toprule
 \# & Family & Reviewer attack & V4 response \\
@@ -794,6 +800,7 @@ Observability ablation & 1.4698 & -0.6610 & 1.6606 & 0.1099 & -0.5995 & 0.4524 &
 60 & Reproducibility & A fresh agent may not know which artifact is final. & Build a v4 Desktop PDF, matching repo final PDF, manifest, source-map row, and GitHub commit. \\
 \bottomrule
 \end{longtable}
+}
 
 \section{Reproducibility Commands}
 \label{app:commands}
@@ -959,7 +966,7 @@ If the upper latent-score tail preserved real-utility rank, then candidate-budge
 \section{Additional Figure Gallery}
 \label{app:morefigures}
 
-\begin{figure}[h]
+\begin{figure}[t]
 \centering
 \begin{minipage}{0.48\linewidth}
 \centering
@@ -974,7 +981,7 @@ If the upper latent-score tail preserved real-utility rank, then candidate-budge
 \label{fig:more1}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[t]
 \centering
 \begin{minipage}{0.48\linewidth}
 \centering
@@ -989,7 +996,7 @@ If the upper latent-score tail preserved real-utility rank, then candidate-budge
 \label{fig:more2}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[t]
 \centering
 \begin{minipage}{0.48\linewidth}
 \centering
@@ -1004,7 +1011,7 @@ If the upper latent-score tail preserved real-utility rank, then candidate-budge
 \label{fig:more3}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[t]
 \centering
 \begin{minipage}{0.48\linewidth}
 \centering
@@ -1022,7 +1029,7 @@ If the upper latent-score tail preserved real-utility rank, then candidate-budge
 \section{Figure Gallery}
 \label{app:figures}
 
-\begin{figure}[h]
+\begin{figure}[t]
 \centering
 \begin{minipage}{0.48\linewidth}
 \centering
@@ -1037,7 +1044,7 @@ If the upper latent-score tail preserved real-utility rank, then candidate-budge
 \label{fig:gallery1}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[t]
 \centering
 \begin{minipage}{0.48\linewidth}
 \centering
@@ -1052,7 +1059,7 @@ If the upper latent-score tail preserved real-utility rank, then candidate-budge
 \label{fig:gallery2}
 \end{figure}
 
-\begin{figure}[h]
+\begin{figure}[t]
 \centering
 \begin{minipage}{0.48\linewidth}
 \centering

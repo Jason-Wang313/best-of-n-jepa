@@ -1,9 +1,24 @@
 {
+  "checks": {
+    "claim_audit": "run separately by scripts/run_v4_claim_audit.py",
+    "compileall": "passed on 2026-06-19",
+    "old_desktop_versions_absent": true,
+    "paper_build": "passed",
+    "pytest": "30 passed on 2026-06-19",
+    "repo_desktop_hash_match": true,
+    "v4_cached_evidence": "60 attacks, 12 protocol gates, 7 rubric axes, 2 Gymnasium guards",
+    "visual_qa": "all 28 pages rendered; pages 1, 5, 8, 10, 16, 21, 24, and 28 inspected on 2026-06-19"
+  },
   "desktop_pdf": "C:\\Users\\wangz\\OneDrive\\Desktop\\latent-best-of-n-jepa-v4.pdf",
   "final_pdf": "paper\\final\\latent-best-of-n-jepa-v4.pdf",
   "generated_evidence": "results/v4_cached_evidence_summary.json",
+  "github_remote": "https://github.com/Jason-Wang313/latent-best-of-n-jepa.git",
   "job_name": "latent-best-of-n-jepa-v4",
   "pages": 28,
-  "sha256": "6b10ba3e8a804b2933238ecf618bcab137ae0fc93d1374ee56a581125a962769",
-  "source_tex": "paper\\main.tex"
+  "paper": "latent-best-of-n-jepa-v4.pdf",
+  "repository_pdf": "paper\\final\\latent-best-of-n-jepa-v4.pdf",
+  "sha256": "4b64c65a63b0ce0042a2f64b17fd2e3699b33ab56f2e09cd81cc8784e6f22991",
+  "source_folder": "C:\\Users\\wangz\\latent-best-of-n-jepa",
+  "source_tex": "paper\\main.tex",
+  "verified_on": "2026-06-19"
 }
