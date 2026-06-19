@@ -15,9 +15,11 @@ Fresh verification gates:
 - `python scripts/build_v4_paper.py`: PASS, repository and Desktop PDFs rebuilt at 28 pages.
 - `python scripts/run_v4_claim_audit.py`: PASS, source-map row, manifest, PDF hash, page count, stale Desktop versions, v4 claims, protocol gates, and overclaim guards checked.
 - Final LaTeX log blocker scan: PASS; no undefined citations, undefined references, rerun warnings, overfull boxes, or fatal LaTeX errors.
-- PDF visual QA: all 28 pages rendered; pages 1, 5, 8, 10, 16, 21, 24, and 28 inspected after the final rebuild.
+- Boxed-link rebuild from frozen artifacts: PASS; repository and Desktop PDFs match.
+- PDF annotation link audit: PASS; 36 annotations with 33 green citation boxes and 3 red internal-reference boxes, all using 1pt visible borders.
+- PDF visual QA: selected high-risk pages 1, 2, 5, 10, 11, 15, 17, and 28 rendered at moderate DPI and inspected after the final rebuild.
 
-Current final package expectation: the manifest records the source folder, GitHub remote, final repository PDF, Desktop PDF, page count, SHA-256, and verification date. Current final PDF SHA-256: `4b64c65a63b0ce0042a2f64b17fd2e3699b33ab56f2e09cd81cc8784e6f22991`. The source-map ledger row is appended only after the matching GitHub commit is pushed and verified on `origin/main`.
+Current final package expectation: the manifest records the source folder, GitHub remote, final repository PDF, Desktop PDF, page count, SHA-256, and verification date. Current final PDF SHA-256: `a381fa93a4803fb02431a0377572f9a5d69aca9a21280b63758414a873dd33e6`. The source-map ledger row is appended only after the matching GitHub commit is pushed and verified on `origin/main`.
 
 ## 2026-06-16 V4 Finalization Update
 
@@ -45,7 +47,7 @@ Final v4 gates:
 - `python scripts/build_v4_paper.py`: PASS, 28 pages.
 - `python scripts/run_v4_claim_audit.py`: PASS, 28/28 checks.
 
-Final v4 PDF SHA-256 after the 2026-06-19 layout/provenance rebuild: `4b64c65a63b0ce0042a2f64b17fd2e3699b33ab56f2e09cd81cc8784e6f22991`.
+Final v4 PDF SHA-256 after the 2026-06-19 layout/provenance rebuild: `a381fa93a4803fb02431a0377572f9a5d69aca9a21280b63758414a873dd33e6`.
 
 The Desktop source map now points to `latent-best-of-n-jepa-v4.pdf`. The v4 final audit verifies the source-map row, stale v2/v3 Desktop copies are absent, the repo and Desktop PDFs have matching hashes, all 60 reviewer attacks pass, all 12 protocol-freeze gates pass, all 7 ICLR-style rubric axes pass, both Gymnasium benchmark gates pass, and unsupported robotics/Fetch/Meta-World/broad-benchmark/universal-repair claims remain non-claims.
 

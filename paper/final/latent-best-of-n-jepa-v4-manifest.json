@@ -6,8 +6,10 @@
     "paper_build": "passed",
     "pytest": "30 passed on 2026-06-19",
     "repo_desktop_hash_match": true,
+    "boxed_link_rebuild_from_frozen_artifacts": "passed",
+    "pdf_annotation_link_audit": "36 annotations: 33 green citation boxes, 3 red internal-reference boxes; all use 1pt visible borders",
     "v4_cached_evidence": "60 attacks, 12 protocol gates, 7 rubric axes, 2 Gymnasium guards",
-    "visual_qa": "all 28 pages rendered; pages 1, 5, 8, 10, 16, 21, 24, and 28 inspected on 2026-06-19"
+    "visual_qa": "selected high-risk pages 1, 2, 5, 10, 11, 15, 17, and 28 rendered at moderate DPI and inspected on 2026-06-19"
   },
   "desktop_pdf": "C:\\Users\\wangz\\OneDrive\\Desktop\\latent-best-of-n-jepa-v4.pdf",
   "final_pdf": "paper\\final\\latent-best-of-n-jepa-v4.pdf",
@@ -17,7 +19,7 @@
   "pages": 28,
   "paper": "latent-best-of-n-jepa-v4.pdf",
   "repository_pdf": "paper\\final\\latent-best-of-n-jepa-v4.pdf",
-  "sha256": "4b64c65a63b0ce0042a2f64b17fd2e3699b33ab56f2e09cd81cc8784e6f22991",
+  "sha256": "a381fa93a4803fb02431a0377572f9a5d69aca9a21280b63758414a873dd33e6",
   "source_folder": "C:\\Users\\wangz\\latent-best-of-n-jepa",
   "source_tex": "paper\\main.tex",
   "verified_on": "2026-06-19"
